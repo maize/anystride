@@ -146,7 +146,7 @@ export const RACERS: Racer[] = [
       "Three-time Olympic champion (10,000m, Athens 2004; 5000m & 10,000m, Beijing 2008)",
       "Six-time World Cross Country long-course champion (plus five short-course titles)",
     ],
-    links: { worldAthletics: "https://worldathletics.org/athletes/ethiopia/kenenisa-bekele-14208194" },
+    links: { worldAthletics: "https://worldathletics.org/athletes/ethiopia/kenenisa-bekele-14181357" },
   },
   {
     slug: "guye-adola",
@@ -168,7 +168,7 @@ export const RACERS: Racer[] = [
     country: "Ethiopia",
     born: "2002-08-03",
     events: ["Marathon", "Half Marathon"],
-    prs: [{ event: "Marathon", time: "2:03:37" }],
+    prs: [{ event: "Marathon", time: "2:02:56" }],
     honors: [
       "Tokyo Marathon champion (2025, 2026)",
       "First man to win consecutive Tokyo Marathon titles",
@@ -214,11 +214,12 @@ export const RACERS: Racer[] = [
     country: "Tanzania",
     born: "1992-02-14",
     events: ["Marathon", "Half Marathon"],
-    prs: [{ event: "Marathon", time: "2:02:47" }],
+    prs: [{ event: "Marathon", time: "2:04:38" }],
     honors: [
       "2025 World Athletics Championships marathon gold medalist",
       "Boston Marathon runner-up (2026)",
     ],
+    links: { worldAthletics: "https://worldathletics.org/athletes/tanzania/alphonce-felix-simbu-14487535" },
   },
   {
     slug: "benson-kipruto",
@@ -227,11 +228,12 @@ export const RACERS: Racer[] = [
     country: "Kenya",
     born: "1991-03-17",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:02:50" }],
+    prs: [{ event: "Marathon", time: "2:02:16" }],
     honors: [
       "Boston Marathon champion (2021)",
       "Multiple World Marathon Major podiums",
     ],
+    links: { worldAthletics: "https://worldathletics.org/athletes/kenya/benson-kipruto-14758213" },
   },
   {
     slug: "cole-hocker",
@@ -256,7 +258,7 @@ export const RACERS: Racer[] = [
     born: "2000-09-19",
     events: ["1500m", "Mile", "3000m", "5000m"],
     prs: [
-      { event: "1500m", time: "3:27.95" },
+      { event: "1500m", time: "3:26.73" },
       { event: "5000m", time: "12:48.45" },
     ],
     honors: [
@@ -286,7 +288,7 @@ export const RACERS: Racer[] = [
     gender: "M",
     country: "United States",
     events: ["1500m", "Mile"],
-    prs: [{ event: "Mile", time: "3:45.69" }],
+    prs: [{ event: "Mile", time: "3:43.97" }],
     honors: [
       "London Diamond League mile runner-up (2026, 3:45.69)",
       "Prefontaine Classic Bowerman Mile runner-up (2026)",
@@ -346,7 +348,7 @@ export const RACERS: Racer[] = [
     gender: "M",
     country: "Ethiopia",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:06:06" }],
+    prs: [{ event: "Marathon", time: "2:04:35" }],
     honors: [
       "Sydney Marathon champion (2025, 2:06:06 Australian all-comers record)",
     ],
@@ -421,11 +423,11 @@ export const RACERS: Racer[] = [
     name: "Joyciline Jepkosgei",
     gender: "F",
     country: "Kenya",
-    born: "1993-12-08",
+    born: "1993-12-28",
     events: ["Marathon", "Half Marathon"],
     prs: [
-      { event: "Marathon", time: "2:15:55" },
-      { event: "Half Marathon", time: "1:04:51" },
+      { event: "Marathon", time: "2:14:00" },
+      { event: "Half Marathon", time: "1:04:13" },
     ],
     honors: [
       "London Marathon champion (2021)",
@@ -469,7 +471,7 @@ export const RACERS: Racer[] = [
     gender: "F",
     country: "Kenya",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:19:35" }],
+    prs: [{ event: "Marathon", time: "2:18:24" }],
     honors: ["Boston Marathon runner-up (2026)"],
   },
   {
@@ -478,7 +480,7 @@ export const RACERS: Racer[] = [
     gender: "F",
     country: "Kenya",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:20:07" }],
+    prs: [{ event: "Marathon", time: "2:17:23" }],
     honors: ["Boston Marathon 3rd place (2026)"],
   },
   {
@@ -580,7 +582,7 @@ export const RACERS: Racer[] = [
     gender: "F",
     country: "Kenya",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:21:05" }],
+    prs: [{ event: "Marathon", time: "2:16:14" }],
     honors: ["Berlin Marathon champion (2025)"],
   },
   {
@@ -599,7 +601,7 @@ export const RACERS: Racer[] = [
     country: "Kenya",
     born: "1993-09-27",
     events: ["Marathon", "Half Marathon"],
-    prs: [{ event: "Marathon", time: "2:18:31" }],
+    prs: [{ event: "Marathon", time: "2:14:43" }],
     honors: [
       "Olympic marathon champion (Tokyo 2020)",
       "Sydney Marathon champion (2026)",
@@ -797,7 +799,7 @@ export const RACERS: Racer[] = [
     events: ["1500m", "5000m"],
     prs: [
       { event: "5000m", time: "14:32.39" },
-      { event: "1500m", time: "3:59.45" },
+      { event: "1500m", time: "3:50.83" },
     ],
     honors: [
       "WAUC 5000m silver (Budapest 2026, 14:32.39 Australian record)",
@@ -836,7 +838,7 @@ export const RACERS: Racer[] = [
     gender: "M",
     country: "Netherlands",
     events: ["1500m", "Mile"],
-    prs: [{ event: "1500m", time: "3:35.70" }],
+    prs: [{ event: "1500m", time: "3:29.23" }],
     honors: [
       "European Athletics Championships 1500m gold (Birmingham 2026, 3:35.70)",
     ],
@@ -847,9 +849,10 @@ export const RACERS: Racer[] = [
     gender: "M",
     country: "Germany",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:05:46" }],
+    prs: [{ event: "Marathon", time: "2:04:03" }],
     honors: [
-      "Frankfurt Marathon runner-up (2026, 2:05:46 German record) — first German man on Frankfurt podium in 25+ years",
+      "Frankfurt Marathon runner-up (2026, 2:05:46)",
+      "German marathon record holder (2:04:03, Valencia 2025)",
       "European Athletics Championships marathon champion (Birmingham 2026, 2:09:11 championship record)",
     ],
   },
@@ -870,7 +873,7 @@ export const RACERS: Racer[] = [
     gender: "F",
     country: "Great Britain",
     events: ["1500m", "Mile"],
-    prs: [{ event: "1500m", time: "4:07.78" }],
+    prs: [{ event: "1500m", time: "3:52.61" }],
     honors: [
       "European Athletics Championships 1500m champion (2026, 4:07.78)",
     ],
@@ -881,10 +884,11 @@ export const RACERS: Racer[] = [
     gender: "F",
     country: "Finland",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:22:26" }],
+    prs: [{ event: "Marathon", time: "2:20:39" }],
     honors: [
       "European Athletics Championships marathon champion (Birmingham 2026, 2:22:26 championship record)",
     ],
+    links: { worldAthletics: "https://worldathletics.org/athletes/finland/alisa-vainio-14504791" },
   },
   {
     slug: "addisu-gobena",
@@ -930,8 +934,9 @@ export const RACERS: Racer[] = [
     gender: "F",
     country: "Kenya",
     events: ["Marathon", "Half Marathon"],
-    prs: [{ event: "Marathon", time: "2:22:11" }],
+    prs: [{ event: "Marathon", time: "2:17:51" }],
     honors: ["Sydney Marathon runner-up (2026)"],
+    links: { worldAthletics: "https://worldathletics.org/athletes/kenya/irene-cheptai-14288936" },
   },
   {
     slug: "lili-anna-vindics-toth",
@@ -939,17 +944,20 @@ export const RACERS: Racer[] = [
     gender: "F",
     country: "Hungary",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:27:21" }],
+    prs: [{ event: "Marathon", time: "2:24:48" }],
     honors: ["European Athletics Championships marathon silver medalist (Birmingham 2026)"],
+    links: { worldAthletics: "https://worldathletics.org/athletes/hungary/lili-anna-vindics-t%C3%B3th-14391972" },
   },
   {
     slug: "abbie-donnelly",
     name: "Abbie Donnelly",
     gender: "F",
     country: "Great Britain",
+    born: "1996-09-02",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:27:33" }],
+    prs: [{ event: "Marathon", time: "2:24:11" }],
     honors: ["European Athletics Championships marathon bronze medalist (Birmingham 2026)"],
+    links: { worldAthletics: "https://worldathletics.org/athletes/great-britain-ni/abbie-donnelly-14473973" },
   },
   {
     slug: "chimdessa-gudeta",
@@ -957,7 +965,7 @@ export const RACERS: Racer[] = [
     gender: "M",
     country: "Ethiopia",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:04:46" }],
+    prs: [{ event: "Marathon", time: "2:04:44" }],
     honors: ["Sydney Marathon runner-up (2026)"],
   },
   {
@@ -966,7 +974,7 @@ export const RACERS: Racer[] = [
     gender: "M",
     country: "Kenya",
     events: ["1500m"],
-    prs: [{ event: "1500m", time: "3:30.18" }],
+    prs: [{ event: "1500m", time: "3:27.72" }],
     honors: ["Diamond League Final 1500m runner-up (Brussels 2026)"],
   },
   {
@@ -993,11 +1001,12 @@ export const RACERS: Racer[] = [
     gender: "F",
     country: "Ethiopia",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:20:59" }],
+    prs: [{ event: "Marathon", time: "2:18:34" }],
     honors: [
       "Boston Marathon champion (2016)",
       "Sydney Marathon 3rd place (2026)",
     ],
+    links: { worldAthletics: "https://worldathletics.org/athletes/ethiopia/shure-demise-14581927" },
   },
   {
     slug: "hobbs-kessler",
