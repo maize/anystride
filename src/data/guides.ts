@@ -1787,92 +1787,105 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "post-marathon-recovery",
-    title: "Post-Marathon Recovery: How to Bounce Back After Race Day",
+    title: "Post-Marathon Recovery Plan: Week by Week After a Marathon",
     description:
-      "How to recover well after a marathon — what your body needs in the first 72 hours, when to run again, and how to avoid the mistakes that set back your next cycle.",
-    targetQuery: "post-marathon recovery / how to recover after a marathon",
-    updated: "2026-10-19",
+      "A week-by-week marathon recovery plan: the first 72 hours, when to run again, how long recovery takes and the signs you are ready for hard workouts.",
+    targetQuery: "marathon recovery plan / post marathon recovery / how long to recover from a marathon",
+    updated: "2026-11-29",
+    tldr:
+      "Give a marathon about four weeks before hard training. Walk and rest for the first three days, run short and easy in week 2, add a longer easy run in week 3, and bring back strides or one quality session in week 4 only if easy runs feel easy again.",
     intro: [
-      "Finishing a marathon is a significant physical event. Your muscles are damaged, your immune system is temporarily suppressed, and your glycogen stores are depleted in ways that take longer to replenish than most runners expect. How you handle the days after the race determines how quickly you return to full fitness and how well your next training cycle goes.",
-      "The instinct after months of discipline is to either push back into training too soon or collapse entirely. Neither serves you. A structured approach gets you back to full fitness faster than either extreme.",
+      "Most published marathon recovery plans last 4 to 5 weeks. The Runner's World plan by exercise physiologist Kate Baird takes 4 weeks and waits until week 4 to add intensity. Hal Higdon's Novice post-marathon plan takes 5 weeks and starts with three days of no running. Lab studies fit that pace: muscle damage markers peak about a day after the race and need a week or more to settle.",
+      "Below is a week-by-week post-marathon recovery plan, the signs that tell you to wait, and how to pick your next plan once you are ready to train again.",
     ],
     sections: [
       {
-        heading: "What actually happens to your body after a marathon",
+        heading: "Marathon recovery plan, week by week",
         body: [
-          "Running 26.2 miles at race effort creates widespread microscopic damage to muscle fibers, especially in the quads and calves. Research has found markers of muscle damage and inflammation that persist for 7 to 14 days after a marathon, even in well-trained runners. Your immune system responds to this damage the same way it would respond to an infection — temporarily diverting resources away from other functions.",
-          "This is why so many runners catch a cold in the week after a marathon. The brief immune suppression is real and makes you genuinely more vulnerable to illness. It is also why easy running in the first days after a marathon feels disproportionately hard: your muscles are still rebuilding at the cellular level, even when you feel fine walking around.",
+          "This schedule follows the shape of two published plans (as of Nov 29, 2026): the 4-week Runner's World reverse taper by Kate Baird and Hal Higdon's 5-week Novice post-marathon program. Move on only when the right-hand column is true. If it is not, repeat the week, which is what Baird recommends.",
+        ],
+        table: {
+          columns: ["When", "What to do", "Move on when"],
+          rows: [
+            ["Days 1 to 3", "No running. Walk gently, eat, sleep. Avoid whole days on the couch.", "Walking and stairs get easier each day"],
+            ["Days 4 to 7", "Optional short easy jog (Higdon suggests about 2 miles on day 4) or easy cross-training", "Soreness is fading, not building"],
+            ["Week 2", "3 to 4 short easy runs at conversational effort (about 2 to 4 out of 10)", "Stairs feel normal and legs no longer feel heavy"],
+            ["Week 3", "Easy runs plus one longer easy run of 50 to 70 minutes", "Easy runs feel easy"],
+            ["Week 4", "Add strides or one threshold session. Keep everything else easy.", "Energy, sleep and appetite are back to normal"],
+            ["Week 5 (optional)", "A low-key 5K or half marathon run at easy effort, or start a base block", "No new aches or pains"],
+          ],
+        },
+        closing: [
+          "Feeling good after a week is normal: a small study cited by Runner's World found VO2 max and running economy back at prerace levels by day 7. Muscle repair takes longer, so keep the first two weeks easy anyway.",
         ],
       },
       {
-        heading: "The first 72 hours: rest and refuel",
+        heading: "How long does it take to recover from a marathon?",
         body: [
-          "The immediate priority after crossing the finish line is warmth, food, and fluids. Your core temperature drops quickly once you stop running — get a dry layer on as soon as possible. Start eating and drinking within 30 minutes of finishing; carbohydrates and protein are both important in the first few hours.",
-          "The first 72 hours should be walking and rest only. No running, no gym sessions. Easy walking is fine — it promotes circulation and reduces stiffness without adding impact stress to damaged tissue.",
-        ],
-        bullets: [
-          "Eat a carbohydrate- and protein-rich meal within 30 to 60 minutes of finishing.",
-          "Stay hydrated — urine should return to pale yellow within 24 hours.",
-          "Sleep is the highest-value recovery tool available. Prioritize it over everything else.",
-          "Avoid alcohol in the first 24 to 48 hours, which impairs both sleep quality and muscle repair.",
+          "Plan on about 4 weeks before hard workouts, and longer after a race that went badly or left you hurt. Easy running usually comes back in week 2.",
+          "The research points the same way. In 15 recreational runners, the muscle enzyme creatine kinase peaked 24 hours after a marathon at about 15 times its normal level and took a week to return to baseline, while another marker (LDH) stayed raised for 2 weeks. Muscle biopsies from marathon runners showed fiber damage in the first days after the race, with repair progressing over the next 3 to 4 weeks.",
+          "An old rule of thumb, one easy day per mile raced, lands in the same place: about 26 days before you race or train hard again.",
         ],
       },
       {
-        heading: "Returning to running: a practical timeline",
+        heading: "What happens to your body after a marathon?",
         body: [
-          "A widely used guideline is one easy recovery day for every mile raced — so about 26 days before attempting hard workouts or races. This does not mean 26 days of no running; it means 26 days before high-intensity efforts. Most runners can return to short, easy running within 1 to 2 weeks if they feel genuinely recovered.",
-          "A practical timeline for most runners:",
+          "Three things need time. First, muscle: thousands of landings damage fibers, mostly in the legs, and that damage shows up in blood markers for a week or more. Second, fuel: Hal Higdon notes, citing Ball State researcher David Costill, that some highly trained runners restore muscle glycogen within a week while others take up to a month.",
+          "Third, illness risk. In a study of Los Angeles Marathon runners, 12.9% of those who had not been sick before the race reported an infection, such as a cold, in the week after it, compared with 2.2% of similar experienced runners who did not race. Sleep, food and fewer extra stressors that week are worth more than any gadget.",
+        ],
+      },
+      {
+        heading: "The first 72 hours after a marathon",
+        body: [
+          "Get warm and dry, then eat and drink. Carbohydrate refills glycogen and protein supports muscle repair, so a normal meal with both covers it. Baird notes that the body's inflammatory response stays raised for at least the first 48 hours, so these days are for rest, not running.",
+          "Rest does not mean lying still all day. The Runner's World plan suggests walking, gentle stretching or easy yoga to keep blood moving. Sightseeing after a destination race counts.",
         ],
         bullets: [
-          "Days 1 to 3: complete rest and walking only.",
-          "Days 4 to 7: light walking or easy movement. No running.",
-          "Week 2: 2 to 3 short easy runs of 20 to 30 minutes if legs feel good. Stop if anything hurts.",
-          "Weeks 3 to 4: easy running 3 to 4 days per week, building gradually. Still no quality work.",
-          "Weeks 5 to 6: return to normal easy mileage. Add strides if energy allows.",
-          "After 4 weeks: light quality work only if the body feels genuinely recovered.",
+          "Walk a little every day.",
+          "Eat regular meals with carbohydrate and protein.",
+          "Make sleep the priority.",
+          "Book nothing hard: no gym sessions, no runs.",
         ],
       },
       {
         heading: "Signs you are not recovered yet",
         body: [
-          "Your body will signal when it is not ready. The signs worth respecting:",
+          "Use how you feel, not the calendar. Stay on the current week, or take extra [rest days](/guides/rest-days-for-runners), if any of these apply:",
         ],
         bullets: [
-          "Easy runs feel like tempo efforts — heart rate is elevated at paces that used to feel comfortable.",
-          "Persistent soreness that does not improve after a few easy days.",
-          "Low mood, poor motivation, or disrupted sleep — all common signs of accumulated physiological stress.",
-          "Any new pain that was not present before the marathon. Pain that changes your gait deserves rest, not pushing through.",
+          "Easy runs feel like hard efforts, or your heart rate is higher than usual at easy pace.",
+          "Soreness is not improving after a few easy days.",
+          "Sleep, mood or appetite are still off.",
+          "You have a new pain, or any pain that changes how you run. See a medical professional if it persists.",
         ],
       },
       {
-        heading: "Planning the next training cycle",
+        heading: "Choosing your next plan after a marathon",
         body: [
-          "Most coaches recommend a minimum of two to three months between marathons, and many experienced runners plan only one or two per year. Racing another marathon six to eight weeks after the last one typically produces a worse result and a higher injury risk — the first race's damage is still resolving when the second build begins.",
-          "Use the recovery period to reflect: what went well, where the race fell apart, whether the plan was the right fit. The weeks after a marathon are the best time to make notes while the experience is fresh.",
-          "When you are ready to train again, a short base-building phase before jumping into a new race-specific plan is highly worthwhile. The anystride base-building-4-week plan is designed for exactly this window — reestablishing aerobic fitness and connective tissue resilience before harder work begins. Use the pace calculator at /calculator to confirm your easy pace has returned to its normal range before adding any intensity.",
+          "Once week 4 feels normal, a short base block bridges recovery and the next build. The [4-week base building plan](/plans/base-building-4-week) keeps the running easy while your weekly volume comes back.",
+          "For the next race-specific build, match the plan to how the last one went. [Hal Higdon's Novice 1 marathon plan](/plans/higdon-marathon-novice-1) is an 18-week plan built for first-time marathoners. [Pfitz 18/55](/plans/pfitzinger-18-55) is 18 weeks with mileage that peaks at 55 miles a week. [The Hansons Marathon Method](/plans/hansons-marathon-method) caps the long run at 16 miles.",
+          "Not sure which fits? The [plan finder](/#plan-finder) suggests plans from your race distance, current weekly mileage and running days. If your last cycle ended in injury or a big fade, [a running coach](/coaches) can help you plan the next build.",
+        ],
+      },
+      {
+        heading: "The short version",
+        body: [
+          "Rest for 3 days, run easy for 2 weeks, add volume in week 3 and intensity in week 4, and repeat any week that does not feel right. Your next marathon build starts better from a recovered body than from a rushed one.",
         ],
       },
     ],
     faq: [
       {
         q: "How long does it take to recover from a marathon?",
-        a: "Most runners need 2 to 4 weeks before returning to normal easy training and 4 to 6 weeks before quality workouts feel appropriate. The common guideline of one recovery day per mile raced puts the full window at about 26 days, which aligns with most runners' experience.",
+        a: "Most published recovery plans take 4 to 5 weeks before hard training returns. Muscle damage markers usually settle within 1 to 2 weeks, but biopsies show repair continuing for 3 to 4 weeks, so keep running easy for the first 3 weeks.",
       },
       {
-        q: "Can I run the day after a marathon?",
-        a: "Technically possible but not advisable. Muscle damage markers peak in the 24 to 48 hours after a marathon, and running on damaged tissue raises injury risk without producing useful fitness. Most coaches recommend at least three days of rest and walking before any running.",
+        q: "What is a good marathon recovery plan?",
+        a: "Three days of rest and walking, then short easy runs in week 2, one longer easy run of 50 to 70 minutes in week 3, and strides or one threshold session in week 4. Repeat any week where easy runs still feel hard.",
       },
       {
-        q: "Why am I sore for so long after a marathon?",
-        a: "Most soreness comes from eccentric muscle damage — the quads work hard to control your landing on every step, and that repeated loading tears microscopic muscle fibers throughout the race. The inflammatory repair process takes 7 to 14 days to run its course, which is why marathon soreness can feel surprisingly persistent even after a well-trained race.",
-      },
-      {
-        q: "What should I eat after a marathon?",
-        a: "Prioritize carbohydrates to replenish glycogen and protein to support muscle repair in the first 24 hours. A mix of both — rice or pasta with meat, fish, eggs, or dairy — covers the main needs. Eat normally after that and let appetite guide you.",
-      },
-      {
-        q: "How soon can I run another marathon?",
-        a: "Most coaches recommend a minimum of three to four months between marathons. Racing another marathon in 6 to 8 weeks is possible but typically produces a slower time and higher injury risk — the physiological cost of the first race has not fully resolved when the second training block begins.",
+        q: "What happens to your body after a marathon?",
+        a: "Leg muscle fibers are damaged, glycogen is used up and infection risk rises for about a week. In one Los Angeles Marathon study, 12.9% of finishers reported an infection in the week after the race, compared with 2.2% of similar runners who did not race.",
       },
     ],
     relatedPlans: [
@@ -1880,6 +1893,13 @@ export const GUIDES: Guide[] = [
       "higdon-marathon-novice-1",
       "pfitzinger-18-55",
       "hansons-marathon-method",
+    ],
+    sources: [
+      { label: "Runner's World: 4-Week Marathon Recovery and Reverse Taper Plan (Kate Baird)", url: "https://www.runnersworld.com/training/a73622064/marathon-recovery-reverse-taper-plan/" },
+      { label: "Hal Higdon: Post Marathon Recovery, Novice program", url: "https://www.halhigdon.com/training-programs/post-marathon-recovery/novice-post-marathon/" },
+      { label: "Effect of a marathon run on serum lipoproteins, creatine kinase, and lactate dehydrogenase in recreational runners (PubMed 16739683)", url: "https://pubmed.ncbi.nlm.nih.gov/16739683/" },
+      { label: "Warhol et al. 1985, Skeletal muscle injury and repair in marathon runners after competition (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/3970143/" },
+      { label: "Nieman et al. 1990, Infectious episodes in runners before and after the Los Angeles Marathon (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/2266764/" },
     ],
   },
   {
