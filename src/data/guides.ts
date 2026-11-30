@@ -42,10 +42,11 @@ export const GUIDES: Guide[] = [
     title: "How Long Does It Take to Train for a Race?",
     description: "Example preparation schedules for a 5K, 10K, half marathon or marathon, with starting requirements and links to the original plans.",
     targetQuery: "how long to train for a marathon / half marathon / 10k / 5k",
-    updated: "2026-11-06",
+    updated: "2026-11-30",
     intro: [
       "The time you need to prepare for a race depends on your current running, the distance and the plan’s starting workload. Published schedules give useful examples: NHS Couch to 5K lasts nine weeks, while Hal Higdon’s Novice 1 marathon plan lasts 18. These are programme lengths, not deadlines every runner should meet.",
       "Allow additional time if you are not ready for the first week, need to repeat sessions or take a break. No schedule length guarantees an injury-free build or a particular finish time.",
+      "If you are not ready for a race plan’s first week, an [aerobic base building plan](/plans/base-building-4-week) can add easy running before you start the dated schedule.",
     ],
     sections: [
       {
@@ -201,9 +202,10 @@ export const GUIDES: Guide[] = [
     title: "How to Choose a Running Training Plan",
     description: "Choose a running plan by its opening workload, weekly schedule and goal, then compare it with your current running.",
     targetQuery: "which training plan should I use / Hal Higdon vs Pfitzinger",
-    updated: "2026-11-06",
+    updated: "2026-11-30",
     intro: [
       "Choose a training plan whose opening week resembles running you can already manage. Compare the weekly distance, running days, longest run and harder sessions before deciding whether the plan’s label or finish-time goal suits you.",
+      "If the schedule needs someone to adjust it with you, compare a [running coach for beginners](/coaching/focus/beginners) with following the plan on your own.",
     ],
     sections: [
       {
@@ -277,7 +279,7 @@ export const GUIDES: Guide[] = [
     description:
       "How the free nine-week Couch to 5K run/walk plan works, what to do if the first intervals feel too hard, and how to build toward your first 5K.",
     targetQuery: "couch to 5k / free c25k plan",
-    updated: "2026-10-31",
+    updated: "2026-11-30",
     intro: [
       "Couch to 5K (C25K) is a nine-week run/walk plan with three sessions a week. The final week builds to 30 minutes of continuous easy running. That may be shorter or longer than 5K at your pace; you can work toward the distance after you finish the timed plan.",
       "The Anystride plan is free to read without an account. It begins with one-minute jogs separated by walks, so you can practice running in short, manageable pieces instead of trying to cover the whole distance at once.",
@@ -294,6 +296,7 @@ export const GUIDES: Guide[] = [
         body: [
           "The first interval is a starting point, not a test you have to pass today. The plan assumes you can already walk briskly for 30 minutes. If that is not comfortable yet, build a regular walking habit first and return to the plan when its opening session feels approachable.",
           "If walking is comfortable but 60 seconds of jogging is too much, slow the jog, shorten the running portion, or take longer walking recoveries. Keep the effort conversational. Repeat the modified session until it feels manageable, then work toward the published first week; you do not need to force the schedule into exactly nine calendar weeks.",
+          "If you want help deciding whether to repeat a week or change the intervals, a [running coach for beginners](/coaching/focus/beginners) can explain how they start new runners.",
         ],
       },
       {
@@ -866,9 +869,10 @@ export const GUIDES: Guide[] = [
     title: "The Run/Walk Method: How to Use Planned Walk Breaks",
     description: "How to choose and practice run/walk intervals, use them in races and understand the limits of claims about speed and injury prevention.",
     targetQuery: "run walk method / Jeff Galloway run walk intervals / walk breaks running",
-    updated: "2026-11-06",
+    updated: "2026-11-30",
     intro: [
       "Run/walk training alternates running with planned walking intervals. It can make a session more manageable and is one way to build a running routine. Walking breaks do not guarantee a faster finish, protection from injury or a safe return after injury.",
+      "If you want help choosing a ratio you can repeat, a [running coach for beginners](/coaching/focus/beginners) is one place to ask.",
     ],
     sections: [
       {
@@ -1096,12 +1100,18 @@ export const GUIDES: Guide[] = [
     description:
       "How many rest days runners actually need, when to take them, and the difference between rest and active recovery — for every training level.",
     targetQuery: "how many rest days per week running / do runners need rest days",
-    updated: "2026-09-07",
+    updated: "2026-11-30",
     intro: [
       "Rest days are where the fitness actually happens. Running creates microscopic damage to muscle fibers; your body repairs and rebuilds them stronger during recovery. Skip the rest and you compound that damage faster than your body can adapt — the most common path to overuse injury and stalled progress.",
       "How many rest days you need depends on your experience, weekly mileage, and how hard you're training. Here's the framework most coaches use, and how to tell when you need more.",
     ],
     sections: [
+      {
+        heading: "How many days should you wait between runs?",
+        body: [
+          "The NHS Couch to 5K plan has beginners running 3 times a week, with rest days in between. How many days you wait still depends on your experience, weekly mileage and how hard the sessions are.",
+        ],
+      },
       {
         heading: "What actually happens on a rest day",
         body: [
@@ -1185,6 +1195,12 @@ export const GUIDES: Guide[] = [
       "higdon-marathon-novice-1",
       "pfitzinger-18-55",
       "hansons-marathon-method",
+    ],
+    sources: [
+      {
+        label: "NHS — Couch to 5K: three runs a week with rest days in between",
+        url: "https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/",
+      },
     ],
   },
   {

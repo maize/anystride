@@ -1,4 +1,6 @@
-export const comparisonChecked = "2026-11-05";
+export const comparisonChecked = "2026-11-30";
+/** Published date on /alternatives. That index is in a measurement window, so it does not follow comparisonChecked. */
+export const alternativesIndexChecked = "2026-11-05";
 export const coachingCompetitors = {
   "final-surge": {
     name: "Final Surge",
@@ -42,4 +44,30 @@ export const coachingCompetitors = {
 export type CoachingCompetitor = keyof typeof coachingCompetitors;
 export function isCoachingCompetitor(value: string): value is CoachingCompetitor {
   return Object.hasOwn(coachingCompetitors, value);
+}
+
+/** Buyer question shown first on each alternative page. Facts are the rows and prices already published, re-checked on comparisonChecked. */
+export const alternativeBuyerAnswers: Record<CoachingCompetitor, { question: string; answer: string; crossLink: { href: string; label: string; sentence: string } }> = {
+  "final-surge": {
+    question: "Is Anystride a good Final Surge alternative?",
+    answer: "Final Surge is the better fit when you need established team tools, a workout mailbox and comments, Garmin Connect and Apple Watch workout sync, and recurring subscriptions and waivers. Anystride fits coaches who want a free directory listing, coach-authored workout targets and an early-access training workspace, with no subscription price announced yet. Anystride has no equivalent team mailbox, direct Garmin or COROS sync, watch workout delivery, recurring subscription or waiver workflow. We do not claim that Anystride is cheaper overall.",
+    crossLink: {
+      href: "/alternatives/vdot-coach",
+      label: "V.O2 / VDOT Coach alternative",
+      sentence: "If custom VDOT pacing matters more than team tools, read the",
+    },
+  },
+  "vdot-coach": {
+    question: "Is Anystride a good V.O2 (VDOT Coach) alternative?",
+    answer: "V.O2 is the better fit when custom VDOT pacing and future pace updates from race results are central, you want an established marketplace with purchaser reviews, and you need listed Garmin, Strava, COROS and Apple Watch support. Anystride fits coaches who want a free directory listing, coach-authored workout targets and an early-access training workspace, with no subscription price announced yet. Anystride does not automatically recalculate assigned training from race results, and it has no purchaser-review system or direct Garmin or COROS sync. We do not claim that Anystride is cheaper overall.",
+    crossLink: {
+      href: "/alternatives/final-surge",
+      label: "Final Surge alternative for running coaches",
+      sentence: "If team tools matter more than VDOT pacing, read the",
+    },
+  },
+};
+
+export function vdotVersusFinalSurgeAnswer(): string {
+  return `Choose V.O2 when its pacing workflow is a central part of your coaching. Explore Final Surge when team communication and business administration are priorities. For 25 athletes, listed monthly coach subscriptions are $29.99 at V.O2 and $39 at Final Surge. For five athletes, Final Surge lists $19; V.O2’s 25-athlete tier is $29.99. These are USD software subscription prices, checked ${comparisonChecked}, not a comparison of payment fees or every feature. Both deserve a trial with your actual workflow.`;
 }

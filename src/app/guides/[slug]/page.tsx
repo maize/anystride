@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllGuides, getGuideBySlug } from "@/lib/guides";
+import { markdownAlternate } from "@/lib/markdown-alternate";
 import { getPlanBySlug } from "@/lib/plans";
 import { PlanCard } from "@/components/PlanCard";
 import { JsonLd } from "@/components/JsonLd";
@@ -62,7 +63,7 @@ export async function generateMetadata({
   return {
     title: guide.title,
     description: guide.description,
-    alternates: { canonical: `/guides/${guide.slug}` },
+    alternates: markdownAlternate(`/guides/${guide.slug}`),
     openGraph: {
       type: "article", title: guide.title, description: guide.description,
       url: `/guides/${guide.slug}`, modifiedTime: guide.updated,

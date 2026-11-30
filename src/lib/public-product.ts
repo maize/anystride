@@ -1,6 +1,7 @@
 // Published commercial policy, confirmed in docs/coach-storefront-setup.md.
 // Keep this in sync with the separately configured checkout fee when policy changes.
 export const productUpdated = "2026-10-31";
+export const productOneLiner = "Anystride is a running platform with free training plans and a coach directory for runners, and training and storefront tools for independent running coaches.";
 export const storefrontFeeDescription = "Anystride takes a 10% commission on storefront sales, including payment processing.";
 export const workspacePricingDescription = "The training workspace is in early access. Subscription pricing has not been announced.";
 export const pricingSections = [

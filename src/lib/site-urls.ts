@@ -8,6 +8,7 @@ import {
 } from "./coaches";
 import { getAllRaces, getAllRacers } from "./races";
 import { DISTANCE_ORDER } from "@/data/types";
+import { comparisonChecked } from "./coaching-comparisons";
 import { citySlug } from "./slug";
 
 export const BASE = "https://anystride.com";
@@ -91,7 +92,9 @@ export function getAllSiteUrls(): string[] {
 export function getSiteRevisions(): Map<string, string> {
   const revisions = new Map<string, string>([["/editorial", "2026-09-12"]]);
   for (const guide of getAllGuides()) revisions.set(`/guides/${guide.slug}`, guide.updated);
-  for (const path of ["/alternatives", "/alternatives/final-surge", "/alternatives/vdot-coach", "/compare/vdot-vs-final-surge", "/for-coaches/switching"]) revisions.set(path, "2026-11-05");
+  revisions.set("/alternatives", "2026-11-05");
+  revisions.set("/for-coaches/switching", "2026-11-05");
+  for (const path of ["/alternatives/final-surge", "/alternatives/vdot-coach", "/compare/vdot-vs-final-surge"]) revisions.set(path, comparisonChecked);
   revisions.set("/compare/pfitz-18-55-vs-hansons", "2026-11-22");
   const latestGuide = getAllGuides()[0]?.updated;
   if (latestGuide) revisions.set("/guides", latestGuide);

@@ -8,12 +8,13 @@ import { getAllGuides } from "@/lib/guides";
 import { PlanCard } from "@/components/PlanCard";
 import { PlanFinder } from "@/components/PlanFinder";
 import { Reveal } from "@/components/Reveal";
+import { markdownAlternate } from "@/lib/markdown-alternate";
 import { toPlanFinderCandidate } from "@/lib/plan-finder";
 
 export const metadata: Metadata = {
   title: { absolute: "Running training plans, coaches & coaching tools | Anystride" },
   description: "Find free running training plans or a coach for your next race. Coaches can build workouts, assign plans and manage athletes with Anystride.",
-  alternates: { canonical: "/" },
+  alternates: markdownAlternate("/"),
   openGraph: { title: "Anystride · Training plans and coaching for runners", description: "Find a free training plan or a coach for your next race. Coaches can build plans and manage their athletes here, too.", url: "https://anystride.com", type: "website" },
   twitter: { card: "summary_large_image", title: "Anystride · Training plans and coaching for runners", description: "Find a free training plan or a coach for your next race. Coaches can build plans and manage their athletes here, too." },
 };
