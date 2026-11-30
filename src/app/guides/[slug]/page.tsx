@@ -46,6 +46,11 @@ function renderGuideText(text: string): ReactNode {
   return nodes;
 }
 
+/** FAQPage answers are plain text. Visible copy still renders markdown links. */
+function plainGuideText(text: string): string {
+  return text.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
+}
+
 function sectionHeadingId(heading: string): string {
   return `guide-${heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 }
@@ -105,7 +110,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           mainEntity: guide.faq.map((f) => ({
             "@type": "Question",
             name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
+            acceptedAnswer: { "@type": "Answer", text: plainGuideText(f.a) },
           })),
         }}
       />
@@ -297,7 +302,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           {guide.faq.map((f) => (
             <div key={f.q}>
               <h3 className="font-semibold">{f.q}</h3>
-              <p className="mt-1 text-muted-foreground">{f.a}</p>
+              <p className="mt-1 text-muted-foreground">{renderGuideText(f.a)}</p>
             </div>
           ))}
         </div>
