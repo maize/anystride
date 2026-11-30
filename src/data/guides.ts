@@ -1603,46 +1603,60 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "interval-training-for-runners",
-    title: "Interval Training for Runners: VO2max Workouts That Make You Faster",
+    title: "Interval Training for Runners: Workouts and Pace",
     description:
-      "How to do interval training as a runner — the right effort, recovery, and frequency to build VO2max without burnout or injury.",
-    targetQuery: "interval training for runners / VO2max workouts running",
-    updated: "2026-10-05",
+      "Interval training for runners: how hard to run reps, how long to jog between them, and sample 400 m, 800 m and 1000 m sessions. One a week suits most.",
+    targetQuery: "interval training for runners / interval running workout / interval training program running",
+    updated: "2026-11-30",
     intro: [
-      "Interval training is the highest-intensity tool in a runner's kit — short, fast repetitions separated by recovery that push your aerobic system harder than any other workout type. Done right, intervals raise your VO2max ceiling and translate into faster times at every distance.",
-      "Done wrong, they are the fastest way to accumulate fatigue and end up injured. The tool only works if you understand when and how to use it.",
+      "**TL;DR:** Interval training for runners means repeating hard efforts of 1 to 5 minutes, with easy jogging between them. Run each rep hard but controlled, jog for about as long as the rep took, and keep it to one session a week for most plans. Cap the hard running in one session at the lesser of 8% of your weekly mileage and 10K.",
+      "Intervals raise your aerobic ceiling, called VO2max, and that carries over to races from the 5K to the marathon. Done on tired legs or too often, they are a fast route to fatigue and injury. Below: how to set the pace, sample workouts, a four-week beginner example and when to skip a session. If you would rather have someone set the sessions for you, you can [find a running coach](/coaches).",
     ],
     sections: [
       {
         heading: "What intervals train",
         body: [
-          "Intervals target VO2max — the maximum rate at which your body can deliver and use oxygen during exercise. It is the ceiling on how fast you can run aerobically, and it is highly trainable. By repeatedly pushing your body close to that ceiling in short bursts — then recovering before going again — you stimulate the adaptations that raise it.",
+          "Intervals target VO2max, the maximum rate at which your body can deliver and use oxygen during exercise. It is the ceiling on how fast you can run aerobically, and it is highly trainable. By repeatedly pushing your body close to that ceiling in short bursts, then recovering before going again, you stimulate the adaptations that raise it.",
           "Those adaptations include a stronger heart that pumps more blood per beat, more efficient oxygen delivery to muscles, and a greater density of mitochondria in muscle cells. The cumulative result is a higher aerobic ceiling that makes every other pace feel easier.",
         ],
       },
       {
-        heading: "The right effort level",
+        heading: "How hard to run intervals",
         body: [
-          "Interval effort is roughly 3K to 5K race effort — hard enough that you cannot speak in sentences, but not so hard that you cannot hold the pace for the full rep. If you have raced a recent 5K, your interval pace sits just above that. The effort is uncomfortable but controlled; if you are gasping from the very start of each rep, you are going too fast.",
-          "The most reliable way to find your interval pace is from a recent race result. Enter it into the anystride pace calculator at /calculator and it returns your interval pace directly. Running by pace is more reliable than running by feel for this workout — effort can mislead you, especially early in a session when you feel strong.",
+          "Jack Daniels, whose training definitions the V.O2 app uses, describes interval pace as hard, but no harder than the effort of a race that takes about 10 to 12 minutes. For many runners that sits near 3K to 5K race effort, which is how the Anystride pace calculator labels it. The effort is uncomfortable but controlled. If you are gasping on the first rep, you are going too fast.",
+          "The most reliable way to set the pace is a recent race result. Enter it into the [pace calculator](/calculator) to get your interval pace. Pace beats feel early in a session, when you feel strong and tend to run the first reps too fast.",
         ],
       },
       {
-        heading: "The classic interval formats",
+        heading: "Interval running workouts: sample sessions",
         body: [
-          "Three formats work well for most runners:",
+          "Published sessions differ a little. Where a count is a range, start at the low end. Sources and the date checked are in the last column.",
         ],
-        bullets: [
-          "400-meter repeats (roughly 1 to 2 minutes each) — the classic format for developing leg speed. A set of 6 to 12 x 400m with 90 seconds to 2 minutes of easy jogging between each rep is a complete session. A good entry point for runners new to interval work.",
-          "800-meter or 1K repeats (3 to 5 minutes each) — the most common format in structured training plans. More aerobically demanding than 400s. Five to eight 800m repeats or four to six 1K repeats with roughly equal-time easy jogging recovery is the standard workout.",
-          "1200m to 1600m repeats (5 to 8 minutes each) — used in advanced marathon and half-marathon plans. They develop the ability to sustain hard effort for meaningful distances and build aerobic strength close to tempo intensity.",
+        table: {
+          columns: ["Workout", "Effort", "Recovery (easy jog)", "Source (checked 2026-11-30)"],
+          rows: [
+            ["6 x 400 m", "current 5K to 10K effort", "200 m easy jog or walk", "Triathlon Loop"],
+            ["5 x 1 km", "about current 10K effort", "2 to 3 minutes easy", "Triathlon Loop"],
+            ["6 to 8 x 800 m", "VO2max (I) pace", "2 to 3 minutes jog", "TheRun"],
+            ["5 to 6 x 1000 m, for runners with 6+ months of experience", "VO2max (I) pace", "2.5 to 3 minutes jog", "TheRun"],
+          ],
+        },
+        closing: [
+          "Daniels' definition is the common thread: reps of 1 to 5 minutes, with recovery equal to or slightly shorter than the rep. If your last rep is much slower than your first, lengthen the recovery or cut a rep next time.",
+        ],
+      },
+      {
+        heading: "How much interval running per session",
+        body: [
+          "Daniels caps the total running at interval pace in one session at the lesser of 8% of your weekly mileage and 10K. At 20 miles a week, 8% is 1.6 miles, which is about six 400 m reps or three 800 m reps. At 40 miles a week it is 3.2 miles. The 10K cap only starts to bind at about 78 miles a week.",
+          "Check your weekly mileage before you copy a session from the table above. A 6 x 800 m session is too much for a runner doing 20 miles a week.",
         ],
       },
       {
         heading: "Recovery: how long and what kind",
         body: [
-          "Recovery length is one of the most misunderstood parts of interval training. The goal of the recovery jog is to let your heart rate come down enough to run the next rep at full effort — not to fully recover as if you had just finished a race.",
-          "For most interval formats, a recovery roughly equal to the rep duration works well: a 3-minute 1K rep gets 2 to 3 minutes of easy jogging before the next. Always jog during recovery rather than stopping completely — standing still delays lactate clearance and stiffens the legs. If your heart rate is still high when the recovery period ends, take another minute before starting the next rep.",
+          "Daniels recommends active recovery equal to, or slightly shorter than, the rep before it. A 3-minute rep gets about 2 minutes of easy jogging. Triathlon Loop's 6 x 400 m session uses 200 m of easy jogging or walking between reps (checked 2026-11-30).",
+          "Always jog during recovery rather than stopping completely. Standing still delays lactate clearance and stiffens the legs. If your heart rate is still high when the recovery period ends, take another minute before starting the next rep.",
         ],
       },
       {
@@ -1653,50 +1667,82 @@ export const GUIDES: Guide[] = [
         bullets: [
           "Warmup: 10 to 15 minutes of easy jogging, finishing with 2 to 4 short strides at roughly interval effort. The strides prime your legs and nervous system so the first rep does not come as a shock.",
           "Main set: your chosen interval format. Start at the lower end of the rep range in your first session and add reps gradually over weeks as fitness builds.",
-          "Cooldown: 10 minutes of easy jogging after the final rep. Never stop abruptly after the last hard effort — a brief cooldown aids lactate clearance and prevents the legs from stiffening.",
+          "Cooldown: 10 minutes of easy jogging after the final rep. Never stop abruptly after the last hard effort. A brief cooldown aids lactate clearance and prevents the legs from stiffening.",
+        ],
+      },
+      {
+        heading: "Beginner interval training program: four weeks",
+        body: [
+          "This is one published example, not a prescription. It assumes you already run easily two or three times a week and can run 20 to 30 minutes comfortably. The example adds one interval session in the week alongside easy running. Do not add it on top of a hard week. If you cannot run 20 to 30 minutes yet, start with [5K training plans](/training-plans/5k) first.",
+        ],
+        table: {
+          columns: ["Week", "Main workout", "Recovery"],
+          rows: [
+            ["1", "6 x 1 minute at a controlled 6 to 7 out of 10", "90 seconds easy walk or jog"],
+            ["2", "7 x 1 minute at a similar effort", "90 seconds easy"],
+            ["3", "6 x 90 seconds at a similar effort", "90 seconds easy"],
+            ["4", "5 x 1 minute, comfortably fast", "90 seconds easy"],
+          ],
+        },
+        closing: [
+          "Source: the beginner plan on Triathlon Loop, checked 2026-11-30. Warm up for 10 to 15 minutes and cool down for at least 5 to 10 minutes of easy movement. If a week felt too hard, repeat it or cut reps before adding more.",
         ],
       },
       {
         heading: "How often to do intervals",
         body: [
-          "One interval session per week is the right amount for most runners. Intervals are the most demanding workout in your weekly rotation; fitting two per week requires that all other sessions are genuinely easy, which is difficult to sustain consistently. Schedule your interval session on a day when your legs are fresh — never the day after a long run or another quality workout.",
-          "In a structured training plan, intervals appear most often in the middle phase — after the base-building weeks and before the final race-specific taper. Pfitzinger 18/55 and Higdon intermediate plans include interval sessions during this window, then shift toward race-pace work in the final weeks. Following that progression, rather than adding your own intervals on top, is the safest approach.",
+          "One interval session per week is the right amount for most runners. Intervals are the most demanding workout in your weekly rotation; fitting two per week requires that all other sessions are genuinely easy, which is difficult to sustain consistently. Schedule your interval session on a day when your legs are fresh. Never the day after a long run or another quality workout. Leave easy running or rest between hard sessions; see [rest days between runs](/guides/rest-days-for-runners).",
+          "In a structured plan, intervals usually sit in the middle phase, after the base weeks and before the taper. [Pfitzinger 18/55](/plans/pfitzinger-18-55) schedules VO2max intervals in its sharpening phase. The [Hal Higdon 5K Intermediate plan](/plans/higdon-5k-intermediate) and the [Hal Higdon 10K training plan](/plans/higdon-10k-intermediate) each include a weekly interval day. Following a plan's progression is safer than adding your own intervals on top.",
         ],
       },
       {
         heading: "When to skip intervals",
         body: [
           "Skip intervals when your legs are not fresh, when heat or humidity makes target pace unsafe, or when you are in the final two to three weeks before a goal race. No single workout is worth a heat-related health risk or arriving at the start line with residual fatigue in your legs.",
-          "Also skip them in the first few weeks of a new training plan. Let your body adjust to the new mileage load before adding the most demanding workout type. Most plans build to intervals deliberately — trust that structure rather than front-loading hard sessions in week one.",
+          "Also skip them in the first few weeks of a new training plan. Let your body adjust to the new mileage load before adding the most demanding workout type. Most plans build to intervals deliberately. Trust that structure rather than front-loading hard sessions in week one. If you have not done a [tempo run](/guides/what-is-a-tempo-run) yet, start there.",
         ],
       },
     ],
     faq: [
       {
         q: "How fast should I run intervals?",
-        a: "Roughly 3K to 5K race effort — hard but controlled, not an all-out sprint. For most runners that is about 15 to 30 seconds per mile faster than 5K race pace. Use the anystride pace calculator at /calculator to find your exact interval pace from a recent race result rather than estimating from feel.",
+        a: "Hard but controlled: about the effort you could race for 10 to 12 minutes, which sits near 3K to 5K race effort for many runners (Daniels' interval definition, V.O2, checked 2026-11-30). Enter a recent race into the [pace calculator](/calculator) to get your interval pace.",
       },
       {
         q: "How long should I rest between interval reps?",
-        a: "A rest roughly equal to the rep duration is a solid starting rule — a 3-minute rep gets roughly 2 to 3 minutes of easy jogging recovery. The goal is not full recovery; it is enough recovery to run the next rep at the same quality. Always jog rather than standing still.",
+        a: "Jog for a time equal to, or slightly shorter than, the rep. A 3-minute rep gets about 2 minutes of easy jogging. Jog rather than stand still.",
       },
       {
-        q: "How many interval sessions should I do per week?",
-        a: "One per week is standard for most runners. Two per week works only when all other sessions are genuinely easy. Stacking two quality sessions in a single week is the most common way runners accumulate fatigue without realizing it, leading to stalled fitness or injury.",
+        q: "What is a good interval running workout?",
+        a: "A published starter is 6 x 1 minute at a controlled 6 to 7 out of 10, with 90 seconds of easy walking or jogging, after a 10 to 15 minute warm-up (Triathlon Loop, checked 2026-11-30). Their track introduction is 6 x 400 m at current 5K to 10K effort, with 200 m of easy jogging or walking.",
+      },
+      {
+        q: "How many intervals should I do in one session?",
+        a: "Keep total running at interval pace under the lesser of 8% of your weekly mileage and 10K (Daniels, V.O2, checked 2026-11-30). At 20 miles a week that is 1.6 miles, about six 400 m reps.",
       },
       {
         q: "Can beginners do interval training?",
-        a: "Not right away. Intervals belong after you have a solid aerobic base — typically after 2 to 3 months of consistent easy running. Starting with hill strides and then progressing to short 400-meter repeats is a sensible entry point. Jumping to hard intervals without a base raises injury risk significantly.",
+        a: "Yes, in small doses, once you run easily two or three times a week and can run 20 to 30 minutes. Start with 1-minute efforts and a 90-second walk or jog, as in the four-week example above, before moving to 400 m repeats.",
       },
       {
         q: "What is the difference between intervals and a tempo run?",
-        a: "Pace, duration, and structure. Interval reps are shorter (1 to 8 minutes) and faster (3K to 5K effort) with recovery jogs between them. A tempo run is a sustained 20 to 40 minute effort at a slightly lower intensity (threshold pace, roughly between 10K and half-marathon effort) with no rest mid-workout. Both are quality sessions and most training plans include both.",
+        a: "Intervals are 1 to 5 minute hard reps with jogging between them. A [tempo run](/guides/what-is-a-tempo-run) is a steady effort of about 20 minutes at threshold pace, roughly what you could race for an hour, with no rest in the middle (Daniels, V.O2, checked 2026-11-30). Most plans use both.",
       },
     ],
-    relatedPlans: [
-      "higdon-10k-intermediate",
-      "higdon-half-intermediate-1",
-      "pfitzinger-18-55",
+    relatedPlans: ["higdon-5k-intermediate", "higdon-10k-intermediate", "pfitzinger-18-55"],
+    sources: [
+      {
+        label: "Jack Daniels, V.O2: running intensities (easy, threshold, interval, repetition), checked 2026-11-30",
+        url: "https://vdoto2.com/learn-more/training-definitions",
+      },
+      {
+        label: "Triathlon Loop: running interval training, workouts and a beginner plan, checked 2026-11-30",
+        url: "https://triathlonloop.com/blogs/running/running-interval-training",
+      },
+      {
+        label: "TheRun: interval running workouts from 400 m to 2 km, checked 2026-11-30",
+        url: "https://therun.run/interval-running-workouts/",
+      },
     ],
   },
   {
