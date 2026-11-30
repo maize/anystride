@@ -58,6 +58,8 @@ The GA weekly endpoint now returns `productEvents` with `eventCount` and `totalU
 | --- | --- |
 | `plan_finder_complete` | Valid finder submission; excludes answers |
 | `plan_experiment_exposure` | Enrolled plan page assigned `control` or `treatment`; once per tab session |
+| `homepage_cta_exposure` | Homepage hero CTA slot entered the viewport; once per tab session, with `experiment` and `variant` |
+| `homepage_cta_click` | Homepage primary hero button clicked; once per tab session, with `experiment` and `variant` |
 | `plan_activation_view` | Start module entered the viewport |
 | `plan_activation_start` | Start-date form focused; the date itself is not sent |
 | `plan_activation_abandon` | Start-date form left before a successful start |

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { CoachingWorkspacePreview } from "@/components/CoachingWorkspacePreview";
+import { HomepageCtaAnalytics } from "@/components/HomepageCtaAnalytics";
 import { JsonLd } from "@/components/JsonLd";
 import { homeFaqs } from "@/lib/home-content";
+import { HOMEPAGE_CTA_BOOT_SCRIPT } from "@/lib/homepage-cta";
 import Link from "next/link";
 import { getAllPlans } from "@/lib/plans";
 import { getAllGuides } from "@/lib/guides";
@@ -29,10 +31,25 @@ export default function Home() {
     <div className="mx-auto max-w-5xl px-5">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", "@id": "https://anystride.com/#questions", url: "https://anystride.com/", mainEntity: homeFaqs.map(faq => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }} />
       <section className="py-12 sm:py-20" aria-labelledby="home-heading">
+        <script dangerouslySetInnerHTML={{ __html: HOMEPAGE_CTA_BOOT_SCRIPT }} />
+        <HomepageCtaAnalytics />
         <Reveal><p className="text-sm font-semibold text-brand">For runners and running coaches</p>
           <h1 id="home-heading" className="text-hero-gradient mt-4 max-w-2xl pb-2 text-5xl font-semibold tracking-tighter sm:text-7xl">Training plans and<br className="hidden sm:block" /> coaching for runners.</h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">Find a free training plan or a coach for your next race. Coaches can build plans and manage their athletes here, too.</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"><Link href="#plan-finder" className="action-primary px-3 py-2">Find a training plan</Link><Link href="/coaching" className="action-link">Find a coach →</Link></div>
+          <div className="homepage-cta-slot mt-8" data-homepage-cta-slot="">
+            <div className="homepage-cta-control flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link href="#plan-finder" className="action-primary px-3 py-2" data-homepage-cta="primary">Find a training plan</Link>
+              <Link href="/coaching" className="action-link">Find a coach →</Link>
+            </div>
+            <div className="homepage-cta-treatment">
+              <p className="text-sm font-semibold">Your next step</p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Link href="#plan-finder" className="action-primary" data-homepage-cta="primary">Find your free plan</Link>
+                <Link href="/coaching" className="action-link">Find a coach →</Link>
+              </div>
+              <p className="mt-3 max-w-xl text-sm text-muted-foreground">A few questions on this page. No account needed.</p>
+            </div>
+          </div>
           <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm"><Link href="#account-preview" className="text-brand underline underline-offset-4">Preview your account →</Link><Link href="#coaching-workspace" className="text-brand underline underline-offset-4">Tools for coaches →</Link></p>
           <p className="mt-4 max-w-xl text-sm text-muted-foreground">Free plans need no account. Coaching tools are in early access; coach applications are reviewed.</p>
         </Reveal>

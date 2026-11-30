@@ -1,6 +1,8 @@
 /** Stable event names shared by the browser and the weekly GA report. */
 export const PRODUCT_EVENTS = [
   "plan_finder_complete",
+  "homepage_cta_exposure",
+  "homepage_cta_click",
   "plan_experiment_exposure",
   "plan_activation_view",
   "plan_activation_start",
@@ -135,8 +137,8 @@ export function productEventParameters(input: Record<string, unknown>) {
   if (input.coaching_focus === "beginners" || input.coaching_focus === "half-marathon" || input.coaching_focus === "marathon") safe.coaching_focus = input.coaching_focus;
   if (input.method === "email") safe.method = "email";
   if (input.entry === "coach" || input.entry === "runner" || input.entry === "checkout" || input.entry === "invite") safe.entry = input.entry;
-  if (input.experiment === "plan_start_cta") safe.experiment = "plan_start_cta";
-  if (safe.experiment === "plan_start_cta" && (input.variant === "control" || input.variant === "treatment")) safe.variant = input.variant;
+  if (input.experiment === "plan_start_cta" || input.experiment === "homepage_cta") safe.experiment = input.experiment;
+  if ((safe.experiment === "plan_start_cta" || safe.experiment === "homepage_cta") && (input.variant === "control" || input.variant === "treatment")) safe.variant = input.variant;
   if (typeof input.last_field === "string" && (LAST_FIELDS as readonly string[]).includes(input.last_field)) safe.last_field = input.last_field;
   if (typeof input.step_name === "string" && Object.hasOwn(STEPS, input.step_name)) {
     const step = input.step_name as AnalyticsStepName;
