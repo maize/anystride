@@ -246,6 +246,15 @@ test("the boot script assigns a variant before paint and stores no visitor data"
   assert.equal(execute("treatment", "anystride_xv=plan_start_cta.control", 0.1).variant, "treatment");
   assert.equal(execute("runner@example.com", "anystride_xv=plan_start_cta.treatment", 0.1).stored, "treatment");
   assert.equal(execute("2026-04-12", "", 0.2).stored, "control");
+  assert.equal(execute(null, "anystride_xv=control", 0.9).variant, "control");
+  const preserved = execute(null, "anystride_xv=homepage_cta.treatment~plan_start_cta.control", 0.9);
+  assert.equal(preserved.variant, "control");
+  assert.equal(preserved.stored, "control");
+  assert.equal(preserved.cookie.includes("homepage_cta.treatment"), true);
+  assert.equal(preserved.cookie.includes("plan_start_cta.control"), true);
+  const added = execute("treatment", "anystride_xv=homepage_cta.control", 0.1);
+  assert.equal(added.variant, "treatment");
+  assert.equal(added.cookie.includes("homepage_cta.control~plan_start_cta.treatment"), true);
   const replaced = JSON.stringify(execute("runner@example.com", "anystride_xv=2026-04-12", 0.9));
   assert.equal(replaced.includes("example.com"), false);
   assert.equal(replaced.includes("2026"), false);

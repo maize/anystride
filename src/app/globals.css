@@ -168,6 +168,21 @@ html[data-plan-start="control"] .plan-start-slot {
   overflow: hidden;
 }
 
+/* Homepage CTA experiment. Default and control keep the current button row. Treatment is in the HTML but hidden until the boot script sets the variant, so the first paint already has its height. Floors are the measured treatment block plus 8px: 192px below 358px, where the button wraps, and 112px from there. */
+.homepage-cta-treatment {
+  display: none;
+}
+html[data-homepage-cta="treatment"] .homepage-cta-control {
+  display: none;
+}
+html[data-homepage-cta="treatment"] .homepage-cta-treatment {
+  display: block;
+  min-height: 200px;
+}
+@media (min-width: 358px) {
+  html[data-homepage-cta="treatment"] .homepage-cta-treatment { min-height: 120px; }
+}
+
 @media print {
   body::before, body > header, body > footer, .plan-start-slot { display: none; }
   .reveal.is-pending { opacity: 1; transform: none; }

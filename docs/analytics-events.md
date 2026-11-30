@@ -88,7 +88,7 @@ Full schedules already start from the date form on the plan page (`plan_activate
 
 `last_field` is `start_date` or `distance_unit`. It is the control name, not the date or the unit the visitor picked. `experiment` is `plan_start_cta`. `variant` is `control` or `treatment`. A variant is kept only when the experiment id is present.
 
-Enrolled pages are listed in `PLAN_START_EXPERIMENT_SLUGS`. Today that is `/plans/pfitzinger-18-55`. Other plan slugs can be added there. The assignment is a 50/50 draw stored in the `anystride_xv` cookie and in local storage under `anystride:experiment:plan_start_cta`. Nothing else is stored. The same browser keeps the same variant. Control is the current page. Treatment adds an above-the-fold start path; on an explainer page that path saves a start date and downloads week markers only, not the book’s daily workouts.
+Enrolled pages are listed in `PLAN_START_EXPERIMENT_SLUGS`. Today that is `/plans/pfitzinger-18-55`. Other plan slugs can be added there. The assignment is a 50/50 draw stored in the `anystride_xv` cookie and in local storage under `anystride:experiment:plan_start_cta`. The cookie can also hold the homepage experiment’s own token; this experiment only reads and writes `plan_start_cta`. Nothing personal is stored. The same browser keeps the same variant. Control is the current page. Treatment adds an above-the-fold start path; on an explainer page that path saves a start date and downloads week markers only, not the book’s daily workouts.
 
 `plan_experiment_exposure` is the denominator for a landing-session comparison. It is one hit per tab session on the enrolled page, which is close to a landing session and is not GA4’s own session count. `plan_activation_view` does not fire for control on an explainer page, because that page has no start module.
 
@@ -110,6 +110,38 @@ Secondary metrics, same filters:
 - `plan_calendar_download` ÷ `plan_activated`
 
 Do not mark the abandon, view or exposure events as key events.
+
+## Homepage hero CTA
+
+`/` runs a separate 50/50 test, `homepage_cta`. It does not enroll any other page, and it does not change the Pfitzinger plan test. Control is the current hero button, “Find a training plan”, linking to `#plan-finder`. Treatment uses the same destination with a full-size primary button labeled “Find your free plan”, a “Your next step” label, and the line “A few questions on this page. No account needed.” The static HTML is control. The boot script sets the variant before paint and reserves the treatment block so the links under it do not move. The page title, meta description and h1 stay the same.
+
+Assignment is stored in local storage under `anystride:experiment:homepage_cta` and in the shared `anystride_xv` cookie as `homepage_cta.control` or `homepage_cta.treatment`. A `plan_start_cta` token in that cookie is left in place. Local storage wins when both are present. Nothing else is stored. The same browser keeps the same variant. A bare `control` or `treatment` cookie is the original plan experiment value and is not reused as the homepage variant.
+
+| Event | When it fires | Params |
+| --- | --- | --- |
+| `homepage_cta_exposure` | Any part of the hero CTA slot is in the viewport. Once per tab session. It does not fire on pages other than `/`, and it does not fire if the slot is never visible | `experiment`, `variant` |
+| `homepage_cta_click` | The visitor clicks the visible primary hero button, the one that opens the plan finder. Once per tab session. The “Find a coach” link does not fire it | `experiment`, `variant` |
+
+`experiment` is `homepage_cta`. `variant` is `control` or `treatment`. A variant is kept only when that experiment id is present. The button label is not a parameter.
+
+`homepage_cta_exposure` is one hit per tab session on `/`. That is close to a landing session and is not GA4’s own session count.
+
+Read the result in Explore:
+
+1. Register event-scoped custom dimensions for `experiment` and `variant` if they are not already dimensions.
+2. Rows: `variant`. Columns or a filter breakdown: Event name.
+3. Filter `experiment` exactly `homepage_cta`.
+4. Values: Event count.
+5. Keep `homepage_cta_exposure` and `homepage_cta_click`.
+
+Primary metric: `homepage_cta_click` event count ÷ `homepage_cta_exposure` event count, compared by `variant`.
+
+Secondary metrics:
+
+- Bounce rate for sessions whose landing page is `/`. Build a session segment that contains `homepage_cta_exposure` with the variant under test. Direct traffic bounces much more than organic traffic and may include bots, so do not call the test from Direct bounce alone.
+- `sign_up_start` and `sign_up` inside that same session segment. Those events do not carry `experiment` or `variant`.
+
+Do not mark `homepage_cta_exposure` or `homepage_cta_click` as key events.
 
 ## Events already on the site
 
