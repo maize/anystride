@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { JsonLd } from "./JsonLd";
 import { CoachingWorkspacePreview } from "./CoachingWorkspacePreview";
-import { coachingCompetitors, comparisonChecked, type CoachingCompetitor } from "@/lib/coaching-comparisons";
+import { alternativeBuyerAnswers, coachingCompetitors, comparisonChecked, type CoachingCompetitor } from "@/lib/coaching-comparisons";
+import { formatLongDate } from "@/lib/format-date";
 import { storefrontFeeDescription, workspacePricingDescription } from "@/lib/public-product";
 
 export function CoachingComparison({ competitor }: { competitor: CoachingCompetitor }) {
@@ -13,7 +14,8 @@ export function CoachingComparison({ competitor }: { competitor: CoachingCompeti
     <p className="eyebrow mt-6">For independent running coaches</p>
     <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">An alternative to {entry.name}?</h1>
     <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{entry.consideration}</p>
-    <p className="mt-5 text-sm text-muted-foreground">Published by Anystride. Competitor information checked {comparisonChecked}. This is a comparison of published features, not a hands-on review of the competitor’s account.</p>
+    <p className="mt-5 text-sm text-muted-foreground">Updated <time dateTime={comparisonChecked}>{formatLongDate(comparisonChecked)}</time>. Published by Anystride. Competitor information checked {comparisonChecked}. This is a comparison of published features, not a hands-on review of the competitor’s account.</p>
+    <section className="my-10"><h2 className="text-2xl font-semibold">{alternativeBuyerAnswers[competitor].question}</h2><p className="mt-4 max-w-2xl text-muted-foreground">{alternativeBuyerAnswers[competitor].answer}</p><p className="mt-4 max-w-2xl text-muted-foreground">{alternativeBuyerAnswers[competitor].crossLink.sentence}{" "}<Link href={alternativeBuyerAnswers[competitor].crossLink.href} className="font-medium text-brand underline underline-offset-2">{alternativeBuyerAnswers[competitor].crossLink.label}</Link>.</p></section>
     <div className="mt-6 flex flex-wrap gap-6"><Link href="#account-preview" className="action-primary">Explore the workspace</Link><Link href="/for-coaches/switching" className="action-link">Plan your first week →</Link></div>
     <section className="my-10 rounded-xl bg-muted p-6"><h2 className="text-xl font-semibold">When {entry.name} is the better fit</h2><p className="mt-3 text-muted-foreground">{entry.strength}</p></section>
     <section aria-labelledby="features-heading"><h2 id="features-heading" className="text-2xl font-semibold">Compare the work you need to do</h2>

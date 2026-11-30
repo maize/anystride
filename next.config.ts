@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
       { key: "Referrer-Policy", value: "no-referrer" },
     ] }];
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/:path*\\.md", destination: "/md/:path*" },
+      ],
+    };
+  },
   async redirects() {
     return [
       { source: "/coaching", destination: "/coaches", permanent: true },

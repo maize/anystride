@@ -13,6 +13,8 @@ import {
 import { citySlug } from "@/lib/slug";
 import { CoachCard } from "@/components/CoachCard";
 import { JsonLd } from "@/components/JsonLd";
+import { formatLongDate } from "@/lib/format-date";
+import { runningCoachCityFinderAnswer, runningCoachCityHeading, runningCoachCityPageUpdated, runningCoachCityQuestion, runningCoachCityTitle } from "@/lib/running-coach-city";
 
 export const dynamic = "force-dynamic";
 
@@ -35,10 +37,9 @@ export async function generateMetadata({
   const { city: slug } = await params;
   const { city } = await loadCity(slug);
   if (!city) return { title: "Coaches not found" };
-  const where = city === "Online" ? "online" : `in ${city}`;
   return {
-    title: `Running coaches ${where}`,
-    description: `Find running coaches ${where} — browse profiles by focus and format, then connect with the coach directly. Free, community-built directory.`,
+    title: runningCoachCityTitle(city),
+    description: `Find running coaches ${city === "Online" ? "online" : `in ${city}`} — browse profiles by focus and format, then connect with the coach directly. Free, community-built directory.`,
     alternates: { canonical: `/running-coaches/${citySlug(city)}` },
   };
 }
@@ -53,6 +54,8 @@ export default async function CityCoachesPage({
   const isOnline = city === "Online";
   const coaches = isOnline ? catalog.filter(coach => coach.format === "online" || coach.format === "hybrid") : filterCoachCatalog(catalog, { city });
   const where = isOnline ? "online" : `in ${city}`;
+  const heading = runningCoachCityHeading(city);
+  const [finderCount, finderDisclaimer] = runningCoachCityFinderAnswer(city, coaches);
   const url = `https://anystride.com/running-coaches/${citySlug(city)}`;
 
   return (
@@ -61,7 +64,7 @@ export default async function CityCoachesPage({
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: `Running coaches ${where}`,
+          name: heading,
           url,
           about: coaches.map((c) => {
             const email = c.link.startsWith("mailto:")
@@ -85,13 +88,25 @@ export default async function CityCoachesPage({
       </Link>
 
       <h1 className="text-hero-gradient mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-        Running coaches {where}
+        {heading}
       </h1>
+      <p className="mt-2 text-sm text-muted-foreground">Updated <time dateTime={runningCoachCityPageUpdated}>{formatLongDate(runningCoachCityPageUpdated)}</time></p>
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
         {isOnline
           ? "Online running coaches who work with runners anywhere — from your first 5K to a marathon PR. Browse profiles and connect directly."
           : `Looking for a running coach ${where}? Browse coaches below by focus and format, then connect with them directly. Each profile links to the coach's own site.`}
       </p>
+
+      <section className="mt-8" aria-labelledby="find-a-coach">
+        <h2 id="find-a-coach" className="text-xl font-semibold">{runningCoachCityQuestion(city)}</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">{finderCount} {finderDisclaimer}</p>
+        {!isOnline && (
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Runners who are just starting can also compare{" "}
+            <Link href="/coaching/focus/beginners" className="font-medium text-brand underline underline-offset-2">running coaches for beginners</Link>.
+          </p>
+        )}
+      </section>
 
       {isOnline && <section className="mt-8 rounded-xl bg-muted p-6" aria-labelledby="online-fit"><h2 id="online-fit" className="text-xl font-semibold">Compare the support, not just the location</h2><p className="mt-3 text-sm text-muted-foreground">These profiles list online or hybrid coaching, including coaches based in a city. Confirm whether they can work with you in your country and time zone. Directory listings do not establish current availability.</p><ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-muted-foreground"><li>Ask how often your coach reviews training and how you contact them.</li><li>Confirm the full price, minimum commitment and cancellation terms.</li><li>Check the required training app, equipment and feedback channels.</li></ul><div className="mt-4 flex flex-wrap gap-6"><Link href="/coaching/focus/beginners" className="action-link">New to running →</Link><Link href="/coaching/focus/half-marathon" className="action-link">Half marathon coaching →</Link><Link href="/coaching/focus/marathon" className="action-link">Marathon coaching →</Link><Link href="/#account-preview" className="action-link">Explore the account preview →</Link></div></section>}
 

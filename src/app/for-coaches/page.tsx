@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { coachingCompetitors } from "@/lib/coaching-comparisons";
+import { markdownAlternate } from "@/lib/markdown-alternate";
 import { storefrontFeeDescription, workspacePricingDescription } from "@/lib/public-product";
 import { Reveal } from "@/components/Reveal";
 
@@ -11,7 +12,7 @@ const title = "Running Coach Software for Independent Coaches | Anystride";
 const description = "Invite athletes, build 1 to 24 week plans, assign workouts and sell coaching. No Garmin or COROS sync or watch delivery. Free account, approval required, 10% commission including payment processing.";
 export const metadata: Metadata = {
   title: { absolute: title }, description,
-  alternates: { canonical: "/for-coaches" },
+  alternates: markdownAlternate("/for-coaches"),
   openGraph: { title, description, url: "/for-coaches", type: "website" },
 };
 const action = "inline-flex items-center justify-center rounded-full bg-brand px-6 py-4 text-base font-semibold text-brand-foreground transition-opacity duration-300 ease-stride hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand";

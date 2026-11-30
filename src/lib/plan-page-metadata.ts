@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { TrainingPlan } from "@/data/types";
+import { markdownAlternate } from "@/lib/markdown-alternate";
 
 /**
  * Titles and descriptions for /plans/[slug].
@@ -48,7 +49,7 @@ export function planRouteMetadata(
   return {
     title,
     description,
-    alternates: { canonical: `/plans/${plan.slug}` },
+    alternates: markdownAlternate(`/plans/${plan.slug}`),
     // Setting openGraph replaces the root layout object, so siteName is repeated.
     openGraph: {
       title,

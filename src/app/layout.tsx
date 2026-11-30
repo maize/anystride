@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { ConfirmedAuthAnalytics } from "@/components/ConfirmedAuthAnalytics";
 import { GA_MEASUREMENT_ID } from "@/lib/ga-id";
+import { productOneLiner } from "@/lib/public-product";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,12 +26,10 @@ export const metadata: Metadata = {
     default: "anystride — Running plans & personal coaching",
     template: "%s · anystride",
   },
-  description:
-    "Find free running plans, discover independent coaches, and explore personal coaching services for your next running goal.",
+  description: productOneLiner,
   openGraph: {
     title: "anystride — Running plans & personal coaching",
-    description:
-      "Find free running plans and independent coaches. Coaches can manage athletes, assign training and sell services.",
+    description: productOneLiner,
     url: "https://anystride.com",
     siteName: "anystride",
     type: "website",
@@ -130,6 +129,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "anystride",
               url: "https://anystride.com",
+              description: productOneLiner,
             },
           }}
         />

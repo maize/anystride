@@ -1,6 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Anystride is a running platform with free training plans and a coach directory for runners, and training and storefront tools for independent running coaches.
 
-## Getting Started
+## Development
 
 First, run the development server:
 

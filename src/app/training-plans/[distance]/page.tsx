@@ -86,6 +86,13 @@ export default async function DistanceHubPage({
         the days you can train. Complete schedules are free to follow here.
         Method overviews explain a plan and link to its official source.
       </p>
+      {distance === "10k" && (
+        <p className="mt-4 max-w-2xl text-muted-foreground">
+          If the opening week is more running than you do now, a{" "}
+          <Link href="/plans/base-building-4-week" className="font-medium text-brand underline underline-offset-4">4-week base building plan</Link>
+          {" "}builds an easy aerobic routine before a 10K schedule.
+        </p>
+      )}
       {distance === "marathon" && (
         <p className="mt-4 max-w-2xl text-muted-foreground">
           <Link

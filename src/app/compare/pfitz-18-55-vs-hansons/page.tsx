@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
+import { markdownAlternate } from "@/lib/markdown-alternate";
 
 const TITLE = "Pfitz 18/55 vs Hansons: which marathon plan fits you?";
 const DESCRIPTION =
@@ -16,7 +17,7 @@ const HANSONS_BOOK = "https://lukehumphreyrunning.com/wp-content/uploads/2015/11
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/compare/pfitz-18-55-vs-hansons" },
+  alternates: markdownAlternate("/compare/pfitz-18-55-vs-hansons"),
 };
 
 type Part = string | { href: string; label: string };

@@ -193,7 +193,7 @@ export default async function CoachingPage({
               href={`/running-coaches/${citySlug(c)}`}
               className="action-link mr-4"
             >
-              {c === "Online" ? "Online coaches" : `${c} coaches`}
+              {c === "Online" ? "Online coaches" : c === "San Francisco" ? "running coach in San Francisco" : `${c} coaches`}
             </Link>
           ))}
         </div>

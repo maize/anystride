@@ -7,7 +7,9 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const revisions = getSiteRevisions();
   const [paths, profiles] = await Promise.all([getAllSitePathsWithDiscovered(), publicStorefronts().catch(() => [])]);
-  return [...paths, ...profiles.map((profile) => `/coaching/with/${profile.slug}`)].map((path) => ({
+  return [...paths, ...profiles.map((profile) => `/coaching/with/${profile.slug}`)]
+    .filter((path) => !path.endsWith(".md"))
+    .map((path) => ({
     url: `${BASE}${path}`,
     lastModified: revisions.get(path),
     changeFrequency: path === "/" ? "weekly" : "monthly",

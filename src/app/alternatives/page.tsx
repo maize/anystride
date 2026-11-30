@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { coachingCompetitors, comparisonChecked } from "@/lib/coaching-comparisons";
+import { alternativesIndexChecked, coachingCompetitors } from "@/lib/coaching-comparisons";
+import { markdownAlternate } from "@/lib/markdown-alternate";
 import { workspacePricingDescription } from "@/lib/public-product";
 
 const title = "Anystride vs Final Surge vs V.O2 for Running Coaches";
@@ -9,7 +10,7 @@ const description = "Final Surge for team tools and devices. V.O2 for custom VDO
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: "/alternatives" },
+  alternates: markdownAlternate("/alternatives"),
   openGraph: { title, description, url: "/alternatives", type: "website" },
 };
 
@@ -23,7 +24,7 @@ export default function AlternativesPage() {
         <Link href="/for-coaches" className="font-medium text-brand underline underline-offset-2">Anystride’s running coach software</Link>
         {" "}covers invitations, 1 to 24 week plans, workout assignment and result review. {workspacePricingDescription} Coach approval is required before athlete tools open.
       </p>
-      <p className="mt-4 text-sm text-muted-foreground">Published by Anystride. Sources checked {comparisonChecked}. We describe our limitations alongside our features.</p>
+      <p className="mt-4 text-sm text-muted-foreground">Published by Anystride. Sources checked {alternativesIndexChecked}. We describe our limitations alongside our features.</p>
       <div className="mt-10 divide-y divide-border">
         {Object.entries(coachingCompetitors).map(([slug, entry]) => (
           <article key={slug} className="py-8">
