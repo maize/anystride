@@ -212,12 +212,17 @@ test("marketplace API rejects CSRF, missing authentication, invalid bodies and p
   assert.doesNotMatch(await failed.text(), /private-password/);
 });
 
-test("private account entry uses document navigation and analytics are excluded", () => {
+test("private account entry uses document navigation and analytics stay off the workspace", () => {
   const layout = readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
   const analytics = readFileSync(new URL("../src/components/SiteAnalytics.tsx", import.meta.url), "utf8");
+  const { googleTagScope } = load("src/lib/product-events.ts");
   assert.match(layout, /<a href="\/account"/);
-  assert.match(analytics, /pathname\.startsWith\("\/account\/"\)/);
+  assert.match(analytics, /googleTagScope/);
   assert.match(analytics, /return null/);
+  assert.equal(googleTagScope("/account/sign-in"), "off");
+  assert.equal(googleTagScope("/account/orders/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"), "off");
+  assert.equal(googleTagScope("/account/checkout/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"), "checkout");
+  assert.equal(googleTagScope("/coaching/with/axel-coaching-fr-en"), "public");
 });
 
 test("local marketplace runner requires an explicit test-only Stripe opt-in", () => {

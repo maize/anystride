@@ -16,13 +16,14 @@ export interface Storefront { profile: StorefrontProfile; offers: StorefrontOffe
 const profileColumns = "p.slug,c.name,c.bio,c.credentials,p.headline,p.location,p.photo_url,p.specialties,p.approach,p.published,p.version";
 const offerColumns = "s.id,s.title,s.description,s.amount,s.currency,s.duration_weeks,s.status,s.version,o.kind,o.inclusions,o.delivery,o.cancellation,o.available";
 
-export async function publicStorefront(slug: string): Promise<Storefront | null> {
+export async function publicStorefront(slug: string): Promise<(Storefront & { coachId: string }) | null> {
   if (!marketplaceEnabled()) return null;
   return marketplaceTransaction(async (db) => {
-    const { rows: [profile] } = await db.query<StorefrontProfile>(`SELECT ${profileColumns} FROM marketplace_storefronts p JOIN marketplace_coaches c ON c.user_id=p.coach_id WHERE p.slug=$1 AND p.published AND c.status='approved'`, [slug]);
-    if (!profile) return null;
+    const { rows: [row] } = await db.query<StorefrontProfile & { coach_id: string }>(`SELECT ${profileColumns},p.coach_id FROM marketplace_storefronts p JOIN marketplace_coaches c ON c.user_id=p.coach_id WHERE p.slug=$1 AND p.published AND c.status='approved'`, [slug]);
+    if (!row) return null;
+    const { coach_id: coachId, ...profile } = row;
     const { rows: offers } = await db.query<StorefrontOffer>(`SELECT ${offerColumns} FROM marketplace_services s JOIN marketplace_storefront_offers o ON o.service_id=s.id JOIN marketplace_storefronts p ON p.coach_id=s.coach_id WHERE p.slug=$1 AND s.deleted_at IS NULL AND s.status='approved' ORDER BY s.amount,s.id`, [slug]);
-    return { profile, offers };
+    return { profile, offers, coachId };
   });
 }
 

@@ -86,6 +86,46 @@ export function publicPagePath(value: string) {
   return value;
 }
 
+/**
+ * Checkout repeats a public offer and does not show an email, so the tag may load.
+ * Sign-in, the workspace and the order page show an email or a contact address, so the tag stays off.
+ */
+export function googleTagScope(pathname: string): "off" | "checkout" | "public" {
+  if (!pathname || pathname === "/coaching/payment-return") return "off";
+  if (pathname === "/account/checkout" || pathname.startsWith("/account/checkout/")) return "checkout";
+  if (pathname === "/account" || pathname.startsWith("/account/")) return "off";
+  return "public";
+}
+
+export interface ViewableOfferInput {
+  id: string;
+  kind: string;
+  available: boolean;
+  amount: number;
+  currency: string;
+}
+
+export interface ViewableOfferItem {
+  itemId: string;
+  itemCategory: ItemCategory;
+  value: number;
+  currency: "USD" | "EUR" | "GBP";
+}
+
+/** Live offers a buyer can purchase. The coach's own offers and test mode are omitted. */
+export function viewableOfferItems(offers: readonly ViewableOfferInput[], options: { live: boolean; viewerIsOwner: boolean }): ViewableOfferItem[] {
+  if (!options.live || options.viewerIsOwner) return [];
+  const items: ViewableOfferItem[] = [];
+  for (const offer of offers) {
+    if (!offer.available || !UUID.test(offer.id) || (offer.kind !== "package" && offer.kind !== "consultation")) continue;
+    const value = majorCurrencyValue(offer.amount);
+    const currency = offer.currency.toUpperCase();
+    if (value === null || (currency !== "USD" && currency !== "EUR" && currency !== "GBP")) continue;
+    items.push({ itemId: offer.id, itemCategory: offer.kind, value, currency });
+  }
+  return items;
+}
+
 /** Landing sections where scroll depth and engaged time are measured. */
 export function isEngagementPath(pathname: string) {
   const path = publicPagePath(pathname);

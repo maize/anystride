@@ -1,6 +1,6 @@
 # Analytics events
 
-Google Analytics 4 is loaded on public pages with measurement id `G-QHBHKRHCZJ` (property `539727341`). Account pages do not load the analytics script. Confirmed signup, storefront and purchase events from those pages are sent as single hits, with the same Do Not Track and Global Privacy Control checks as the public tag. Nothing in this list includes an email, name, message, training detail or Strava field.
+Google Analytics 4 is loaded on public pages, and on the service checkout page `/account/checkout/[serviceId]`, with measurement id `G-QHBHKRHCZJ` (property `539727341`). It is not loaded on sign-in, sign-up, the logged-in coach or athlete workspace, order pages, or `/coaching/payment-return`. The order page shows the signed-in email and, after payment, a contact email, so the tag stays off there. Signup, storefront and purchase events from pages without the tag are sent as single hits, with the same Do Not Track and Global Privacy Control checks as the public tag. Nothing in this list includes an email, name, user id, message, training detail or Strava field.
 
 Events are sent only on `anystride.com` and `www.anystride.com`, and only in production. Preview and local hosts are ignored. PostHog, when configured, receives the same product events on public pages only. It does not receive `page_view`, `scroll_depth` or `engaged_time`.
 
@@ -44,24 +44,28 @@ Step names and numbers:
 
 ## Service purchase
 
-Paid purchases are one-time coaching packages and consultations on a published storefront. The buyer reviews the offer at `/account/checkout/[serviceId]`, then continues to Stripe Checkout. Payment is confirmed only when the order status is `paid` or `partially_refunded` on `/account/orders/[orderId]`. The return URL alone does not confirm payment.
+Paid purchases are one-time coaching packages and consultations on a published storefront. The public offer is `/coaching/with/[slug]`. Its buy button opens `/account/checkout/[serviceId]`, then Stripe Checkout. Payment is confirmed only when the order status is `paid` or `partially_refunded` on `/account/orders/[orderId]`. The return URL alone does not confirm payment.
 
-These events fire for live payments only. Test mode and the separate sandbox workspace checkout are omitted so they are not counted as revenue.
+These events fire for live payments only. Test mode, unavailable offers, a coach viewing their own offers, and the separate sandbox workspace checkout are omitted so they are not counted as revenue.
 
 | Event | When it fires | Params |
 | --- | --- | --- |
-| `view_item` | A signed-out or signed-in buyer opens a live, available offer that is not their own. Once per item per session | `currency`, `value`, `items` |
-| `begin_checkout` | Stripe Checkout is opened. Once per order id per session | `currency`, `value`, `transaction_id`, `items` |
-| `checkout_abandon` | A signed-in buyer leaves the offer page without opening Stripe | `currency`, `value`, `items`, `step_name` = `offer`, `step_number` = `1` |
-| `purchase` | The buyer opens an order whose server status is paid or partially refunded. Once per order, including later visits | `currency`, `value`, `transaction_id`, `items` |
+| `view_item` | A signed-out or signed-in buyer opens a public coach page that shows a live, available offer that is not their own, or opens that checkout URL directly. Once per item per session | `currency`, `value`, `items` |
+| `begin_checkout` | Stripe Checkout is opened from the checkout page. Once per order id per session. Sent with a beacon so the redirect to Stripe does not drop it | `currency`, `value`, `transaction_id`, `items` |
+| `checkout_abandon` | A signed-in buyer leaves the checkout page without opening Stripe | `currency`, `value`, `items`, `step_name` = `offer`, `step_number` = `1` |
+| `purchase` | The buyer opens an order whose server status is paid or partially refunded. Once per order, including later visits. Sent as a direct hit because the order page does not load the tag | `currency`, `value`, `transaction_id`, `items` |
 
-`value` is the original service price in major currency units (USD, EUR or GBP), from 1 to 1,000. A partial refund still reports the original total. `transaction_id` is the order id. Each `items` entry is `{ item_id, item_category, price, quantity }`. `item_id` is the service id. `item_category` is `package` or `consultation`. Titles, coach names and emails are not included.
+`value` is the original service price in major currency units (USD, EUR or GBP), from 1 to 1,000. A partial refund still reports the original total. `transaction_id` is the order id. Each `items` entry is `{ item_id, item_category, price, quantity }`. `item_id` is the service id. `item_category` is `package` or `consultation`. Titles, coach names, emails and user ids are not included.
 
-Leaving the offer to create an account does not fire `checkout_abandon`. That drop-off is `view_item` without `begin_checkout`, plus `sign_up_start` with `entry` = `checkout` if they use the email form. Drop-off on the Stripe page is `begin_checkout` without `purchase`. The site cannot see which Stripe field they last used.
+The public page sends one `view_item` for each offer that is available to buy. Opening checkout later in the same browser session does not send it again. Checkout loads the Google tag because that page repeats the public offer and does not show an email address. Its automatic page view uses the generic account title and the service id in the path. The workspace header, which shows the signed-in email, is not on checkout.
+
+The order page does not load the tag. The purchase hit includes the page path without a query string, and it does not include the document title or referrer.
+
+Leaving checkout to create an account does not fire `checkout_abandon`. That drop-off is `view_item` without `begin_checkout`, plus `sign_up_start` with `entry` = `checkout` if they use the email form. Drop-off on the Stripe page is `begin_checkout` without `purchase`. The site cannot see which Stripe field they last used.
 
 ## Public pages, bounce and engagement
 
-The Google tag sends the first page view for a full document load. After that, each new public pathname from the App Router sends one `page_view`. Rendering the same path again does not send another. Those later views set `page_path` and `page_location` without the query string. Account paths and `/coaching/payment-return` are not page views.
+The Google tag sends the first page view for a full document load on a public page and on `/account/checkout/[serviceId]`. After that, each new public pathname from the App Router sends one `page_view`. Rendering the same path again does not send another. Those later views set `page_path` and `page_location` without the query string. Other account paths and `/coaching/payment-return` are not page views.
 
 | Event | When it fires | Params |
 | --- | --- | --- |
@@ -204,7 +208,7 @@ Compare `login` beside this funnel. It is the returning branch of the same email
 2. `begin_checkout`
 3. `purchase`
 
-Break this down by `item_category` (`package` or `consultation`). Use `value` and `currency` on `purchase` for revenue. `checkout_abandon` is only the signed-in offer page. Stripe drop-off is step 2 without step 3.
+Break this down by `item_category` (`package` or `consultation`). Use `value` and `currency` on `purchase` for revenue. `checkout_abandon` is only the signed-in checkout page. Stripe drop-off is step 2 without step 3. Use user scope for this funnel: the first `view_item` on a new visit can be sent before the tag finishes loading, and Stripe can open in a later session. The client id is shared. The order id is not a user id.
 
 ## Key events to mark
 
