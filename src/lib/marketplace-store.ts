@@ -108,12 +108,20 @@ export async function marketplacePublicCatalog(): Promise<PublicMarketplaceServi
 /** Only reviewed public fields; no email, account identifiers or private requests. */
 export async function publicApprovedCoaches() {
   if (!marketplaceEnabled()) return [];
-  const { rows } = await marketplacePool().query<{ name: string; bio: string; credentials: string; slug: string | null; directory_slug: string | null }>(`
-    SELECT c.name,c.bio,c.credentials,p.slug,(SELECT m.directory_slug FROM coach_profile_merges m WHERE m.coach_id=c.user_id ORDER BY m.created_at,m.directory_slug LIMIT 1) AS directory_slug
+  const { rows } = await marketplacePool().query<{ name: string; bio: string; credentials: string; public_slug: string; slug: string | null; directory_slug: string | null }>(`
+    SELECT c.name,c.bio,c.credentials,md5(c.user_id) AS public_slug,p.slug,(SELECT m.directory_slug FROM coach_profile_merges m WHERE m.coach_id=c.user_id ORDER BY m.created_at,m.directory_slug LIMIT 1) AS directory_slug
     FROM marketplace_coaches c
     LEFT JOIN marketplace_storefronts p ON p.coach_id=c.user_id AND p.published
     WHERE c.status='approved' ORDER BY c.name,c.user_id LIMIT 100`);
   return rows;
+}
+
+/** Approved application fields only; draft storefront details never become public. */
+export async function publicApprovedCoach(slug: string) {
+  if (!marketplaceEnabled() || !/^[a-f0-9]{32}$/.test(slug)) return null;
+  const { rows } = await marketplacePool().query<{ name: string; bio: string; credentials: string }>(
+    "SELECT name,bio,credentials FROM marketplace_coaches WHERE status='approved' AND md5(user_id)=$1", [slug]);
+  return rows[0] ?? null;
 }
 
 export async function actOnMarketplace(actor: MarketplaceActor, input: MarketplaceAction): Promise<{ saved: boolean; notification?: ReviewNotification }> {

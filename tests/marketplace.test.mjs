@@ -273,9 +273,13 @@ test("approved coaches are listed without services or a storefront; suspension r
   assert.equal(listing.bio, application.bio);
   assert.equal(listing.credentials, application.credentials);
   assert.equal(listing.slug, null);
-  assert.deepEqual(Object.keys(listing).sort(), ["bio", "credentials", "directory_slug", "name", "slug"]);
+  assert.match(listing.public_slug, /^[a-f0-9]{32}$/);
+  assert.equal((await f.publicApprovedCoach(listing.public_slug)).bio, application.bio);
+  assert.equal(await f.publicApprovedCoach("invalid"), null);
+  assert.deepEqual(Object.keys(listing).sort(), ["bio", "credentials", "directory_slug", "name", "public_slug", "slug"]);
   await f.actOnMarketplace(admin, { action: "review", target: "coach", id: coach.id, version: 2, status: "suspended" });
   assert.equal((await f.publicApprovedCoaches()).length, 0);
+  assert.equal(await f.publicApprovedCoach(listing.public_slug), null);
 });
 
 test("service deletion validates references, checks ownership even for admins, and rejects stale versions", async (t) => {

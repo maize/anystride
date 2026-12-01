@@ -168,7 +168,7 @@ export default async function CoachingPage({
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
-            {cards.map((card) => <CoachCard key={card.key} approved={card.approved} href={card.href} coach={card.coach} details={card.application && <><p className="whitespace-pre-wrap break-words">{card.application.bio}</p><h4 className="mt-4 font-semibold">Experience and qualifications</h4><p className="mt-2 whitespace-pre-wrap break-words text-muted-foreground">{card.application.credentials}</p></>} />)}
+            {cards.map((card) => <CoachCard key={card.key} approved={card.approved} href={card.href} coach={card.coach} />)}
           </div>
         )}
         </section>

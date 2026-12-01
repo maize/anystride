@@ -131,7 +131,7 @@ export default async function CityCoachesPage({
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {coaches.map((coach) => (
-          <CoachCard key={coach.slug} coach={coach} />
+          <CoachCard key={coach.slug} coach={coach} href={`/coaching/${coach.slug}`} />
         ))}
       </div>
 

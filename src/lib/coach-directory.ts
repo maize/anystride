@@ -2,12 +2,12 @@ import { COACH_FOCUS_LABELS, type Coach, type CoachFocus, type CoachFormat } fro
 import type { StorefrontProfile } from "./storefront-store";
 
 export interface ApprovedDirectoryCoach {
-  name: string; bio: string; credentials: string; slug: string | null; directory_slug: string | null;
+  name: string; bio: string; credentials: string; public_slug: string; slug: string | null; directory_slug: string | null;
 }
 export interface DirectoryMerge { directory_slug: string; storefront_slug: string | null; status: string }
 export interface DirectoryFilters { city?: string; focus?: CoachFocus; format?: CoachFormat }
 export interface DirectoryCard {
-  key: string; href?: string; approved: boolean;
+  key: string; href: string; approved: boolean;
   coach: Pick<Coach, "name" | "blurb" | "specialties"> & Partial<Pick<Coach, "slug" | "location" | "format" | "verified">>;
   application?: Pick<ApprovedDirectoryCoach, "bio" | "credentials">;
 }
@@ -33,7 +33,7 @@ export function coachDirectoryCards(directory: Coach[], approved: ApprovedDirect
     if (imported) represented.add(imported.slug);
     if (coach.slug && storefrontSlugs.has(coach.slug)) continue;
     if (imported ? !matches(imported) : Boolean(filters.city || filters.focus || filters.format)) continue;
-    cards.push({ key: `approved:${coach.directory_slug ?? index}`, approved: true, href: imported ? `/coaching/${imported.slug}` : undefined,
+    cards.push({ key: `approved:${coach.directory_slug ?? index}`, approved: true, href: imported ? `/coaching/${imported.slug}` : `/coaching/coach/${coach.public_slug}`,
       coach: imported ? { ...imported, name: coach.name } : { name: coach.name, blurb: coach.bio.length > 280 ? `${coach.bio.slice(0, 277).trimEnd()}…` : coach.bio, specialties: [] },
       application: { bio: coach.bio, credentials: coach.credentials } });
   }
