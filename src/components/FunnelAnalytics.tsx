@@ -3,10 +3,24 @@
 import { useEffect } from "react";
 import { trackProductEventOnce } from "@/lib/analytics";
 import { useFormAbandon } from "@/lib/form-abandon";
-import { majorCurrencyValue, type ItemCategory } from "@/lib/product-events";
+import { majorCurrencyValue, type ItemCategory, type ViewableOfferItem } from "@/lib/product-events";
 
 export function StorefrontStart() {
   useEffect(() => { trackProductEventOnce("storefront-start", "coach_storefront_start"); }, []);
+  return null;
+}
+
+export function OfferViewAnalytics({ items }: { items: readonly ViewableOfferItem[] }) {
+  useEffect(() => {
+    for (const item of items) {
+      trackProductEventOnce(`view:${item.itemId}`, "view_item", {
+        item_id: item.itemId,
+        item_category: item.itemCategory,
+        value: item.value,
+        currency: item.currency,
+      });
+    }
+  }, [items]);
   return null;
 }
 

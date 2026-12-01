@@ -30,28 +30,32 @@ function accountPath() {
   return path === "/account" || path.startsWith("/account/");
 }
 
-function gaScriptPresent() {
-  if (typeof document === "undefined") return false;
-  const gtag = (window as Window & { gtag?: unknown }).gtag;
-  return typeof gtag === "function" || Boolean(document.getElementById("_next-ga") || document.getElementById("_next-ga-init"));
+function tagQueueReady() {
+  return Array.isArray((window as Window & { dataLayer?: unknown }).dataLayer);
 }
 
 function clientId() {
   const existing = document.cookie.match(/(?:^|; )_ga=GA\d+\.\d+\.(\d+\.\d+)(?:;|$)/);
   if (existing) return existing[1];
   const key = "anystride_cid";
+  let created = "";
   try {
-    const stored = sessionStorage.getItem(key);
-    if (stored && /^\d{1,20}\.\d{1,12}$/.test(stored)) return stored;
-    const created = `${Math.floor(Math.random() * 1e10)}.${Math.floor(Date.now() / 1000)}`;
-    sessionStorage.setItem(key, created);
-    return created;
-  } catch {
-    return `${Math.floor(Math.random() * 1e10)}.${Math.floor(Date.now() / 1000)}`;
+    const stored = window.sessionStorage.getItem(key);
+    if (stored && /^\d{1,20}\.\d{1,12}$/.test(stored)) created = stored;
+  } catch { /* Storage is optional. */ }
+  if (!created) {
+    created = `${Math.floor(Math.random() * 1e10)}.${Math.floor(Date.now() / 1000)}`;
+    try { window.sessionStorage.setItem(key, created); } catch { /* The hit still carries this id. */ }
   }
+  // The tag adopts an existing _ga cookie, so a beacon sent before the script loads stays the same client.
+  try {
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `_ga=GA1.1.${created}; Path=/; Max-Age=63072000; SameSite=Lax${secure}`;
+  } catch { /* A blocked cookie still identifies this hit. */ }
+  return created;
 }
 
-function sessionParams() {
+function readGaSession() {
   const measurementId = isGaMeasurementId(GA_MEASUREMENT_ID) ? GA_MEASUREMENT_ID : "";
   if (!measurementId) return null;
   const prefix = `_ga_${measurementId.slice(2)}=`;
@@ -64,44 +68,79 @@ function sessionParams() {
   return { sid: current[1], sct: current[2] };
 }
 
-/** One gtag collect hit, used where the analytics script is intentionally not loaded. */
+let fallbackSession: { sid: string; sct: string } | null = null;
+
+function sessionParams() {
+  const fromCookie = readGaSession();
+  if (fromCookie) return fromCookie;
+  const key = "anystride:ga-session";
+  try {
+    const stored = window.sessionStorage.getItem(key);
+    if (stored && /^\d{10,12}\.\d{1,6}$/.test(stored)) {
+      const [sid, sct] = stored.split(".");
+      return { sid, sct };
+    }
+  } catch { /* Storage is optional. */ }
+  if (!fallbackSession) fallbackSession = { sid: String(Math.floor(Date.now() / 1000)), sct: "1" };
+  try { window.sessionStorage.setItem(key, `${fallbackSession.sid}.${fallbackSession.sct}`); } catch { /* This document still reuses the id. */ }
+  return fallbackSession;
+}
+
+function collectDocumentLocation() {
+  const { origin, pathname, hostname } = window.location;
+  if ((hostname !== "anystride.com" && hostname !== "www.anystride.com") || (origin !== "https://anystride.com" && origin !== "https://www.anystride.com")) return null;
+  if (typeof pathname !== "string" || !pathname.startsWith("/") || pathname.length > 180 || pathname.includes("@") || pathname.includes("\\") || pathname.includes("%")) return `${origin}/`;
+  return `${origin}${pathname}`;
+}
+
+/** One collect hit. GA4 reads the property, client and event from the query string; a body-only POST is discarded. */
 function sendCollect(event: string, params: Record<string, AnalyticsValue>) {
   const measurementId = isGaMeasurementId(GA_MEASUREMENT_ID) ? GA_MEASUREMENT_ID : null;
   if (!measurementId || typeof document === "undefined") return;
-  const body = new URLSearchParams();
-  body.set("v", "2");
-  body.set("tid", measurementId);
-  body.set("cid", clientId());
-  body.set("en", event);
-  body.set("_s", "1");
+  const hit = new URLSearchParams();
+  hit.set("v", "2");
+  hit.set("tid", measurementId);
+  hit.set("cid", clientId());
+  hit.set("en", event);
+  hit.set("_s", "1");
   const session = sessionParams();
-  if (session) {
-    body.set("sid", session.sid);
-    body.set("sct", session.sct);
-    body.set("seg", "1");
-  }
+  hit.set("sid", session.sid);
+  hit.set("sct", session.sct);
+  hit.set("seg", "1");
+  const location = collectDocumentLocation();
+  if (location) hit.set("dl", location);
   for (const [key, value] of Object.entries(params)) {
     if (key === "items" && Array.isArray(value)) {
       value.forEach((item, index) => {
         if (!item || typeof item.item_id !== "string" || typeof item.item_category !== "string" || typeof item.price !== "number") return;
-        body.set(`pr${index + 1}`, `id${item.item_id}~ca${item.item_category}~pr${item.price}~qt${item.quantity}`);
+        hit.set(`pr${index + 1}`, `id${item.item_id}~ca${item.item_category}~pr${item.price}~qt${item.quantity}`);
       });
-    } else if (typeof value === "number") body.set(`epn.${key}`, String(value));
-    else if (typeof value === "string") body.set(`ep.${key}`, value);
+    } else if (key === "currency" && typeof value === "string") {
+      hit.set("cu", value);
+      hit.set("ep.currency", value);
+    } else if (typeof value === "number") hit.set(`epn.${key}`, String(value));
+    else if (typeof value === "string") hit.set(`ep.${key}`, value);
   }
-  const payload = body.toString();
+  const url = `${COLLECT_URL}?${hit.toString()}`;
   try {
-    if (typeof navigator.sendBeacon === "function" && navigator.sendBeacon(COLLECT_URL, payload)) return;
+    if (typeof navigator.sendBeacon === "function" && navigator.sendBeacon(url)) return;
   } catch { /* Fall through to fetch. */ }
   try {
-    void fetch(COLLECT_URL, { method: "POST", body: payload, keepalive: true, mode: "no-cors" }).catch(() => {});
+    void fetch(url, { method: "POST", keepalive: true, mode: "no-cors" }).catch(() => {});
   } catch { /* Analytics is best-effort. */ }
 }
 
 function deliver(event: string, params: Record<string, AnalyticsValue>) {
-  // Account documents do not load gtag. Queue on public pages so the tag flushes one hit.
-  if (accountPath() && !gaScriptPresent()) sendCollect(event, params);
-  else sendGAEvent("event", event, params);
+  // The tag queue does not exist until GoogleAnalytics has run, and sendGAEvent
+  // drops the hit when that queue is missing. Stripe redirects and pagehide also
+  // unload the document before a queued hit is flushed. Purchase stays on the
+  // beacon because the order page shows email addresses and does not load the tag.
+  const beacon = event === "begin_checkout" || event === "checkout_abandon" || event === "purchase" || (!tagQueueReady() && (event === "view_item" || accountPath()));
+  if (beacon) {
+    sendCollect(event, params);
+    return;
+  }
+  sendGAEvent("event", event, accountPath() ? { ...params, transport_type: "beacon" } : params);
 }
 
 export function claimAnalyticsOnce(key: string, persistence: "session" | "local" = "session") {

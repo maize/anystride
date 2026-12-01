@@ -89,6 +89,9 @@ test("public profiles expose approved offers only, with no private onboarding de
   await f.market.actOnMarketplace(other,{action:"review",target:"service",id:f.offer.id,status:"approved",version:1});
   const publicPage = await f.store.publicStorefront(profile.slug);
   assert.equal(publicPage.offers.length,1);
+  assert.equal(publicPage.coachId, coach.id);
+  assert.equal("coach_id" in publicPage.profile, false);
+  assert.equal("coachId" in publicPage.profile, false);
   for (const key of ["next_steps","contact_email","coach_id"]) assert.equal(key in publicPage.offers[0],false);
   assert.equal((await f.store.publicStorefronts())[0].service_ids[0],f.offer.id);
   await f.store.saveStorefront(coach,{...profile,published:false,version:1});

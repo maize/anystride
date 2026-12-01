@@ -60,6 +60,31 @@ test("funnel parameters keep enumerated commerce fields and drop identities", ()
   }))), {});
 });
 
+test("view_item is limited to live offers the visitor can buy", () => {
+  const { viewableOfferItems, googleTagScope } = load("src/lib/product-events.ts");
+  const offers = [
+    { id: item, kind: "package", available: true, amount: 20000, currency: "usd" },
+    { id: order, kind: "consultation", available: false, amount: 5000, currency: "eur" },
+    { id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", kind: "package", available: true, amount: 50, currency: "gbp" },
+    { id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd", kind: "plan", available: true, amount: 10000, currency: "usd" },
+    { id: "not-a-service", kind: "consultation", available: true, amount: 8000, currency: "eur" },
+  ];
+  assert.deepEqual(JSON.parse(JSON.stringify(viewableOfferItems(offers, { live: true, viewerIsOwner: false }))), [
+    { itemId: item, itemCategory: "package", value: 200, currency: "USD" },
+  ]);
+  assert.deepEqual(JSON.parse(JSON.stringify(viewableOfferItems(offers, { live: false, viewerIsOwner: false }))), []);
+  assert.deepEqual(JSON.parse(JSON.stringify(viewableOfferItems(offers, { live: true, viewerIsOwner: true }))), []);
+  assert.equal(googleTagScope("/coaching/with/axel-coaching-fr-en"), "public");
+  assert.equal(googleTagScope(`/account/checkout/${item}`), "checkout");
+  assert.equal(googleTagScope("/account"), "off");
+  assert.equal(googleTagScope("/account/sign-in"), "off");
+  assert.equal(googleTagScope("/account/sign-up"), "off");
+  assert.equal(googleTagScope(`/account/orders/${order}`), "off");
+  assert.equal(googleTagScope("/account/storefront"), "off");
+  assert.equal(googleTagScope("/coaching/payment-return"), "off");
+  assert.equal(googleTagScope(""), "off");
+});
+
 test("page paths and scroll thresholds stay on public landing pages", () => {
   const { publicPagePath, isEngagementPath, newlyReachedScrollDepths } = load("src/lib/product-events.ts");
   assert.equal(publicPagePath("/plans/couch-to-5k"), "/plans/couch-to-5k");
@@ -111,31 +136,78 @@ test("deduped events survive reloads and account hits omit personal fields", () 
     "@next/third-parties/google": { sendGAEvent: () => { throw new Error("account pages must not queue gtag"); } },
   }, {
     process: { env: { NODE_ENV: "production", NEXT_PUBLIC_GA_ID: "G-TESTID" } },
-    window: { location: { hostname: "anystride.com", origin: "https://anystride.com", pathname: "/account/orders/private" }, sessionStorage: session, localStorage: local },
+    window: { location: { hostname: "anystride.com", origin: "https://anystride.com", pathname: "/account/orders/private", protocol: "https:", search: "?email=buyer@example.com" }, sessionStorage: session, localStorage: local },
     document: {
       cookie: "_ga=GA1.1.123.456; _ga_TESTID=GS1.1.1700000000.3.1.1700000000.0.0.0",
       getElementById: () => null,
     },
     URLSearchParams,
-    navigator: { sendBeacon: (_url, body) => { sent.push(String(body)); return true; } },
+    navigator: { sendBeacon: (url, body) => { sent.push([String(url), body]); return true; } },
     fetch: () => { throw new Error("beacon should handle the hit"); },
   });
   const purchase = { transaction_id: order, currency: "gbp", value: 19.99, item_id: item, item_category: "consultation", email: "buyer@example.com", item_name: "Jane" };
   trackProductEventOnce(`purchase:${order}`, "purchase", purchase, "local");
   trackProductEventOnce(`purchase:${order}`, "purchase", purchase, "local");
   assert.equal(sent.length, 1);
-  const hit = new URLSearchParams(sent[0]);
+  assert.equal(sent[0][1], undefined);
+  assert.match(sent[0][0], /^https:\/\/www\.google-analytics\.com\/g\/collect\?/);
+  const hit = new URL(sent[0][0]).searchParams;
   assert.equal(hit.get("en"), "purchase");
   assert.equal(hit.get("cid"), "123.456");
   assert.equal(hit.get("sid"), "1700000000");
+  assert.equal(hit.get("sct"), "3");
+  assert.equal(hit.get("dl"), "https://anystride.com/account/orders/private");
+  assert.equal(hit.get("dt"), null);
+  assert.equal(hit.get("dr"), null);
+  assert.equal(hit.get("cu"), "GBP");
   assert.equal(hit.get("ep.transaction_id"), order);
   assert.equal(hit.get("ep.currency"), "GBP");
   assert.equal(hit.get("epn.value"), "19.99");
   assert.equal(hit.get("pr1"), `id${item}~caconsultation~pr19.99~qt1`);
-  assert.equal(sent[0].includes("example.com"), false);
-  assert.equal(sent[0].includes("Jane"), false);
-  assert.equal(sent[0].includes("/account/orders"), false);
+  assert.equal(sent[0][0].includes("example.com"), false);
+  assert.equal(sent[0][0].includes("Jane"), false);
+  assert.equal(sent[0][0].includes("email="), false);
   assert.equal(local.getItem(`anystride:event:purchase:${order}`), "1");
+});
+
+test("checkout and first-view hits beacon without the tag queue and keep one client", () => {
+  const beacons = [];
+  const queued = [];
+  let jar = "";
+  const session = memoryStorage();
+  function loadAnalytics(pathname, dataLayer) {
+    return load("src/lib/analytics.ts", {
+      "@next/third-parties/google": { sendGAEvent: (...args) => queued.push(args) },
+      "./posthog": { capturePostHogProductEvent: () => {} },
+    }, {
+      process: { env: { NODE_ENV: "production", NEXT_PUBLIC_GA_ID: "G-TESTID" } },
+      window: { location: { hostname: "anystride.com", origin: "https://anystride.com", pathname, protocol: "https:" }, sessionStorage: session, localStorage: memoryStorage(), ...(dataLayer ? { dataLayer } : {}) },
+      document: {
+        get cookie() { return jar; },
+        set cookie(value) { jar = `${jar ? `${jar}; ` : ""}${String(value).split(";")[0]}`; },
+      },
+      URLSearchParams,
+      navigator: { sendBeacon: (url, body) => { beacons.push([String(url), body]); return true; } },
+    });
+  }
+  const commerce = { currency: "usd", value: 200, item_id: item, item_category: "package", email: "buyer@example.com", item_name: "Jane" };
+  loadAnalytics(`/account/checkout/${item}`).trackProductEventOnce(`begin:${order}`, "begin_checkout", { ...commerce, transaction_id: order });
+  loadAnalytics("/coaching/with/axel-coaching-fr-en").trackProductEventOnce(`view:${item}`, "view_item", commerce);
+  loadAnalytics("/coaching/with/axel-coaching-fr-en", []).trackProductEventOnce(`view:${order}`, "view_item", { ...commerce, item_id: order, item_category: "consultation" });
+  assert.equal(beacons.length, 2);
+  assert.equal(queued.length, 1);
+  const begin = new URL(beacons[0][0]).searchParams;
+  const viewed = new URL(beacons[1][0]).searchParams;
+  assert.equal(begin.get("en"), "begin_checkout");
+  assert.equal(viewed.get("en"), "view_item");
+  assert.equal(begin.get("sid"), viewed.get("sid"));
+  assert.match(begin.get("sid"), /^\d{10,12}$/);
+  assert.equal(begin.get("dl"), `https://anystride.com/account/checkout/${item}`);
+  assert.equal(queued[0][1], "view_item");
+  assert.equal(queued[0][2].items[0].item_id, order);
+  assert.equal(queued[0][2].transport_type, undefined);
+  assert.equal(beacons.some((hit) => hit[0].includes("example.com") || hit[0].includes("Jane")), false);
+  assert.match(jar, /^_ga=GA1\.1\.\d+\.\d+$/);
 });
 
 test("confirmed auth is signup only for a new account's first session", () => {
