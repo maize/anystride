@@ -1747,59 +1747,85 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "running-in-cold-weather",
-    title: "How to Run in Cold Weather: Winter Running Tips That Actually Work",
+    title: "Running in Cold Weather: How Cold Is Too Cold?",
     description:
-      "How to dress for cold runs, adjust your warm-up and pacing, stay safe on ice, and keep training moving through winter without missing a beat.",
-    targetQuery: "running in cold weather / winter running tips / how to run in winter",
-    updated: "2026-10-12",
+      "Running in cold weather: how cold is too cold to run outside, what to wear by temperature, how to warm up, and how to stay safe on ice.",
+    targetQuery: "running in cold weather / how cold is too cold for running / winter running tips",
+    updated: "2026-12-01",
     intro: [
-      "Cold weather does not have to stop your training. With a few adjustments to gear, warm-up routine, and pacing, running in winter is not only manageable -- it can be some of the most satisfying running of the year. The air is crisp, the paths are quieter, and your aerobic system actually runs more efficiently in cool temperatures than in summer heat.",
-      "Here is how to dress for cold runs, what to change in your warm-up and approach, and when conditions are genuinely too dangerous to go outside.",
+      "**TL;DR:** Running in cold weather is fine for most healthy runners if you dress in layers and cover your hands and ears. Watch the wind chill, not just the temperature: at a wind chill of -19°F, exposed skin can freeze in 30 minutes, according to the National Weather Service. Dress as if it is 15 to 20°F warmer than it is, and slow down on ice.",
+      "Below: when it is too cold to run outside, what to wear at each temperature, how to warm up, and when to take the run indoors. If you are training through winter for a spring race, a plan keeps the weeks on track: see [Hal Higdon Marathon Novice 1](/plans/higdon-marathon-novice-1) or the [Pfitz 18/55 plan](/plans/pfitzinger-18-55).",
     ],
     sections: [
       {
+        heading: "How cold is too cold for running?",
+        body: [
+          "There is no single cutoff, but wind chill is the number to check. The National Weather Service says exposed skin can freeze in 30 minutes at a wind chill of -19°F (0°F air with a 15 mph wind). Mayo Clinic says the risk of frostbite is less than 5% when the air is above 5°F, and says to consider an indoor workout when the temperature drops below 0°F or the wind chill is extreme.",
+          "Running adds its own wind. The wind chill number does not count the air you move through, so a run cools you more than the forecast suggests (National Athletic Trainers' Association position statement). Frostbite needs the air temperature below freezing. Above 32°F, wind chill cannot freeze skin, but you can still get hypothermia from the cold (National Weather Service).",
+        ],
+        closing: [
+          "Sources checked 2026-12-01. These are safety guides, not medical advice. If you have asthma, a heart condition or Raynaud's, Mayo Clinic advises checking with your doctor before cold-weather exercise.",
+        ],
+      },
+      {
         heading: "What cold weather does to your body",
         body: [
-          "In cold conditions, your body prioritizes keeping your core warm. Blood flow shifts toward your vital organs and away from your extremities and working muscles, which means your muscles are stiffer and slower to warm up than on a mild day. The first ten to fifteen minutes of a cold-weather run feel harder than the equivalent effort in comfortable temperatures -- not because you are unfit, but because your cardiovascular system is still routing blood to where it needs to go.",
-          "Once you are warmed up, the picture changes. Cool temperatures reduce the cardiovascular strain of heat dissipation, meaning your heart rate is lower at a given pace and you can sustain effort longer before heat becomes a limiting factor. Most runners set personal bests in the 40 to 55 degree Fahrenheit range. Cold weather training, done right, produces excellent results -- which is exactly why the major fall marathons are scheduled in it.",
+          "In cold conditions, your body prioritizes keeping your core warm. Blood flow shifts toward your vital organs and away from your extremities and working muscles, which means your muscles are stiffer and slower to warm up than on a mild day. The first ten to fifteen minutes of a cold-weather run feel harder than the equivalent effort in comfortable temperatures, not because you are unfit, but because your cardiovascular system is still routing blood to where it needs to go.",
+          "Once you are warm, cool air helps. A study of about 1.8 million finishers at six big-city marathons (2001 to 2010) found the fastest average speeds at air temperatures of about 39 to 50°F (3.8 to 9.9°C), depending on the runner's level (El Helou et al., PLoS One, 2012). Speeds dropped when the air was warmer or colder than that range. Below it, the main job is staying warm and dry.",
         ],
       },
       {
         heading: "Dress for the last 15 minutes, not the first",
         body: [
-          "The most common cold-weather dressing mistake is overdressing. If you feel perfectly comfortable standing at your front door, you will be overheating by mile 2. A useful rule: dress as if it is 15 to 20 degrees warmer than it actually is, because that is roughly what sustained running effort adds to your perceived temperature.",
+          "The most common mistake is overdressing. Runner's World's rule of thumb is to dress as if it is 15 to 20°F warmer than it is. You should feel a little chilly when you walk out the door. If you feel warm standing still, take a layer off.",
           "Build your outfit in layers, each doing a specific job:",
         ],
         bullets: [
-          "Base layer (directly on skin): moisture-wicking synthetic or merino wool. Never cotton -- it holds sweat against your skin and accelerates heat loss in wet, cold conditions.",
+          "Base layer (directly on skin): moisture-wicking synthetic or merino wool. Never cotton. It holds sweat against your skin and accelerates heat loss in wet, cold conditions.",
           "Mid layer (below 30 degrees Fahrenheit): a lightweight thermal or fleece adds insulation without bulk. Often unnecessary above 35 to 40 degrees if you are running at effort.",
           "Outer layer: a wind- and water-resistant shell blocks wind chill and light precipitation. Look for pit-zip vents or mesh panels that let heat escape on harder efforts.",
-          "Extremities: gloves and an ear cover or hat are the highest-value items in cold weather. Your hands and ears lose heat faster than any other part of your body. A buff or neck gaiter doubles as an ear cover and can be pulled over the mouth to warm cold air on very frigid days.",
+          "Extremities: gloves and an ear cover or hat are the highest-value items in cold weather. Hands and ears get cold first, so cover them. A buff or neck gaiter doubles as an ear cover and can be pulled over the mouth to warm cold air on very frigid days.",
+        ],
+      },
+      {
+        heading: "What to wear by temperature",
+        body: [],
+        table: {
+          columns: ["Temperature (°F)", "What to wear (gloves and a hat assumed)"],
+          rows: [
+            ["About 30", "2 tops (long-sleeve base layer plus a vest), 1 bottom (tights)"],
+            ["10 to 20", "2 tops (base layer plus a jacket), 2 bottoms (tights plus wind pants)"],
+            ["0 to 10", "3 tops (two tops plus a jacket), 2 bottoms"],
+            ["-10 to 0", "3 tops, 2 bottoms, an extra pair of mittens, a scarf or balaclava over the mouth"],
+          ],
+        },
+        closing: [
+          "Source: reader guidelines published by Runner's World, \"10 Tips for Running in the Cold\" (checked 2026-12-01). Treat them as a starting point and adjust for wind, sun and how warm you run.",
         ],
       },
       {
         heading: "Warm up before heading outside",
         body: [
           "Cold muscles are less pliable and more injury-prone than warm ones. Skipping the warm-up on a winter run is a fast path to a calf strain or hamstring pull in the opening minutes. Spend five to ten minutes indoors doing leg swings, hip circles, high knees, and a few squats before you step outside.",
-          "Start the run at a genuinely easy pace -- even easier than your usual easy effort. Let the first mile be a moving warm-up. Most runners need fifteen to twenty minutes of running before their body temperature and stride feel normal on a cold day. Judging your effort by feel in the first ten minutes of a cold-weather run is unreliable; use the anystride pace calculator at /calculator to anchor your easy and quality session paces and trust the number rather than your early impression.",
+          "Start the run at a genuinely easy pace, even easier than your usual easy effort. Let the first mile be a moving warm-up. Give yourself the first mile before you judge how the run feels. Judging your effort by feel in the first ten minutes of a cold-weather run is unreliable; use the [pace calculator](/calculator) to anchor your easy and quality paces and trust the number rather than your early impression.",
         ],
       },
       {
         heading: "Pacing and breathing in the cold",
         body: [
-          "Your training paces do not change in cold weather the way they do in heat. Below about 55 degrees Fahrenheit, the aerobic system performs at or near its best. The pace calculator paces for your easy, tempo, and interval efforts apply in cold conditions -- you do not need to add time per mile the way you would on a hot summer day.",
-          "Breathing cold dry air can irritate the airways, especially for runners prone to exercise-induced bronchoconstriction (a cold-air cough or tightening in the chest). Breathing through the nose warms and humidifies air before it reaches the lungs, which helps -- though at harder efforts most runners default to mouth breathing. Pulling a buff or gaiter over the mouth on very cold days traps humidity and reduces irritation without meaningfully restricting airflow.",
+          "Your training paces do not need a cold-weather adjustment the way they do in heat. Use the paces from your plan, and expect the first mile to feel slower.",
+          "Cold, dry air can irritate your throat and airways, especially if you have asthma. A neck gaiter or face mask over the mouth traps some moisture and warms the air (Runner's World, Nov 2025, checked 2026-12-01). For more on rhythm and nose versus mouth breathing, see [breathing while running](/guides/how-to-breathe-while-running).",
         ],
       },
       {
         heading: "Staying safe on ice and slippery surfaces",
         body: [
-          "Ice is the genuine risk of winter running, not the cold itself. A fall on ice can cause serious injury regardless of fitness level -- and black ice is by definition invisible until you are on it. These adjustments reduce your risk without forcing you indoors:",
+          "Ice is the genuine risk of winter running, not the cold itself. A fall on ice can cause serious injury regardless of fitness level, and black ice is by definition invisible until you are on it. These adjustments reduce your risk without forcing you indoors:",
         ],
         bullets: [
           "Shorten your stride and keep your feet directly under your hips. A shorter, more vertical stride reduces the force of a slip and makes it easier to catch yourself.",
           "Slow down on any surface you cannot clearly read. Snow that has been packed and refrozen is far more slippery than fresh snow or a dry road.",
-          "Run on grass or dirt trail edges when visible -- they provide far more grip than pavement.",
+          "Run on grass or dirt trail edges when visible. They provide far more grip than pavement.",
           "Consider screw-in traction devices that attach to the outsole of your running shoes. They add meaningful grip on hard-packed snow and light ice for a modest cost.",
           "Never run on ice in the dark. The combination of low visibility and slippery surfaces is the scenario most likely to end a training cycle with a fracture.",
         ],
@@ -1810,34 +1836,36 @@ export const GUIDES: Guide[] = [
           "Not every day is a viable outdoor running day in winter, and knowing when to move indoors is part of training well rather than training tough. Consider the treadmill when:",
         ],
         bullets: [
-          "Wind chill is below negative 10 to negative 20 degrees Fahrenheit. Exposed skin can develop frostbite within 30 minutes at those temperatures, and no training session is worth that risk.",
+          "Wind chill is near -20°F or lower. At -19°F, exposed skin can freeze in 30 minutes (National Weather Service).",
           "Freezing rain or a mix of rain and ice is actively falling. The combination of wet cold and ice underfoot is harder to manage safely than dry cold alone.",
           "You are running alone before sunrise or after dark on routes you do not know well. Poor visibility and potential ice in an unfamiliar area raises the risk significantly.",
           "Your body is already fighting illness. Cold air and hard effort on a stressed immune system is a reliable way to extend being sick rather than train through it.",
-          "A treadmill run at appropriate effort on a dangerous day is still a quality training stimulus and keeps your cycle intact. The Higdon Novice and Pfitzinger plans do not adjust for weather -- when you need to move a session inside, the workout itself stays the same.",
+        ],
+        closing: [
+          "A treadmill run at the right effort is still a full training day. Plans like Higdon Novice 1 and Pfitzinger 18/55 do not change for weather: when you move a session inside, the workout stays the same. Our [treadmill vs outdoor running](/guides/treadmill-vs-outdoor-running) guide covers how to match effort indoors. If you want someone to adjust sessions around the weather for you, [work with a running coach](/coaches).",
         ],
       },
     ],
     faq: [
       {
         q: "How should I dress for running in cold weather?",
-        a: "Dress as if it is 15 to 20 degrees warmer than the actual temperature, because running effort generates significant heat. Use moisture-wicking base layers rather than cotton, add a wind-resistant outer layer in windy or wet conditions, and prioritize gloves and an ear cover -- your extremities lose heat far faster than your core.",
+        a: "Dress as if it is 15 to 20°F warmer than it is (Runner's World rule of thumb). Wear a wicking base layer, not cotton, add a wind-resistant shell when it is windy or wet, and always cover your hands and ears.",
       },
       {
-        q: "Is it safe to run in very cold temperatures?",
-        a: "Down to about negative 10 degrees Fahrenheit wind chill, running outside is manageable with proper layering and covered extremities. Below that threshold, frostbite risk on exposed skin rises significantly within 30 minutes. At those temperatures, or in freezing rain, a treadmill is the better call -- not weakness, just common sense.",
+        q: "How cold is too cold for running?",
+        a: "Watch the wind chill. At -19°F wind chill, exposed skin can freeze in 30 minutes (National Weather Service), and Mayo Clinic suggests exercising indoors below 0°F or in extreme wind chill. Above those levels, most healthy runners can run outside with the right layers.",
       },
       {
-        q: "Does cold weather affect running performance?",
-        a: "Positively, once warmed up. The optimal racing temperature for distance running is roughly 40 to 55 degrees Fahrenheit. Below that, performance stays good as long as muscles are warm and extremities are covered. The first 10 to 15 minutes of a cold run feel harder than they are -- give your body time to reach operating temperature before judging your effort.",
+        q: "Does cold weather slow you down?",
+        a: "Not in the way heat does, once you are warmed up. In a study of six big-city marathons, average speeds were fastest at about 39 to 50°F, and both warmer and colder air was slower (El Helou et al., 2012). The first mile in the cold often feels harder, so judge your effort after you warm up.",
       },
       {
         q: "How do I avoid slipping on ice while running?",
-        a: "Shorten your stride, keep your feet under your hips, and slow down on any surface you cannot clearly see. Running on grass or trail edges provides more grip than pavement. For regular winter running on icy routes, screw-in traction devices that attach to your shoe outsoles are a simple, inexpensive fix.",
+        a: "Shorten your stride, keep your feet under your hips and slow down on any surface you cannot read. Grass and trail edges grip better than pavement, and screw-in or slip-on traction devices help on packed snow and light ice.",
       },
       {
         q: "Should I run on a treadmill instead of outside in winter?",
-        a: "Both work. Outdoor winter running builds the terrain-specific adaptation and cold acclimatization that a treadmill cannot provide, and most experienced runners prefer it when conditions allow. Use the treadmill for genuinely dangerous days -- extreme cold, freezing rain, icy surfaces in the dark -- and get outside when conditions are reasonable. A mix of both over a winter training block is a practical default.",
+        a: "Use the treadmill on dangerous days: extreme wind chill, freezing rain, or ice in the dark. On other days, outdoor running is fine with the right layers. A mix of both is a practical default.",
       },
     ],
     relatedPlans: [
@@ -1845,6 +1873,15 @@ export const GUIDES: Guide[] = [
       "higdon-marathon-novice-1",
       "higdon-half-novice-1",
       "pfitzinger-18-55",
+    ],
+    sources: [
+      { label: "National Weather Service: Understanding Wind Chill, checked 2026-12-01", url: "https://www.weather.gov/safety/cold-wind-chill-chart" },
+      { label: "Mayo Clinic Sports Medicine: Exercising outdoors in winter, checked 2026-12-01", url: "https://sportsmedicine.mayoclinic.org/news/exercising-outdoors-in-winter/" },
+      { label: "National Athletic Trainers' Association position statement: environmental cold injuries, checked 2026-12-01", url: "https://www.nata.org/sites/default/files/2025-09/EnvironmentalColdInjuries.pdf" },
+      { label: "El Helou et al. (2012), Impact of Environmental Parameters on Marathon Running Performance, PLoS One", url: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0037407" },
+      { label: "Runner's World: 10 Tips for Running in the Cold (reader layering guide), checked 2026-12-01", url: "https://www.runnersworld.com/training/a20838795/10-tips-for-running-in-the-cold/" },
+      { label: "Runner's World: What to Wear Running (dress 15 to 20 degrees warmer), checked 2026-12-01", url: "https://www.runnersworld.com/training/a20803133/what-to-wear/" },
+      { label: "Runner's World: When Is It Too Cold to Run Outside? (Nov 2025), checked 2026-12-01", url: "https://www.runnersworld.com/health-injuries/a69428149/when-is-it-too-cold-to-run/" },
     ],
   },
   {
@@ -1966,81 +2003,114 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "heart-rate-training-for-runners",
-    title: "Heart Rate Training for Runners: Zones, Benefits, and How to Start",
+    title: "Running Heart Rate: What Is Normal, Plus Zones",
     description:
-      "How to use heart rate zones to pace your training, why most runners run too hard on easy days, and how a monitor improves every distance.",
-    targetQuery: "heart rate training for runners / running heart rate zones",
-    updated: "2026-10-26",
+      "What is a normal heart rate when running? Target ranges by age (American Heart Association), the five heart rate zones, and how to keep easy runs easy.",
+    targetQuery: "running heart rate / normal heart rate when running / average heart rate while running",
+    updated: "2026-12-01",
     intro: [
-      "Heart rate training ties your effort to a number your body actually produces rather than a pace you hope to hit. It reveals when easy runs are too hard, ensures quality sessions are hard enough, and provides objective feedback as your fitness changes across a training cycle.",
-      "The concept is straightforward. The execution requires patience at first — easy runs will feel embarrassingly slow when you start — but runners who commit to it consistently run smarter, recover better, and arrive at goal races in better shape.",
+      "**TL;DR:** There is no single normal heart rate when running. The American Heart Association puts moderate exercise at about 50 to 70% of your maximum heart rate and vigorous exercise at about 70 to 85%, with maximum estimated as 220 minus your age. For a 40-year-old, that is about 90 to 126 bpm on an easy run and up to about 153 bpm on a hard one.",
+      "Heart rate training uses those ranges to keep easy runs easy and hard runs hard. Below: a target table by age, the five zones, and how to start. To turn a race result into training paces, use the [training pace calculator](/calculator).",
     ],
     sections: [
       {
+        heading: "What is a normal heart rate when running?",
+        body: [
+          "It depends on your age, fitness and how hard you are running. The ranges below are the American Heart Association's targets, based on a maximum of 220 minus age. They are averages, not limits, and your own maximum can be higher or lower.",
+        ],
+        table: {
+          columns: ["Age", "Estimated max (bpm)", "Easy or moderate run, 50 to 70% (bpm)", "Hard run, 70 to 85% (bpm)"],
+          rows: [
+            ["20", "200", "100 to 140", "140 to 170"],
+            ["30", "190", "95 to 133", "133 to 162"],
+            ["40", "180", "90 to 126", "126 to 153"],
+            ["50", "170", "85 to 119", "119 to 145"],
+            ["60", "160", "80 to 112", "112 to 136"],
+            ["70", "150", "75 to 105", "105 to 128"],
+          ],
+        },
+        closing: [
+          "A normal resting heart rate for most adults is 60 to 100 bpm, and an athlete or more active person can be as low as 40 (AHA). Heat, hills, stress, caffeine and poor sleep all push running heart rate up at the same pace.",
+          "Some medicines may lower your maximum heart rate and your target zone. If you have a heart condition or take medication, the AHA advises asking your doctor what your target should be.",
+        ],
+      },
+      {
         heading: "Why heart rate over pace?",
         body: [
-          "Pace tells you how fast you are moving; heart rate tells you how hard your body is working to do it. On a hot day, at altitude, or after a night of poor sleep, the same pace costs significantly more cardiovascular effort. A heart rate monitor accounts for those variables automatically — the easy-run zone stays the easy-run zone regardless of conditions.",
-          "The most common error heart rate training corrects is running easy days too hard. Studies of trained runners consistently find that the majority run their recovery and base miles at an intensity that is too high to be truly aerobic and too low to provide a real training stimulus. Heart rate keeps the easy work genuinely easy, which protects recovery and lets the hard workouts land with full force.",
+          "Pace tells you how fast you are moving; heart rate tells you how hard your body is working to do it. On a hot day, at altitude, or after a night of poor sleep, the same pace costs significantly more cardiovascular effort. A heart rate monitor accounts for those variables automatically. The easy-run zone stays the easy-run zone regardless of conditions.",
+          "The most common mistake heart rate training catches is running easy days too hard. A heart rate ceiling keeps easy work easy, which protects recovery so the hard sessions count.",
         ],
       },
       {
         heading: "The five heart rate zones",
         body: [
-          "Heart rate zones divide your training intensity from fully aerobic recovery to all-out sprint. Most zone systems use five levels based on a percentage of your maximum heart rate (HRmax). Your HRmax can be estimated with the formula 220 minus age, though direct measurement from a hard race or field test is more accurate.",
+          "Most zone systems split effort into five levels by percentage of maximum heart rate. These are the zones Polar publishes:",
         ],
         bullets: [
-          "Zone 1 (50-60% HRmax): recovery effort — brisk walk or very easy jog.",
-          "Zone 2 (60-70% HRmax): aerobic base — easy runs, long runs, most of your weekly mileage.",
-          "Zone 3 (70-80% HRmax): tempo — comfortably hard, around marathon to half-marathon effort.",
-          "Zone 4 (80-90% HRmax): threshold — hard, around 10K effort, interval work.",
-          "Zone 5 (90-100% HRmax): maximum — all-out sprints, brief rep work.",
+          "Zone 1 (50 to 60% of max): very light, recovery jogs and walking.",
+          "Zone 2 (60 to 70%): light, easy runs and most long-run miles.",
+          "Zone 3 (70 to 80%): moderate, steady running.",
+          "Zone 4 (80 to 90%): hard, the basis of threshold training.",
+          "Zone 5 (90 to 100%): maximum, efforts you can hold for only a few minutes.",
+        ],
+        closing: [
+          "For your maximum, 220 minus age is the common estimate. A large analysis of 18,712 people found 208 minus 0.7 x age fits better, especially for older adults (Tanaka et al., 2001). At age 40, that is 180 vs 180; at 60, it is 160 vs 166. A hard race finish on your own watch beats any formula.",
         ],
       },
       {
         heading: "Zone 2: the zone that matters most",
         body: [
-          "Zone 2 is where the majority of distance running happens, and where the aerobic engine gets built. Running at 60 to 70 percent of HRmax stimulates mitochondrial density in muscle cells, improves fat oxidation, and raises the aerobic base that every faster effort depends on.",
-          "Zone 2 feels slow. For many runners starting heart rate training, a Zone 2 effort means slowing down by one to two minutes per mile compared to their usual easy pace. That is not a fitness problem — it is evidence that their usual easy pace was not easy at all. The adaptation is worth the patience: after several weeks of genuine Zone 2 work, pace at the same heart rate improves noticeably.",
-          "The anystride pace calculator at /calculator gives you training paces from a recent race time. Compare your computed easy pace to your Zone 2 ceiling — they should roughly match. If your easy-pace target is faster than what keeps you in Zone 2, use heart rate rather than pace on easy days.",
+          "Zone 2 is where most distance running happens. Polar describes it as light effort you can hold for a long time, the zone that builds endurance.",
+          "Zone 2 feels slow. For many runners starting heart rate training, a Zone 2 effort means slowing down more than they expect compared to their usual easy pace. That is not a fitness problem: it is evidence that their usual easy pace was not easy at all. The adaptation is worth the patience: after several weeks of genuine Zone 2 work, pace at the same heart rate improves noticeably.",
+          "The pace calculator gives you training paces from a recent race time. Compare your computed easy pace to your Zone 2 ceiling: they should roughly match. If your easy-pace target is faster than what keeps you in Zone 2, use heart rate rather than pace on easy days.",
         ],
       },
       {
         heading: "How to build your training week around zones",
         body: [
-          "A well-structured training week follows the 80/20 rule: roughly 80 percent of total mileage at Zone 1 and 2, and 20 percent at Zone 3 through 5. This distribution maximizes aerobic development while keeping accumulated fatigue manageable.",
-          "Easy days — recovery runs, base-building runs, and most of your long run — target Zone 2. Quality workouts — tempo runs, interval sessions, marathon-pace work — push into Zone 3 and 4. Reserve Zone 5 for brief strides and race efforts.",
-          "Plans built on progressive mileage — like base-building-4-week, higdon-half-novice-1, or pfitzinger-18-55 — naturally reflect this structure. The labeled easy days in those plans should genuinely stay easy, and heart rate gives you an objective check that they do.",
+          "Keep most of your running easy. Polar says ideally 80% of endurance training should be in zones 1 and 2, with the rest harder.",
+          "Easy days (recovery runs, base-building runs, and most of your long run) target Zone 2. Quality workouts (tempo runs, interval sessions, marathon-pace work) push into Zone 3 and 4. Reserve Zone 5 for brief strides and race efforts. For how to run the hard sessions, see [interval training for runners](/guides/interval-training-for-runners).",
+          "Plans built on progressive mileage, like the [4-week base building plan](/plans/base-building-4-week), [Higdon Half Marathon Novice 1](/plans/higdon-half-novice-1) or [Pfitzinger 18/55](/plans/pfitzinger-18-55), follow this pattern. Their easy days should stay easy, and heart rate gives you an objective check.",
         ],
       },
       {
         heading: "Getting started with heart rate training",
         body: [
-          "You need a heart rate monitor. Optical wrist-based monitors from most GPS watches are accurate enough for zone training, though chest straps give more reliable real-time data for interval work where heart rate responds with a lag.",
-          "Spend the first two weeks simply observing. Run your normal routes at your normal effort and note what zones you actually occupy. Most runners are surprised to find their easy runs sitting firmly in Zone 3. That observation alone is the case for changing how you train.",
-          "After the observation phase, set an alarm on your watch for your Zone 2 ceiling and commit to keeping easy runs below it for a full training block — at least six to eight weeks. Your pace in Zone 2 will improve. When it does, the tempo and interval sessions you layer on top will land on a stronger aerobic base, and the improvements at race pace will follow.",
+          "You need a heart rate monitor. Most GPS watches have a wrist sensor. If readings jump around on fast reps, a chest strap is the usual fix.",
+          "Spend the first two weeks simply observing. Run your normal routes at your normal effort and note what zones you actually occupy. Many runners are surprised to find their easy runs sitting firmly in Zone 3. That observation alone is the case for changing how you train.",
+          "After the observation phase, set an alarm on your watch for your Zone 2 ceiling and commit to keeping easy runs below it for a full training block, at least six to eight weeks. Your pace in Zone 2 will improve. When it does, the tempo and interval sessions you layer on top will land on a stronger aerobic base, and the improvements at race pace will follow.",
+          "If you would rather have someone set your zones and read the data with you, [browse running coaches](/coaches).",
         ],
       },
     ],
     faq: [
       {
+        q: "What is a normal heart rate when running?",
+        a: "For most adults, about 50 to 70% of maximum heart rate on an easy run and 70 to 85% on a hard run (American Heart Association). With max estimated at 220 minus age, a 40-year-old would be about 90 to 126 bpm easy and up to 153 bpm hard.",
+      },
+      {
+        q: "What is a good average heart rate while running?",
+        a: "There is no single good average, because it depends on age, fitness and how hard the run was. Compare your average with the age table above: an easy run should sit in the 50 to 70% column.",
+      },
+      {
         q: "How do I find my maximum heart rate?",
-        a: "The formula 220 minus your age gives a rough estimate, but individual variation is large — some runners run 10 to 15 beats above or below their predicted max. A more reliable method: after a solid warmup, run the final stretch of a hard 5K all-out and note the highest reading your monitor captures. Use that number as your HRmax for zone calculations.",
+        a: "220 minus your age is the usual estimate; 208 minus 0.7 x age fits large studies better (Tanaka et al., 2001). The highest reading you see at the end of an all-out 5K, after a full warm-up, is more personal. Check with a doctor first if you have a heart condition.",
       },
       {
         q: "What heart rate should I run easy runs at?",
-        a: "Zone 2, which is roughly 60 to 70 percent of your maximum heart rate. For a runner with a 180 bpm max, that means keeping easy runs between 108 and 126 bpm. The pace that keeps you in that range will feel slower than you expect — that is normal and correct.",
+        a: "Zone 2, about 60 to 70% of your maximum. With a 180 bpm max, that is 108 to 126 bpm. The pace will feel slow at first; that is normal.",
+      },
+      {
+        q: "What is cardiac drift?",
+        a: "Cardiac drift is heart rate creeping up during a long run while pace stays the same. It is more common in heat and on runs over about 90 minutes. Drink, slow down a little, and allow some drift on long hot runs; see [running in the heat](/guides/running-in-heat).",
+      },
+      {
+        q: "Should I use heart rate for all my workouts?",
+        a: "Heart rate works best for easy runs, long runs and steady efforts. On short fast reps it lags behind your effort, so use pace or feel for intervals.",
       },
       {
         q: "Does heart rate training work for beginners?",
         a: "Especially well. New runners have no established pace reference for easy effort, and heart rate gives them an objective ceiling that prevents the most common new-runner mistake: running every session too hard, getting injured or burned out, and quitting. Starting with heart rate training builds the aerobic base that every other improvement depends on.",
-      },
-      {
-        q: "What is cardiac drift?",
-        a: "Cardiac drift is the gradual increase in heart rate during a long run even as pace stays constant. It happens because dehydration reduces plasma volume and the heart compensates by beating faster to maintain output. On runs over 90 minutes, some drift into a higher zone is normal. Stay hydrated and allow slight flexibility in your upper zone limit on long hot runs.",
-      },
-      {
-        q: "Should I use heart rate for all my workouts?",
-        a: "Heart rate is most useful for easy days, long runs, and tempo efforts. For short intervals at Zone 4 and 5, heart rate responds too slowly to be a reliable guide in real time — pace and perceived effort are better cues there. Use heart rate to govern the bulk of your training volume and reserve pace-based targets for quality sessions.",
       },
     ],
     relatedPlans: [
@@ -2048,6 +2118,11 @@ export const GUIDES: Guide[] = [
       "higdon-half-novice-1",
       "pfitzinger-18-55",
       "hansons-marathon-method",
+    ],
+    sources: [
+      { label: "American Heart Association: Target Heart Rates Chart (last reviewed Aug 12, 2024), checked 2026-12-01", url: "https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates" },
+      { label: "Polar: Heart rate zones, checked 2026-12-01", url: "https://www.polar.com/blog/running-heart-rate-zones-basics/" },
+      { label: "Tanaka, Monahan and Seals (2001), Age-predicted maximal heart rate revisited, JACC", url: "https://pubmed.ncbi.nlm.nih.gov/11153730/" },
     ],
   },
   {
