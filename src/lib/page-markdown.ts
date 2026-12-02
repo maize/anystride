@@ -59,7 +59,7 @@ function guideMarkdown(guide: Guide): string {
 
 function planMarkdown(plan: TrainingPlan): string {
   const copy = planPageCopy(plan);
-  const blocks = [plan.summary, partsToMarkdown(copy.affiliation)];
+  const blocks = [copy.lede, partsToMarkdown(copy.affiliation)];
   for (const section of copy.sections) {
     blocks.push(`## ${section.heading}`, partsToMarkdown(section.answer));
     if (section.id === "who") blocks.push(plan.bestFor.map((item) => `- ${item}`).join("\n"));
@@ -73,7 +73,12 @@ function planMarkdown(plan: TrainingPlan): string {
   if (plan.outline?.length) blocks.push(plan.outline.map((line) => `- ${line}`).join("\n"));
   blocks.push("## Frequently asked questions", ...copy.faqs.map((faq) => `### ${faq.question}\n\n${partsToMarkdown(faq.answer)}`));
   blocks.push("## Source", `[${plan.source.name}](${plan.source.url})`);
-  return document(copy.heading, `/plans/${plan.slug}`, planAnswersRevision, blocks.join("\n\n"));
+  return document(
+    copy.heading,
+    `/plans/${plan.slug}`,
+    plan.pageOverrides?.updated ?? planAnswersRevision,
+    blocks.join("\n\n"),
+  );
 }
 
 function homeMarkdown(): string {

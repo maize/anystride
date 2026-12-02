@@ -29,6 +29,8 @@ export interface PlanFaq {
 
 export interface PlanPageCopy {
   heading: string;
+  /** First paragraph under the H1. Defaults to the plan summary. */
+  lede: string;
   affiliation: TextPart[];
   sections: PlanIntentSection[];
   structure?: { heading: string; answer: TextPart[] };
@@ -68,8 +70,10 @@ const DISTANCE_PROSE: Record<Distance, string> = {
   ultra: "ultra",
 };
 
-export function planPageHeading(plan: Pick<TrainingPlan, "slug" | "name">): string {
-  return SEARCH_HEADINGS[plan.slug] ?? plan.name;
+export function planPageHeading(
+  plan: Pick<TrainingPlan, "slug" | "name"> & { pageOverrides?: TrainingPlan["pageOverrides"] },
+): string {
+  return plan.pageOverrides?.heading ?? SEARCH_HEADINGS[plan.slug] ?? plan.name;
 }
 
 export function faqPlainText(parts: TextPart[]): string {
@@ -104,6 +108,7 @@ export function planPageCopy(plan: TrainingPlan): PlanPageCopy {
   const questionName = QUESTION_NAMES[plan.slug] ?? plan.name;
   return {
     heading: planPageHeading(plan),
+    lede: plan.pageOverrides?.lede ?? plan.summary,
     affiliation: affiliation(plan),
     sections: sections(plan, questionName),
     ...(plan.kind === "explainer"
@@ -194,6 +199,12 @@ function affiliation(plan: TrainingPlan): TextPart[] {
     case "bridge-to-10k":
       return [
         "Anystride is independent and is not affiliated with a named author for this schedule. It is a community-style easy, long, and tempo build. The source noted here is ",
+        source,
+        ".",
+      ];
+    case "base-building-4-week":
+      return [
+        "Anystride is independent and is not affiliated with a named author for this schedule. It is a community methodology for easy running. The source noted here is ",
         source,
         ".",
       ];
@@ -487,6 +498,8 @@ function customSections(plan: TrainingPlan, name: string): PlanIntentSection[] |
           ],
         },
       ];
+    case "base-building-4-week":
+      return baseBuildingSections();
     case "couch-to-5k":
       return [
         {
@@ -583,6 +596,12 @@ function scheduleCopy(plan: TrainingPlan, questionName: string): { heading: stri
         intro:
           "The schedule below is the full 9-week plan, from 60-second jogs in week 1 to 30-minute continuous runs in week 9. You can set a start date, print it, or download a calendar. No account is required.",
       };
+    case "base-building-4-week":
+      return {
+        heading: "What does the 4-week base building schedule include?",
+        intro:
+          "The schedule below is the full 4-week plan. Sessions are in minutes: easy runs from 20 minutes up to a 40-minute easy run, plus one low-impact cross-train day. You can set a start date, print it, or download a calendar. No account is required.",
+      };
     default:
       return {
         heading,
@@ -605,6 +624,8 @@ function faqs(plan: TrainingPlan): PlanFaq[] {
       return bridgeFaqs(plan);
     case "couch-to-5k":
       return couchFaqs(plan);
+    case "base-building-4-week":
+      return baseBuildingFaqs(plan);
     default:
       return genericFaqs(plan);
   }
@@ -890,6 +911,120 @@ function couchFaqs(plan: TrainingPlan): PlanFaq[] {
         "No. Anystride is independent and is not affiliated with the NHS or Cool Running. The source named for this schedule is ",
         sourceLink(plan),
         ".",
+      ],
+    },
+  ];
+}
+
+const CDC_TALK_TEST = link(
+  "https://www.cdc.gov/physical-activity-basics/measuring/index.html",
+  "Measuring Physical Activity Intensity",
+);
+
+function baseBuildingSections(): PlanIntentSection[] {
+  return [
+    {
+      id: "what",
+      heading: "What is base building in running?",
+      answer: [
+        "Base building in this plan is 4 weeks of easy running before a 5K or 10K plan: 4 days a week, with 3 easy runs and 1 low-impact cross-train day. Easy runs should let you talk in full sentences: the CDC talk test says a person doing moderate-intensity activity can talk but not sing, and a person doing vigorous activity cannot say more than a few words without pausing for breath. Read ",
+        link("/guides/base-building-for-runners", "how to build an aerobic base"),
+        " to choose the block, and use this page as the schedule.",
+      ],
+    },
+    {
+      id: "who",
+      heading: "Who is the 4-week base building plan for?",
+      answer: [
+        "This is a base block before a 5K or 10K plan, for runners who can already jog 20 to 30 minutes. It is not a 5K race plan.",
+      ],
+    },
+    {
+      id: "easy",
+      heading: "How do I know my base building runs are easy enough?",
+      answer: [
+        "Easy base runs should let you talk in full sentences the whole time. The CDC page ",
+        CDC_TALK_TEST,
+        " (as of Dec 2, 2026) says that during moderate-intensity activity a person can talk but not sing, and during vigorous activity they cannot say more than a few words without pausing for breath. This page does not list numeric paces, and the ",
+        link("/calculator", "pace calculator"),
+        " estimates them from a recent race result.",
+      ],
+    },
+    {
+      id: "duration",
+      heading: "How long is the 4-week base building plan?",
+      answer: [
+        "The plan is 4 weeks, with 4 training days a week and about 2 to 3 hours of training. Each week has 3 easy runs and 1 low-impact cross-train day.",
+      ],
+    },
+    {
+      id: "volume",
+      heading: "How long are the runs in the 4-week base building plan?",
+      answer: [
+        "The schedule is written in minutes, not miles, and the longest session is a 40-minute easy run in week 4. Easy running time is 65 minutes in week 1 and 100 minutes in week 4. The cross-train day is low-impact and listed as 20 to 40 minutes.",
+      ],
+    },
+    {
+      id: "after",
+      heading: "What should I do after the 4-week base building plan?",
+      answer: [
+        "Finish this block, then start a 5K or 10K plan the next week if you meet that plan's starting point. The ",
+        link("/plans/bridge-to-10k", "Bridge to 10K plan"),
+        " is for runners who can comfortably run a 5K. If you cannot yet jog 20 to 30 minutes, ",
+        link("/plans/couch-to-5k", "start with Couch to 5K"),
+        ", which starts from being able to walk briskly for 30 minutes.",
+      ],
+    },
+    {
+      id: "start",
+      heading: "When should I start the 4-week base building plan for a race?",
+      answer: [
+        "Finish it the week before your race plan starts. For example, start it 4 weeks before week 1 of a 5K or 10K plan.",
+      ],
+    },
+  ];
+}
+
+function baseBuildingFaqs(plan: TrainingPlan): PlanFaq[] {
+  return [
+    {
+      question: "What is base building in running?",
+      answer: [
+        "On this plan, base building is 4 weeks of easy running before a 5K or 10K plan: 4 days a week, with 3 easy runs and 1 low-impact cross-train day. Easy runs should let you talk in full sentences.",
+      ],
+    },
+    {
+      question: "How do I know my base building runs are easy enough?",
+      answer: [
+        "Easy base runs should let you talk in full sentences the whole time. The CDC talk test says that during moderate-intensity activity a person can talk but not sing, and during vigorous activity they cannot say more than a few words without pausing for breath.",
+      ],
+    },
+    {
+      question: "What should I do after the 4-week base building plan?",
+      answer: [
+        "Move to a 5K or 10K plan the week after you finish, if you meet that plan's starting point. Bridge to 10K is for runners who can comfortably run a 5K. If you cannot yet jog 20 to 30 minutes, Couch to 5K comes first, and it starts from a brisk 30-minute walk.",
+      ],
+    },
+    {
+      question: "When should I start the 4-week base building plan for a race?",
+      answer: [
+        "Finish it the week before your race plan starts. For example, start it 4 weeks before week 1 of a 5K or 10K plan, and ",
+        link("/#plan-finder", "compare 5K and 10K plans in the plan finder"),
+        ".",
+      ],
+    },
+    {
+      question: "Is the 4-week base building plan a 5K race plan?",
+      answer: [
+        "No. It is a base block you finish before a 5K or 10K plan. The listed starting point is being able to jog 20 to 30 minutes.",
+      ],
+    },
+    {
+      question: "Do I need an account to follow this schedule?",
+      answer: [
+        "No. The schedule is free on this page, and you can set a start date, print it, or download a calendar with no account. See ",
+        coachLink(plan),
+        " if you want help adjusting a week.",
       ],
     },
   ];
