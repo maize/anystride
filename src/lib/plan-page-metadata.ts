@@ -34,6 +34,11 @@ const PLAN_PAGE_METADATA: Record<string, { title: string; description: string }>
     description:
       "Free overview of the Hansons Marathon Method: 18 weeks, six runs a week, cumulative fatigue, and a 16-mile long-run cap. Also called the Hansons Method.",
   },
+  "base-building-4-week": {
+    title: "4-Week Base Building Running Plan: Easy-Run Schedule",
+    description:
+      "A 4-week base building running plan: 4 days a week, 3 easy runs and one cross-train day, 20 to 40 minutes. Free schedule, no account needed.",
+  },
 };
 
 export function planPageMetadata(

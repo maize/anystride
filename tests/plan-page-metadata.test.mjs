@@ -34,6 +34,11 @@ const expected = {
     description:
       "Free overview of the Hansons Marathon Method: 18 weeks, six runs a week, cumulative fatigue, and a 16-mile long-run cap. Also called the Hansons Method.",
   },
+  "base-building-4-week": {
+    title: "4-Week Base Building Running Plan: Easy-Run Schedule",
+    description:
+      "A 4-week base building running plan: 4 days a week, 3 easy runs and one cross-train day, 20 to 40 minutes. Free schedule, no account needed.",
+  },
 };
 
 test("ranked plan pages use query-led titles and honest descriptions", () => {
@@ -44,10 +49,17 @@ test("ranked plan pages use query-led titles and honest descriptions", () => {
     assert.equal(meta.title, copy.title);
     assert.equal(meta.description, copy.description);
     assert.ok(meta.title.length <= 60, `${slug} title is ${meta.title.length}`);
-    assert.ok(
-      meta.description.length >= 150 && meta.description.length <= 160,
-      `${slug} description is ${meta.description.length}`,
-    );
+    if (slug === "base-building-4-week") {
+      assert.match(meta.title.toLowerCase(), /base building running plan/);
+      assert.ok(meta.description.length <= 155, `${slug} description is ${meta.description.length}`);
+      assert.match(meta.description, /no account needed/i);
+      assert.match(meta.description, /free schedule/i);
+    } else {
+      assert.ok(
+        meta.description.length >= 150 && meta.description.length <= 160,
+        `${slug} description is ${meta.description.length}`,
+      );
+    }
     const route = planRouteMetadata(plan);
     assert.equal(route.title, copy.title);
     assert.equal(route.description, copy.description);

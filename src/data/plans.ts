@@ -199,7 +199,13 @@ const baseBuilding: TrainingPlan = {
     url: "https://www.reddit.com/r/running/wiki/index/",
   },
   communityNote:
-    "r/running's perennial advice: most beginners improve fastest by simply running easy and consistently. Keep every run conversational — you should be able to talk in full sentences.",
+    "r/running often says most beginners improve fastest by running easy and consistently.",
+  pageOverrides: {
+    heading: "4-Week Base Building Running Plan",
+    lede:
+      "This is a 4-week base building running plan with 4 days a week: 3 easy runs and 1 low-impact cross-train day. It fits runners who can already jog 20 to 30 minutes and builds up to a 40-minute easy run.",
+    updated: "2026-12-02",
+  },
   weeks: [
     {
       week: 1,

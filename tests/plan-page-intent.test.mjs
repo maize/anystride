@@ -69,9 +69,13 @@ test("priority plan pages use the searched phrase as the only H1 source", () => 
     assert.notEqual(headings[slug], plan.name);
   }
   for (const plan of plans) {
-    if (priority.includes(plan.slug)) continue;
+    if (priority.includes(plan.slug) || plan.slug === "base-building-4-week") continue;
     assert.equal(planPageHeading(plan), plan.name);
   }
+  const base = getPlanBySlug("base-building-4-week");
+  assert.equal(planPageHeading(base), "4-Week Base Building Running Plan");
+  assert.equal(planPageCopy(base).heading, "4-Week Base Building Running Plan");
+  assert.equal(base.name, "Base Building (4 Weeks)");
 });
 
 test("search-intent copy does not change titles or meta descriptions", () => {
@@ -88,7 +92,9 @@ test("every plan page has question headings, a direct answer, and 4 to 6 FAQs", 
     const copy = planPageCopy(plan);
     const expectedIds = plan.slug === "hansons-marathon-method"
       ? "who,first-marathon,duration,volume,paces,start"
-      : "who,duration,volume,paces,start";
+      : plan.slug === "base-building-4-week"
+        ? "what,who,easy,duration,volume,after,start"
+        : "who,duration,volume,paces,start";
     assert.equal(copy.sections.map((section) => section.id).join(","), expectedIds);
     for (const section of copy.sections) {
       assert.match(section.heading, /\?$/);
@@ -194,4 +200,83 @@ test("FAQ links point at real internal pages or the plan source", () => {
       );
     }
   }
+});
+
+test("base building page answers from the schedule and does not count back from race day", () => {
+  const plan = getPlanBySlug("base-building-4-week");
+  const copy = planPageCopy(plan);
+  const text = `${copy.lede}\n${textOf(copy)}`;
+  const ledeWords = copy.lede.trim().split(/\s+/);
+  assert.ok(ledeWords.length <= 40, `lede is ${ledeWords.length} words`);
+  assert.match(copy.lede, /4-week base building running plan/);
+  assert.match(copy.lede, /4 days a week/);
+  assert.match(copy.lede, /3 easy runs/);
+  assert.match(copy.lede, /1 low-impact cross-train day/);
+  assert.match(copy.lede, /jog 20 to 30 minutes/);
+  assert.match(copy.lede, /40-minute easy run/);
+
+  assert.equal(plan.distance, "5k");
+  assert.equal(plan.level, "beginner");
+  assert.equal(plan.peakWorkout, "40-min easy run");
+  assert.equal(JSON.stringify(plan.weeklyVolume), JSON.stringify({ start: 8, peak: 12 }));
+  assert.equal(plan.prerequisite, "You can already jog 20–30 minutes");
+  assert.doesNotMatch(text, /8 miles|12 miles|count back|beginner 5K plan|Keep every run conversational|—/);
+  assert.match(text, /not affiliated with a named author/);
+  assert.match(text, /community methodology/);
+  assert.match(plan.communityNote, /r\/running/);
+  assert.doesNotMatch(plan.communityNote, /conversational|—/);
+
+  const easyMinutes = plan.weeks.map((week) =>
+    week.days
+      .filter((day) => day.type === "easy")
+      .reduce((sum, day) => sum + Number(day.label.match(/(\d+)\s*min/)[1]), 0),
+  );
+  assert.equal([...easyMinutes].join(","), "65,80,95,100");
+  assert.ok(plan.weeks.every((week) => week.days.filter((day) => day.type === "easy").length === 3));
+  assert.ok(plan.weeks.every((week) => week.days.filter((day) => day.type === "cross").length === 1));
+  assert.equal(plan.weeks[3].days.find((day) => day.label === "40 min easy").type, "easy");
+  assert.match(text, /65 minutes in week 1/);
+  assert.match(text, /100 minutes in week 4/);
+  assert.match(text, /40-minute easy run in week 4/);
+
+  const couch = getPlanBySlug("couch-to-5k");
+  const bridge = getPlanBySlug("bridge-to-10k");
+  assert.match(text, /walk briskly for 30 minutes/);
+  assert.match(text, /comfortably run a 5K/);
+  assert.equal(couch.prerequisite, "You can walk briskly for 30 minutes");
+  assert.equal(bridge.prerequisite, "You can comfortably run a 5K");
+
+  const start = copy.sections.find((section) => section.id === "start");
+  const startFaq = copy.faqs.find((faq) => faq.question === start.heading);
+  assert.match(faqPlainText(start.answer), /week before your race plan starts/);
+  assert.match(faqPlainText(start.answer), /4 weeks before week 1/);
+  assert.match(faqPlainText(startFaq.answer), /week before your race plan starts/);
+  assert.doesNotMatch(faqPlainText(startFaq.answer), /count back|race day/);
+
+  const schema = faqPageSchema(copy.faqs);
+  for (const question of [
+    "What is base building in running?",
+    "How do I know my base building runs are easy enough?",
+    "What should I do after the 4-week base building plan?",
+    "When should I start the 4-week base building plan for a race?",
+  ]) {
+    assert.ok(copy.sections.some((section) => section.heading === question), question);
+    assert.ok(schema.mainEntity.some((entity) => entity.name === question), question);
+  }
+  assert.match(text, /can talk but not sing/);
+  assert.match(text, /few words without pausing for breath/);
+  assert.match(text, /https:\/\/www\.cdc\.gov\/physical-activity-basics\/measuring\/index\.html|Measuring Physical Activity Intensity/);
+
+  const links = allLinks(copy);
+  const labels = links.map((item) => item.label);
+  assert.equal(new Set(labels).size, labels.length, labels.join(" | "));
+  const byLabel = Object.fromEntries(links.map((item) => [item.label, item.href]));
+  assert.equal(byLabel["Bridge to 10K plan"], "/plans/bridge-to-10k");
+  assert.equal(byLabel["start with Couch to 5K"], "/plans/couch-to-5k");
+  assert.equal(byLabel["compare 5K and 10K plans in the plan finder"], "/#plan-finder");
+  assert.equal(byLabel["how to build an aerobic base"], "/guides/base-building-for-runners");
+  assert.equal(byLabel["coaches who work with new runners"], "/coaching/focus/beginners");
+  assert.equal(byLabel["Measuring Physical Activity Intensity"], "https://www.cdc.gov/physical-activity-basics/measuring/index.html");
+  assert.ok(labels.length >= 4 && labels.length <= 8, `expected 4 to 8 links, got ${labels.length}: ${labels.join(", ")}`);
+  assert.equal(copy.lede.includes("http"), false);
 });

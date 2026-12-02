@@ -1,0 +1,262 @@
+{
+  "couch-to-5k": {
+    "metadata": {
+      "title": "Couch to 5K: Free 9-Week Run/Walk Plan",
+      "description": "Free Couch to 5K plan: the full 9-week run/walk schedule, 3 days a week. Print it or download a calendar. No account needed. Builds to 30 minutes of running."
+    },
+    "heading": "Couch to 5K Plan",
+    "summary": "A nine-week run/walk program that builds from short jogging intervals to 30 minutes of continuous running. Your distance in 30 minutes will depend on your pace.",
+    "communityNote": "The default recommendation in r/C25K and r/running for brand-new runners. Builds the habit safely with walk/run intervals so you don't get injured ramping up too fast.",
+    "peakWorkout": "30-min continuous run",
+    "markdown": "# Couch to 5K Plan\n\nCanonical: https://anystride.com/plans/couch-to-5k\n\nUpdated: 2026-11-23\n\nA nine-week run/walk program that builds from short jogging intervals to 30 minutes of continuous running. Your distance in 30 minutes will depend on your pace.\n\nAnystride is independent and is not affiliated with the NHS or Cool Running. The source named for this schedule is [NHS / Cool Running (community standard)](https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/).\n\n## Who is the Couch to 5K plan for?\n\nCouch to 5K is a beginner plan for new runners and people returning after a long break. The listed starting point is being able to walk briskly for 30 minutes. It builds running time with walk/run intervals and does not promise a set distance.\n\n- Brand-new runners starting from scratch\n- Returning after a long break\n- Anyone who wants a gentle, injury-safe on-ramp\n\n## How long is the Couch to 5K plan?\n\nCouch to 5K is 9 weeks, with 3 sessions a week and about 1.5–2 hours of training. Early walk/run sessions include a 5-minute brisk-walk warmup and a 5-minute walk cooldown.\n\n## How many miles a week does the Couch to 5K plan peak at?\n\nThe schedule is written in minutes, not miles. It builds to a 30-minute continuous run. The plan records weekly volume of 5 miles at the start and 10 miles at the peak, which is the figure used to match plans.\n\n## What paces should I run on the Couch to 5K plan?\n\nSessions are prescribed by time and effort, not by a pace chart. Keep the jogging easy enough to finish the interval. The [pace calculator](https://anystride.com/calculator) can estimate paces from a recent result once you have one.\n\n## When should I start the Couch to 5K plan for my race?\n\nThe plan is 9 weeks. If you have a date in mind, count back 9 weeks so week 9 lines up with it. Week 9 includes a session labeled 30 min / 5K; the distance covered still depends on pace.\n\n## What does the Couch to 5K week-by-week schedule include?\n\nThe schedule below is the full 9-week plan, from 60-second jogs in week 1 to 30-minute continuous runs in week 9. You can set a start date, print it, or download a calendar. No account is required.\n\n## Frequently asked questions\n\n### How many days a week is Couch to 5K?\n\nThree sessions a week for 9 weeks, with rest days between the sessions in this schedule. The recorded time is about 1.5–2 hours a week.\n\n### Will Couch to 5K get me to a 5K?\n\nThe plan builds to 30 minutes of continuous running. How far that takes you depends on your pace. Week 9 includes a session labeled 30 min / 5K, which is a time target on this page, not a promise that every runner covers 5 kilometers.\n\n### What is week 1 of Couch to 5K?\n\nWeek 1 repeats 60 seconds of jogging and 90 seconds of walking, eight times, on each of the three run days. The session note adds a 5-minute brisk-walk warmup and a 5-minute walk cooldown.\n\n### Do I need an account to use Couch to 5K?\n\nNo. You can follow, print, or download the calendar from this page without an account. A start date is saved only in this browser.\n\n### What should I do after Couch to 5K?\n\nIf you can jog 20–30 minutes, the [4-week base-building plan](https://anystride.com/plans/base-building-4-week) is listed for that starting point. If you can run a 5K comfortably, the [Bridge to 10K plan](https://anystride.com/plans/bridge-to-10k) is 6 weeks and adds a long run and a tempo. The [plan finder](https://anystride.com/#plan-finder) matches plans to your mileage, and [coaches who work with new runners](https://anystride.com/coaching/focus/beginners) are optional.\n\n### Is Anystride affiliated with the NHS Couch to 5K program?\n\nNo. Anystride is independent and is not affiliated with the NHS or Cool Running. The source named for this schedule is [NHS / Cool Running (community standard)](https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/).\n\n## Source\n\n[NHS / Cool Running (community standard)](https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/)\n",
+    "faqSchema": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many days a week is Couch to 5K?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three sessions a week for 9 weeks, with rest days between the sessions in this schedule. The recorded time is about 1.5–2 hours a week."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will Couch to 5K get me to a 5K?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The plan builds to 30 minutes of continuous running. How far that takes you depends on your pace. Week 9 includes a session labeled 30 min / 5K, which is a time target on this page, not a promise that every runner covers 5 kilometers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is week 1 of Couch to 5K?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Week 1 repeats 60 seconds of jogging and 90 seconds of walking, eight times, on each of the three run days. The session note adds a 5-minute brisk-walk warmup and a 5-minute walk cooldown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an account to use Couch to 5K?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You can follow, print, or download the calendar from this page without an account. A start date is saved only in this browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I do after Couch to 5K?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you can jog 20–30 minutes, the 4-week base-building plan is listed for that starting point. If you can run a 5K comfortably, the Bridge to 10K plan is 6 weeks and adds a long run and a tempo. The plan finder matches plans to your mileage, and coaches who work with new runners are optional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Anystride affiliated with the NHS Couch to 5K program?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Anystride is independent and is not affiliated with the NHS or Cool Running. The source named for this schedule is NHS / Cool Running (community standard)."
+          }
+        }
+      ]
+    }
+  },
+  "bridge-to-10k": {
+    "metadata": {
+      "title": "Bridge to 10K Plan: Free 6-Week Schedule",
+      "description": "Free Bridge to 10K plan with the full 6-week, 4-day schedule. Print it or download a calendar. No account needed. For runners who can already run a 5K."
+    },
+    "heading": "Bridge to 10K Plan",
+    "summary": "Already running 5K? This 6-week plan adds a weekly long run and a light tempo session to comfortably carry you to 10K.",
+    "communityNote": "A standard intermediate build: mostly easy running, one long run that creeps up ~10% per week, and one tempo to develop a stronger cruising pace. Race day is the longest you'll go.",
+    "peakWorkout": "6-mile long run",
+    "markdown": "# Bridge to 10K Plan\n\nCanonical: https://anystride.com/plans/bridge-to-10k\n\nUpdated: 2026-11-23\n\nAlready running 5K? This 6-week plan adds a weekly long run and a light tempo session to comfortably carry you to 10K.\n\nAnystride is independent and is not affiliated with a named author for this schedule. It is a community-style easy, long, and tempo build. The source noted here is [Community methodology (easy + long + tempo)](https://www.reddit.com/r/running/wiki/index/).\n\n## Who is the Bridge to 10K plan for?\n\nThe Bridge to 10K plan is an intermediate 10K plan for runners who can already run a 5K comfortably. It is listed for 5K runners moving up, a first taste of tempo work, and a first 10K race.\n\n- 5K runners ready for their next distance\n- Runners who want a first taste of tempo work\n- Training for a first 10K race\n\n## How long is the Bridge to 10K plan?\n\nThe Bridge to 10K plan is 6 weeks, with 4 training days a week and about 2.5–3.5 hours of training. Week 6 is labeled taper and race.\n\n## How many miles a week does the Bridge to 10K plan peak at?\n\nThe plan records weekly volume of 12 miles at the start and 18 miles at the peak. The long run builds from 4 miles in week 1 to 6 miles in week 5.\n\n## What paces should I run on the Bridge to 10K plan?\n\nTempo sessions are described as comfortably hard, with easy running and a long run kept conversational. The schedule does not list numeric paces. The [pace calculator](https://anystride.com/calculator) estimates them from a recent race result.\n\n## When should I start the Bridge to 10K plan for my race?\n\nStart 6 weeks before the 10K so week 6, which includes the race, lands on race week. Set that date in the schedule on this page.\n\n## What does the Bridge to 10K week-by-week schedule include?\n\nThe schedule below is the full 6-week plan: easy runs, one tempo, and a long run in weeks 1–5, then week 6 labeled taper and race, including the 10K. You can set a start date, print it, or download a calendar. No account is required.\n\n## Frequently asked questions\n\n### Who can start the Bridge to 10K plan?\n\nRunners who can comfortably run a 5K. If you are still using walk/run intervals, start with [Couch to 5K](https://anystride.com/plans/couch-to-5k) instead.\n\n### What is the longest run in the Bridge to 10K plan?\n\nThe long run is 4 miles in week 1, 4.5 in week 2, 5 in week 3, 5.5 in week 4, and 6 miles in week 5. Week 6 is the 10K race.\n\n### Can I print the Bridge to 10K schedule?\n\nYes. The full 6-week schedule is on this page. You can print it or download a calendar, and no account is required.\n\n### What paces does the Bridge to 10K plan use?\n\nThe schedule does not list numeric paces. Tempo work is labeled comfortably hard. Use the [pace calculator](https://anystride.com/calculator) with a recent race result.\n\n### When should the Bridge to 10K plan start?\n\nSix weeks before the 10K, so the race session in week 6 falls on race week. The [plan finder](https://anystride.com/#plan-finder) can compare this with other [10K plans](https://anystride.com/training-plans/10k), including the [Hal Higdon 10K overview](https://anystride.com/plans/higdon-10k-intermediate).\n\n### Do I need a coach for the Bridge to 10K plan?\n\nNo. The schedule on this page is enough to follow. See [running coaches](https://anystride.com/coaches) if you want someone to adjust the weeks.\n\n## Source\n\n[Community methodology (easy + long + tempo)](https://www.reddit.com/r/running/wiki/index/)\n",
+    "faqSchema": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who can start the Bridge to 10K plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Runners who can comfortably run a 5K. If you are still using walk/run intervals, start with Couch to 5K instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the longest run in the Bridge to 10K plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The long run is 4 miles in week 1, 4.5 in week 2, 5 in week 3, 5.5 in week 4, and 6 miles in week 5. Week 6 is the 10K race."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I print the Bridge to 10K schedule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The full 6-week schedule is on this page. You can print it or download a calendar, and no account is required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What paces does the Bridge to 10K plan use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The schedule does not list numeric paces. Tempo work is labeled comfortably hard. Use the pace calculator with a recent race result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should the Bridge to 10K plan start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Six weeks before the 10K, so the race session in week 6 falls on race week. The plan finder can compare this with other 10K plans, including the Hal Higdon 10K overview."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a coach for the Bridge to 10K plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The schedule on this page is enough to follow. See running coaches if you want someone to adjust the weeks."
+          }
+        }
+      ]
+    }
+  },
+  "higdon-5k-intermediate": {
+    "metadata": {
+      "title": "Hal Higdon — 5K Intermediate",
+      "description": "An 8-week plan for runners who can already finish a 5K and now want to race one faster, adding intervals and tempo work."
+    },
+    "heading": "Hal Higdon — 5K Intermediate",
+    "summary": "An 8-week plan for runners who can already finish a 5K and now want to race one faster, adding intervals and tempo work.",
+    "communityNote": "Higdon's free plans are a perennial r/running recommendation — clear, beginner-friendly, and battle-tested by millions of runners.",
+    "peakWorkout": "Interval session (e.g. 5×1000m) + tempo runs",
+    "markdown": "# Hal Higdon — 5K Intermediate\n\nCanonical: https://anystride.com/plans/higdon-5k-intermediate\n\nUpdated: 2026-11-23\n\nAn 8-week plan for runners who can already finish a 5K and now want to race one faster, adding intervals and tempo work.\n\nAnystride is independent and is not affiliated with [Hal Higdon](https://www.halhigdon.com/training-programs/5k-training/intermediate-5k/).\n\n## Who is the Hal Higdon — 5K Intermediate plan for?\n\nHal Higdon — 5K Intermediate is an intermediate 5K plan. The listed starting point is: You can already run a 5K. It is listed for runners chasing a faster 5K time, first taste of structured speedwork, and anyone with a solid easy-running base.\n\n- Runners chasing a faster 5K time\n- First taste of structured speedwork\n- Anyone with a solid easy-running base\n\n## How long is the Hal Higdon — 5K Intermediate plan?\n\nHal Higdon — 5K Intermediate is 8 weeks, with 5 training days a week and about 3–4 hrs of training.\n\n## How many miles a week does the Hal Higdon — 5K Intermediate plan peak at?\n\nThe plan records weekly volume of 12 miles at the start and 20 miles at the peak. The biggest session listed is Interval session (e.g. 5×1000m) + tempo runs.\n\n## What paces should I run on the Hal Higdon — 5K Intermediate plan?\n\nThis page does not assign numeric paces. The [pace calculator](https://anystride.com/calculator) estimates training paces from a recent race result.\n\n## When should I start the Hal Higdon — 5K Intermediate plan for a race?\n\nHal Higdon — 5K Intermediate is 8 weeks, so count back 8 weeks from race day to start week 1. The [plan finder](https://anystride.com/#plan-finder) can compare it with other 5K plans if this workload does not fit.\n\n## How is the Hal Higdon — 5K Intermediate plan structured?\n\nThis page summarizes Hal Higdon — 5K Intermediate and does not reproduce a week-by-week schedule. The outline below is the structure stored with the plan. The original source is [Hal Higdon](https://www.halhigdon.com/training-programs/5k-training/intermediate-5k/).\n\n- 5 running days per week\n- One interval day (e.g. 400–1000m repeats at ~5K effort)\n- One tempo run at comfortably-hard effort\n- Easy runs plus a slightly longer weekend run (3–5 mi)\n- Optional strength/stretch and rest days\n\n## Frequently asked questions\n\n### How long is the Hal Higdon — 5K Intermediate plan?\n\nHal Higdon — 5K Intermediate is 8 weeks, with 5 training days a week and about 3–4 hrs of training.\n\n### How many miles a week does the Hal Higdon — 5K Intermediate plan peak at?\n\nThe plan records weekly volume of 12 miles at the start and 20 miles at the peak. The biggest session listed is Interval session (e.g. 5×1000m) + tempo runs.\n\n### Who is the Hal Higdon — 5K Intermediate plan for?\n\nIt is an intermediate 5K plan. The listed starting point is: You can already run a 5K. It is listed for runners chasing a faster 5K time, first taste of structured speedwork, and anyone with a solid easy-running base.\n\n### When should I start the Hal Higdon — 5K Intermediate plan?\n\nCount back 8 weeks from race day to start week 1. The [plan finder](https://anystride.com/#plan-finder) compares it with other [5K plans](https://anystride.com/training-plans/5k).\n\n### What paces does the Hal Higdon — 5K Intermediate plan use?\n\nThis page does not assign numeric paces. The [pace calculator](https://anystride.com/calculator) estimates training paces from a recent race result. If you want someone to adjust the work, see [running coaches](https://anystride.com/coaches).\n\n### Where is the full Hal Higdon — 5K Intermediate schedule?\n\nThis page summarizes the plan and does not reproduce a week-by-week schedule. The original source is [Hal Higdon](https://www.halhigdon.com/training-programs/5k-training/intermediate-5k/). Related plans at the same distance include [Couch to 5K](https://anystride.com/plans/couch-to-5k) and [Base Building (4 Weeks)](https://anystride.com/plans/base-building-4-week).\n\n## Source\n\n[Hal Higdon](https://www.halhigdon.com/training-programs/5k-training/intermediate-5k/)\n",
+    "faqSchema": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long is the Hal Higdon — 5K Intermediate plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hal Higdon — 5K Intermediate is 8 weeks, with 5 training days a week and about 3–4 hrs of training."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many miles a week does the Hal Higdon — 5K Intermediate plan peak at?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The plan records weekly volume of 12 miles at the start and 20 miles at the peak. The biggest session listed is Interval session (e.g. 5×1000m) + tempo runs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is the Hal Higdon — 5K Intermediate plan for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is an intermediate 5K plan. The listed starting point is: You can already run a 5K. It is listed for runners chasing a faster 5K time, first taste of structured speedwork, and anyone with a solid easy-running base."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I start the Hal Higdon — 5K Intermediate plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Count back 8 weeks from race day to start week 1. The plan finder compares it with other 5K plans."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What paces does the Hal Higdon — 5K Intermediate plan use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This page does not assign numeric paces. The pace calculator estimates training paces from a recent race result. If you want someone to adjust the work, see running coaches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is the full Hal Higdon — 5K Intermediate schedule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This page summarizes the plan and does not reproduce a week-by-week schedule. The original source is Hal Higdon. Related plans at the same distance include Couch to 5K and Base Building (4 Weeks)."
+          }
+        }
+      ]
+    }
+  },
+  "higdon-marathon-novice-1": {
+    "metadata": {
+      "title": "Hal Higdon Marathon Novice 1: Free 18-Week Overview",
+      "description": "Free overview of Hal Higdon Marathon Novice 1 for beginner marathon training: 18 weeks, 4 runs a week, long runs to 20 miles, and a link to the original plan."
+    },
+    "heading": "Hal Higdon Marathon Novice 1 Plan",
+    "summary": "The go-to first-marathon plan: 18 weeks, four runs a week, long runs marching up to 20 miles. Finish-focused, no speedwork.",
+    "communityNote": "The default first-marathon recommendation across r/running and r/firstmarathon for decades. Only 4 runs/week makes it realistic for normal lives.",
+    "peakWorkout": "20-mile long run",
+    "markdown": "# Hal Higdon Marathon Novice 1 Plan\n\nCanonical: https://anystride.com/plans/higdon-marathon-novice-1\n\nUpdated: 2026-11-23\n\nThe go-to first-marathon plan: 18 weeks, four runs a week, long runs marching up to 20 miles. Finish-focused, no speedwork.\n\nAnystride is independent and is not affiliated with Hal Higdon. The original plan is at [Hal Higdon](https://www.halhigdon.com/training-programs/marathon-training/novice-1-marathon/).\n\n## Who is the Hal Higdon Marathon Novice 1 plan for?\n\nHal Higdon Marathon Novice 1 is a beginner marathon plan. The listed starting point is being able to run 3–6 miles comfortably. It is listed for a first marathon, runners who want to finish rather than race a time, and people training four days a week.\n\n- Your first marathon\n- Runners who want to finish strong, not race\n- Busy people — only 4 runs/week\n\n## How long is the Hal Higdon Marathon Novice 1 plan?\n\nHal Higdon Marathon Novice 1 is 18 weeks, with 4 running days a week and about 4–6 hours of training. The outline also includes cross-training, two rest days, step-back weeks, and a 3-week taper.\n\n## How many miles a week does the Hal Higdon Marathon Novice 1 plan peak at?\n\nThe plan records weekly volume of 15 miles at the start and 40 miles at the peak. Weekday runs are described as 3–5 miles, and the long run builds to 20 miles.\n\n## What paces should I run on the Hal Higdon Marathon Novice 1 plan?\n\nNovice 1 is described as finish-focused, with no speedwork and no time-goal sessions, so this page does not list numeric paces. The [pace calculator](https://anystride.com/calculator) can still estimate easy paces from a recent race result.\n\n## When should I start the Hal Higdon Marathon Novice 1 plan for my race?\n\nCount back 18 weeks from marathon day. The 3-week taper is part of those 18 weeks. If four runs a week does not fit, use the [plan finder](https://anystride.com/#plan-finder) to compare [other marathon plans](https://anystride.com/training-plans/marathon).\n\n## How is the Hal Higdon Marathon Novice 1 plan structured?\n\nThis page is an overview, not a copy of the week-by-week schedule. The outline lists four running days, weekday runs of 3–5 miles, a weekend long run, three 20-mile long runs in the back half, step-back weeks, and a 3-week taper.\n\n- 4 running days + cross-training + 2 rest days\n- Three shorter weekday runs (3–5 mi)\n- One weekend long run, building ~1–2 mi/week\n- Three 20-mile long runs in the back half\n- Step-back weeks and a 3-week taper\n\n## Frequently asked questions\n\n### Is Hal Higdon Marathon Novice 1 for beginners?\n\nYes. It is listed as a beginner marathon plan for a first marathon. The starting point is being able to run 3–6 miles comfortably, on 4 running days a week.\n\n### Does Hal Higdon Novice 1 include speedwork?\n\nNo. The plan is described as finish-focused, with no speedwork, and it is not built for a time goal. It does not prescribe numeric paces. The [pace calculator](https://anystride.com/calculator) can estimate easy paces separately.\n\n### How many 20-mile runs are in Hal Higdon Novice 1?\n\nThe outline lists three 20-mile long runs in the back half. The peak workout is a 20-mile long run.\n\n### Where is the original Hal Higdon Marathon Novice 1 schedule?\n\nThe week-by-week schedule is not reproduced here. The original plan is at [Hal Higdon](https://www.halhigdon.com/training-programs/marathon-training/novice-1-marathon/).\n\n### How does Novice 1 compare with Pfitz 18/55 or Hansons?\n\nNovice 1 is 18 weeks and 4 running days, and it records a peak of 40 miles, for beginners. [Pfitz 18/55](https://anystride.com/plans/pfitzinger-18-55) peaks at 55 miles on 5 days and records 33 miles in its first week. The [Hansons Marathon Method](https://anystride.com/plans/hansons-marathon-method) uses 6 running days and caps the long run at 16 miles. The free [Hansons Beginner plan](https://s3.us-central-1.wasabisys.com/hansons/Beginner_Marathon_-_new.pdf) peaks at 57.5 miles, and the free [Hansons Advanced plan](https://s3.us-central-1.wasabisys.com/hansons/Advanced_Marathon_-_new.pdf) peaks at 61.5 miles. The [plan finder](https://anystride.com/#plan-finder) matches a plan to your mileage and days.\n\n### Is Anystride affiliated with Hal Higdon?\n\nNo. Anystride is independent and is not affiliated with Hal Higdon. The page summarizes the plan and links to the original. See [marathon coaches](https://anystride.com/coaching/focus/marathon) if you want coaching, which is separate from this plan.\n\n## Source\n\n[Hal Higdon](https://www.halhigdon.com/training-programs/marathon-training/novice-1-marathon/)\n",
+    "faqSchema": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Hal Higdon Marathon Novice 1 for beginners?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is listed as a beginner marathon plan for a first marathon. The starting point is being able to run 3–6 miles comfortably, on 4 running days a week."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Hal Higdon Novice 1 include speedwork?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The plan is described as finish-focused, with no speedwork, and it is not built for a time goal. It does not prescribe numeric paces. The pace calculator can estimate easy paces separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many 20-mile runs are in Hal Higdon Novice 1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The outline lists three 20-mile long runs in the back half. The peak workout is a 20-mile long run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is the original Hal Higdon Marathon Novice 1 schedule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The week-by-week schedule is not reproduced here. The original plan is at Hal Higdon."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Novice 1 compare with Pfitz 18/55 or Hansons?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Novice 1 is 18 weeks and 4 running days, and it records a peak of 40 miles, for beginners. Pfitz 18/55 peaks at 55 miles on 5 days and records 33 miles in its first week. The Hansons Marathon Method uses 6 running days and caps the long run at 16 miles. The free Hansons Beginner plan peaks at 57.5 miles, and the free Hansons Advanced plan peaks at 61.5 miles. The plan finder matches a plan to your mileage and days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Anystride affiliated with Hal Higdon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Anystride is independent and is not affiliated with Hal Higdon. The page summarizes the plan and links to the original. See marathon coaches if you want coaching, which is separate from this plan."
+          }
+        }
+      ]
+    }
+  }
+}

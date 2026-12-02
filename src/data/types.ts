@@ -58,6 +58,20 @@ export interface TrainingPlan {
   /** Why the running community recommends this plan. */
   communityNote?: string;
   /**
+   * Optional on-page wording for /plans/[slug].
+   * Cards, the recommender, and filters keep using name, summary, distance, and level.
+   * Set this only when the shared plan template would misstate the page.
+   * Plans that omit it render the shared template unchanged.
+   */
+  pageOverrides?: {
+    /** Replaces the H1. The title tag stays in plan-page-metadata. */
+    heading?: string;
+    /** First paragraph under the H1. Cards still use `summary`. */
+    lede?: string;
+    /** Markdown-mirror Updated date. Other plans keep the shared plan revision. */
+    updated?: string;
+  };
+  /**
    * "full" plans ship the complete week-by-week schedule in `weeks`.
    * "explainer" plans are popular copyrighted plans we describe (philosophy,
    * structure, pros/cons) and link out to, rather than reproduce verbatim.

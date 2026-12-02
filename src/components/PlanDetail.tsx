@@ -57,7 +57,7 @@ export async function PlanDetail({ params, basePath = "/plans" }: { params: Prom
         {copy.heading}
       </h1>
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-        {plan.summary}
+        {copy.lede}
       </p>
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
         <PlanCopy parts={copy.affiliation} />
