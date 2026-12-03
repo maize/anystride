@@ -188,9 +188,11 @@ export const RACERS: Racer[] = [
     name: "Alexander Mutiso",
     gender: "M",
     country: "Kenya",
+    born: "1996-09-10",
     events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:03:38" }],
+    prs: [{ event: "Marathon", time: "2:03:11" }],
     honors: ["Tokyo Marathon 3rd place (2026)"],
+    links: { worldAthletics: "https://worldathletics.org/athletes/kenya/alexander-mutiso-munyao-14590685" },
   },
   {
     slug: "john-korir",
@@ -336,11 +338,14 @@ export const RACERS: Racer[] = [
     name: "Sisay Lemma",
     gender: "M",
     country: "Ethiopia",
+    born: "1990-12-12",
     events: ["Marathon"],
     prs: [{ event: "Marathon", time: "2:01:48" }],
     honors: [
       "London Marathon champion (2021)",
+      "Boston Marathon champion (2024, 2:06:17)",
     ],
+    links: { worldAthletics: "https://worldathletics.org/athletes/ethiopia/sisay-lemma-14547527" },
   },
   {
     slug: "hailemaryam-kiros",

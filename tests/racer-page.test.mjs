@@ -136,6 +136,45 @@ test("example racers lead with the personal best and birth year when it exists",
   );
 });
 
+test("Mutiso and Lemma pages use the corrected personal best, birth date, and highlights", () => {
+  const mutiso = racer("alexander-mutiso");
+  assert.equal(mutiso.born, "1996-09-10");
+  assert.equal(mutiso.prs[0].event, "Marathon");
+  assert.equal(mutiso.prs[0].time, "2:03:11");
+  assert.deepEqual([...mutiso.honors], ["Tokyo Marathon 3rd place (2026)"]);
+  assert.equal(
+    mutiso.links?.worldAthletics,
+    "https://worldathletics.org/athletes/kenya/alexander-mutiso-munyao-14590685",
+  );
+  const mutisoMeta = racerSearchMetadata(mutiso);
+  assert.equal(mutisoMeta.title, "Alexander Mutiso: Marathon PB 2:03:11, Born 1996");
+  assert.match(
+    mutisoMeta.description,
+    /^Kenya marathoner Alexander Mutiso \(age \d+, born 1996\): Marathon PB 2:03:11\. Personal bests and career highlights\./,
+  );
+  assert.doesNotMatch(mutisoMeta.title, /2:03:38/);
+  assert.doesNotMatch(mutisoMeta.description, /2:03:38/);
+
+  const lemma = racer("sisay-lemma");
+  assert.equal(lemma.born, "1990-12-12");
+  assert.equal(lemma.prs[0].event, "Marathon");
+  assert.equal(lemma.prs[0].time, "2:01:48");
+  assert.deepEqual([...lemma.honors], [
+    "London Marathon champion (2021)",
+    "Boston Marathon champion (2024, 2:06:17)",
+  ]);
+  assert.equal(
+    lemma.links?.worldAthletics,
+    "https://worldathletics.org/athletes/ethiopia/sisay-lemma-14547527",
+  );
+  const lemmaMeta = racerSearchMetadata(lemma);
+  assert.equal(lemmaMeta.title, "Sisay Lemma: Marathon PB 2:01:48, Born 1990");
+  assert.match(
+    lemmaMeta.description,
+    /^Ethiopia marathoner Sisay Lemma \(age \d+, born 1990\): Marathon PB 2:01:48\. Personal bests and career highlights\./,
+  );
+});
+
 test("each racer event maps to existing plan routes only", () => {
   const seen = new Set(getAllRacers().flatMap((athlete) => athlete.events));
   assert.deepEqual([...seen].filter((event) => !(event in EXPECTED_LINKS)), []);
