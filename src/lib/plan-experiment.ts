@@ -82,14 +82,71 @@ export function assignPlanExperimentVariant(randomUnit: number): PlanExperimentV
   return assignExperimentVariant(randomUnit);
 }
 
-/** Public slug plus the experiment enum. Dates, mileage and contact fields are not accepted here. */
-export function planActivationParameters(slug: string, variant: PlanExperimentVariant | null) {
+/** Funnel events that should carry a plan assignment whenever this browser has one. */
+export const PLAN_FUNNEL_EVENTS = [
+  "plan_experiment_exposure",
+  "plan_activation_view",
+  "plan_activation_start",
+  "plan_activation_abandon",
+  "plan_activated",
+  "plan_calendar_download",
+] as const;
+
+export function isPlanFunnelEvent(event: string) {
+  return (PLAN_FUNNEL_EVENTS as readonly string[]).includes(event);
+}
+
+/**
+ * Existing assignment only. Local storage wins, then the shared cookie.
+ * Does not draw or write a variant, so another page cannot enroll the visitor.
+ */
+export function storedPlanExperimentVariant(): PlanExperimentVariant | null {
+  if (typeof window === "undefined") return null;
+  let local: string | null = null;
+  try {
+    local = window.localStorage.getItem(PLAN_EXPERIMENT_STORAGE_KEY);
+  } catch {
+    local = null;
+  }
+  const fromLocal = parsePlanExperimentVariant(local);
+  if (fromLocal) return fromLocal;
+  if (typeof document === "undefined") return null;
+  try {
+    const prefix = `${PLAN_EXPERIMENT_COOKIE}=`;
+    const raw = document.cookie.split("; ").find((part) => part.startsWith(prefix));
+    if (!raw) return null;
+    return parsePlanExperimentVariant(decodeURIComponent(raw.slice(prefix.length)));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Public slug plus the experiment enum, when this browser already has one.
+ * A passed variant wins. Otherwise the stored assignment is used, including
+ * after a reload, a sign-in redirect, or a start on a page that is not enrolled.
+ * Dates, mileage and contact fields are not accepted here. No assignment means
+ * the experiment keys are omitted, not sent blank.
+ */
+export function planActivationParameters(slug: string, variant: PlanExperimentVariant | null = null) {
   const params: Record<string, string> = { plan_slug: slug };
-  if (variant && planExperimentEnabled(slug)) {
+  const assigned = variant === "control" || variant === "treatment" ? variant : storedPlanExperimentVariant();
+  if (assigned) {
     params.experiment = PLAN_START_EXPERIMENT_ID;
-    params.variant = variant;
+    params.variant = assigned;
   }
   return params;
+}
+
+/** Fills a missing plan assignment at send time. An empty string does not count as one. */
+export function withStoredPlanExperiment(event: string, parameters: Record<string, unknown>) {
+  if (!isPlanFunnelEvent(event)) return parameters;
+  if (parameters.experiment === PLAN_START_EXPERIMENT_ID && (parameters.variant === "control" || parameters.variant === "treatment")) {
+    return parameters;
+  }
+  const stored = storedPlanExperimentVariant();
+  if (!stored) return parameters;
+  return { ...parameters, experiment: PLAN_START_EXPERIMENT_ID, variant: stored };
 }
 
 /**
