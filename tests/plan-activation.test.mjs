@@ -66,6 +66,11 @@ test("plan activation parameters keep the variant and drop dates, contact and tr
     plan_slug: "bridge-to-10k",
     variant: "control",
   }))), { plan_slug: "bridge-to-10k" });
+  assert.deepEqual(JSON.parse(JSON.stringify(productEventParameters({
+    plan_slug: "bridge-to-10k",
+    experiment: "",
+    variant: "",
+  }))), { plan_slug: "bridge-to-10k" });
 });
 
 test("GA and PostHog activation hits keep the variant and drop the start date", () => {
@@ -75,7 +80,7 @@ test("GA and PostHog activation hits keep the variant and drop the start date", 
     "./posthog": { capturePostHogProductEvent: () => {} },
   }, {
     process: { env: { NODE_ENV: "production" } },
-    window: { location: { hostname: "anystride.com", origin: "https://anystride.com", pathname: "/plans/pfitzinger-18-55" } },
+    window: { location: { hostname: "anystride.com", origin: "https://anystride.com", pathname: "/plans/pfitzinger-18-55" }, dataLayer: [] },
     navigator: {},
   });
   const payload = {
@@ -161,6 +166,182 @@ test("GA and PostHog activation hits keep the variant and drop the start date", 
   assert.equal(JSON.stringify(sent).includes("example.com"), false);
   assert.equal(JSON.stringify(sent).includes("strava"), false);
   assert.equal(JSON.stringify(sent).includes("Pat"), false);
+});
+
+function boxStorage() {
+  const values = new Map();
+  return {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    values,
+  };
+}
+
+test("a stored plan assignment is attached on any page and never written or left blank", () => {
+  const bare = load("src/lib/plan-experiment.ts");
+  const plain = (value) => JSON.parse(JSON.stringify(value));
+  assert.equal(bare.storedPlanExperimentVariant(), null);
+  assert.deepEqual(plain(bare.planActivationParameters("bridge-to-10k", null)), { plan_slug: "bridge-to-10k" });
+  assert.equal(Object.hasOwn(plain(bare.planActivationParameters("base-building-4-week")), "experiment"), false);
+  assert.equal(Object.hasOwn(plain(bare.planActivationParameters("base-building-4-week")), "variant"), false);
+
+  function read(local, cookie) {
+    let written = false;
+    const box = boxStorage();
+    if (local !== undefined) box.setItem("anystride:experiment:plan_start_cta", local);
+    const mark = box.setItem;
+    box.setItem = (key, value) => {
+      written = true;
+      mark(key, value);
+    };
+    const document = {
+      get cookie() { return cookie; },
+      set cookie(_value) { written = true; },
+    };
+    const mod = load("src/lib/plan-experiment.ts", {}, {
+      window: { localStorage: box },
+      document,
+    });
+    return { mod, written: () => written };
+  }
+
+  const fromCookie = read(null, "anystride_xv=homepage_cta.treatment~plan_start_cta.control");
+  assert.equal(fromCookie.mod.storedPlanExperimentVariant(), "control");
+  assert.deepEqual(plain(fromCookie.mod.planActivationParameters("bridge-to-10k", null)), {
+    plan_slug: "bridge-to-10k",
+    experiment: "plan_start_cta",
+    variant: "control",
+  });
+  assert.equal(fromCookie.mod.planActivationParameters("pfitzinger-18-55", "treatment").variant, "treatment");
+  assert.equal(fromCookie.written(), false);
+
+  const preferLocal = read("treatment", "anystride_xv=plan_start_cta.control");
+  assert.equal(preferLocal.mod.storedPlanExperimentVariant(), "treatment");
+  assert.equal(preferLocal.written(), false);
+
+  const legacy = read(null, "anystride_xv=treatment");
+  assert.equal(legacy.mod.storedPlanExperimentVariant(), "treatment");
+
+  const homepageOnly = read(null, "anystride_xv=homepage_cta.control");
+  assert.equal(homepageOnly.mod.storedPlanExperimentVariant(), null);
+  const omitted = plain(homepageOnly.mod.planActivationParameters("base-building-4-week", null));
+  assert.deepEqual(omitted, { plan_slug: "base-building-4-week" });
+  assert.equal(JSON.stringify(omitted).includes('""'), false);
+
+  const blank = read("", "anystride_xv=");
+  const blankParams = blank.mod.withStoredPlanExperiment("plan_activated", {
+    plan_slug: "bridge-to-10k",
+    experiment: "",
+    variant: "",
+    email: "runner@example.com",
+  });
+  assert.equal(blankParams.experiment, "");
+  assert.equal(blank.mod.storedPlanExperimentVariant(), null);
+  const filled = fromCookie.mod.withStoredPlanExperiment("plan_activated", {
+    plan_slug: "bridge-to-10k",
+    experiment: "",
+    variant: "",
+  });
+  assert.equal(filled.experiment, "plan_start_cta");
+  assert.equal(filled.variant, "control");
+  assert.equal(fromCookie.mod.withStoredPlanExperiment("plan_resume", { plan_slug: "bridge-to-10k" }).experiment, undefined);
+});
+
+test("plan activation beacons a stored variant when the tag is not loaded", () => {
+  const beacons = [];
+  const queued = [];
+  function loadAnalytics(pathname, { local = null, cookie = "", dataLayer, doNotTrack = false } = {}) {
+    const session = boxStorage();
+    const store = boxStorage();
+    if (local) store.setItem("anystride:experiment:plan_start_cta", local);
+    let jar = cookie;
+    return load("src/lib/analytics.ts", {
+      "@next/third-parties/google": { sendGAEvent: (...args) => queued.push(args) },
+      "./posthog": { capturePostHogProductEvent: () => {} },
+    }, {
+      process: { env: { NODE_ENV: "production", NEXT_PUBLIC_GA_ID: "G-TESTID" } },
+      window: {
+        location: { hostname: "anystride.com", origin: "https://anystride.com", pathname, protocol: "https:" },
+        sessionStorage: session,
+        localStorage: store,
+        ...(dataLayer ? { dataLayer } : {}),
+      },
+      document: {
+        get cookie() { return jar; },
+        set cookie(value) { jar = `${jar ? `${jar}; ` : ""}${String(value).split(";")[0]}`; },
+      },
+      URLSearchParams,
+      navigator: {
+        ...(doNotTrack ? { doNotTrack: "1" } : {}),
+        sendBeacon: (url) => { beacons.push(String(url)); return true; },
+      },
+    });
+  }
+
+  loadAnalytics("/account/free-plans/pfitzinger-18-55", {
+    local: "treatment",
+    cookie: "anystride_xv=homepage_cta.control~plan_start_cta.control",
+  }).trackProductEvent("plan_activated", {
+    plan_slug: "pfitzinger-18-55",
+    experiment: "",
+    variant: "",
+    startDate: "2026-04-12",
+    email: "runner@example.com",
+    name: "Pat Runner",
+  });
+  loadAnalytics("/plans/bridge-to-10k", {
+    cookie: "anystride_xv=plan_start_cta.control",
+  }).trackProductEvent("plan_activation_start", {
+    plan_slug: "bridge-to-10k",
+    step_name: "start_date",
+    step_number: 1,
+    last_field: "start_date",
+  });
+  loadAnalytics("/plans/base-building-4-week", {
+    cookie: "anystride_xv=homepage_cta.treatment",
+  }).trackProductEvent("plan_activation_view", {
+    plan_slug: "base-building-4-week",
+    experiment: "",
+    variant: "",
+  });
+  loadAnalytics("/account/free-plans/bridge-to-10k", {
+    cookie: "anystride_xv=plan_start_cta.treatment",
+    doNotTrack: true,
+  }).trackProductEvent("plan_activated", { plan_slug: "bridge-to-10k" });
+  loadAnalytics("/plans/bridge-to-10k", {
+    cookie: "anystride_xv=plan_start_cta.treatment",
+    dataLayer: [],
+  }).trackProductEvent("plan_calendar_download", { plan_slug: "bridge-to-10k" });
+
+  assert.equal(beacons.length, 3);
+  assert.equal(queued.length, 1);
+  const activated = new URL(beacons[0]).searchParams;
+  assert.equal(activated.get("en"), "plan_activated");
+  assert.equal(activated.get("ep.plan_slug"), "pfitzinger-18-55");
+  assert.equal(activated.get("ep.experiment"), "plan_start_cta");
+  assert.equal(activated.get("ep.variant"), "treatment");
+  assert.equal(activated.get("dl"), "https://anystride.com/account/free-plans/pfitzinger-18-55");
+  assert.equal(beacons[0].includes("2026-04-12"), false);
+  assert.equal(beacons[0].includes("example.com"), false);
+  assert.equal(beacons[0].includes("Pat"), false);
+  assert.equal(beacons[0].includes("ep.experiment=&"), false);
+  const started = new URL(beacons[1]).searchParams;
+  assert.equal(started.get("en"), "plan_activation_start");
+  assert.equal(started.get("ep.plan_slug"), "bridge-to-10k");
+  assert.equal(started.get("ep.experiment"), "plan_start_cta");
+  assert.equal(started.get("ep.variant"), "control");
+  assert.equal(started.get("ep.step_name"), "start_date");
+  const unassigned = new URL(beacons[2]).searchParams;
+  assert.equal(unassigned.get("en"), "plan_activation_view");
+  assert.equal(unassigned.get("ep.plan_slug"), "base-building-4-week");
+  assert.equal(unassigned.get("ep.experiment"), null);
+  assert.equal(unassigned.get("ep.variant"), null);
+  assert.equal(queued[0][1], "plan_calendar_download");
+  assert.deepEqual(JSON.parse(JSON.stringify(queued[0][2])), {
+    plan_slug: "bridge-to-10k",
+    experiment: "plan_start_cta",
+    variant: "treatment",
+  });
 });
 
 test("experiment assignment is stable, anonymous and limited to enrolled plans", () => {

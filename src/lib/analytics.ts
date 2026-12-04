@@ -11,6 +11,7 @@ import {
   type AnalyticsValue,
   type ProductEvent,
 } from "./product-events";
+import { isPlanFunnelEvent, withStoredPlanExperiment } from "./plan-experiment";
 import { capturePostHogProductEvent } from "./posthog";
 
 const COLLECT_URL = "https://www.google-analytics.com/g/collect";
@@ -135,7 +136,9 @@ function deliver(event: string, params: Record<string, AnalyticsValue>) {
   // drops the hit when that queue is missing. Stripe redirects and pagehide also
   // unload the document before a queued hit is flushed. Purchase stays on the
   // beacon because the order page shows email addresses and does not load the tag.
-  const beacon = event === "begin_checkout" || event === "checkout_abandon" || event === "purchase" || (!tagQueueReady() && (event === "view_item" || accountPath()));
+  // Plan activation on /account/free-plans is the same: the workspace does not
+  // load the tag, and a public page can submit before the queue exists.
+  const beacon = event === "begin_checkout" || event === "checkout_abandon" || event === "purchase" || (!tagQueueReady() && (event === "view_item" || accountPath() || isPlanFunnelEvent(event)));
   if (beacon) {
     sendCollect(event, params);
     return;
@@ -161,9 +164,10 @@ export function claimAnalyticsOnce(key: string, persistence: "session" | "local"
 
 export function trackProductEvent(event: ProductEvent, parameters: Record<string, unknown> = {}) {
   if (!canTrackAnalytics() || !PRODUCT_EVENTS.includes(event)) return;
+  const attributed = withStoredPlanExperiment(event, parameters);
   // A blocked/unavailable analytics provider must never interrupt training.
-  try { deliver(event, productEventParameters(parameters)); } catch { /* Analytics is best-effort. */ }
-  capturePostHogProductEvent(event, parameters);
+  try { deliver(event, productEventParameters(attributed)); } catch { /* Analytics is best-effort. */ }
+  capturePostHogProductEvent(event, attributed);
 }
 
 export function trackProductEventOnce(key: string, event: ProductEvent, parameters: Record<string, unknown> = {}, persistence: "session" | "local" = "session") {

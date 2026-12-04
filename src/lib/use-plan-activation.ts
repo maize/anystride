@@ -3,7 +3,7 @@
 import { useEffect, type RefObject } from "react";
 import { trackProductEvent, trackProductEventOnce } from "@/lib/analytics";
 import { useFormAbandon } from "@/lib/form-abandon";
-import { planActivationParameters, planExperimentEnabled, type PlanExperimentVariant } from "@/lib/plan-experiment";
+import { planActivationParameters, planExperimentEnabled, storedPlanExperimentVariant, type PlanExperimentVariant } from "@/lib/plan-experiment";
 
 const ACTIVATION_FIELDS = ["start_date", "distance_unit"] as const;
 export type ActivationField = (typeof ACTIVATION_FIELDS)[number];
@@ -15,7 +15,9 @@ export function usePlanActivationView(
   variant: PlanExperimentVariant | null,
 ) {
   useEffect(() => {
-    if (planExperimentEnabled(slug) && !variant) return;
+    // Wait until an enrolled page has an assignment. Firing once before that
+    // would keep the later, attributed hit from being sent.
+    if (planExperimentEnabled(slug) && !variant && !storedPlanExperimentVariant()) return;
     const node = ref.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver((entries) => {

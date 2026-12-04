@@ -10,7 +10,7 @@ test("product parameters discard inputs and malformed identifiers", () => {
 
 test("product analytics guards local, preview, opt-out, invalid events and provider failure", () => {
   function client(hostname, env = "production", navigator = {}, send = () => {}) {
-    return load("src/lib/analytics.ts", { "@next/third-parties/google": { sendGAEvent: send } }, { process: { env: { NODE_ENV: env } }, window: { location: { hostname } }, navigator }).trackProductEvent;
+    return load("src/lib/analytics.ts", { "@next/third-parties/google": { sendGAEvent: send } }, { process: { env: { NODE_ENV: env } }, window: { location: { hostname }, dataLayer: [] }, navigator }).trackProductEvent;
   }
   const calls = [];
   const send = (...args) => calls.push(args);
