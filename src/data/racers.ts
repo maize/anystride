@@ -647,14 +647,20 @@ export const RACERS: Racer[] = [
     name: "Agnes Jebet Ngetich",
     gender: "F",
     country: "Kenya",
-    events: ["Half Marathon"],
+    born: "2001-01-23",
+    events: ["Half Marathon", "10K road", "3000m", "5000m"],
     prs: [
-      { event: "Half Marathon", time: "1:05:15" },
+      { event: "Half Marathon", time: "1:03:04" },
+      { event: "10K road", time: "28:46" },
+      { event: "3000m", time: "8:08.95" },
+      { event: "5000m", time: "14:01.29" },
     ],
     honors: [
       "Women-only half marathon world record — 1:05:15 (Copenhagen 2026)",
       "World Road Running Championships half marathon champion (2026)",
+      "10K road world record — 28:46 (Valencia, January 2024)",
     ],
+    links: { worldAthletics: "https://worldathletics.org/athletes/kenya/agnes-jebet-ngetich-14758189" },
   },
   {
     slug: "beatrice-chebet",
