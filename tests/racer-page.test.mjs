@@ -42,6 +42,7 @@ const EXPECTED_LINKS = {
     "/plans/higdon-half-intermediate-1",
   ],
   "10,000m": TEN_K,
+  "10K road": TEN_K,
   "Cross country": TEN_K,
   "5000m": FIVE_K,
   "1500m": FIVE_K,

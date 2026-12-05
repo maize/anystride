@@ -169,6 +169,7 @@ const EVENT_MATCH: Record<string, EventMatch> = {
   Marathon: { distance: "marathon", exact: true },
   "Half Marathon": { distance: "half-marathon", exact: true },
   "10,000m": { distance: "10k", exact: true },
+  "10K road": { distance: "10k", exact: true },
   "5000m": { distance: "5k", exact: true },
   "Cross country": { distance: "10k", exact: false },
   "1500m": { distance: "5k", exact: false },
