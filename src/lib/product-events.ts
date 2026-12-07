@@ -13,6 +13,7 @@ export const PRODUCT_EVENTS = [
   "plan_calendar_download",
   "plan_print",
   "race_source_click",
+  "run_club_visit",
   "guide_plan_click",
   "coach_application_open",
   "coaching_preview_interact",
@@ -168,7 +169,7 @@ function commerce(input: Record<string, unknown>): Record<string, AnalyticsValue
 /** Only public, enumerated values. Names, emails, messages and free text are dropped. */
 export function productEventParameters(input: Record<string, unknown>) {
   const safe: Record<string, AnalyticsValue> = {};
-  for (const key of ["plan_slug", "race_slug", "guide_slug", "coach_slug", "link_kind"] as const) {
+  for (const key of ["plan_slug", "race_slug", "guide_slug", "coach_slug", "club_slug", "city_slug", "link_kind"] as const) {
     const value = slug(input[key]);
     if (value) safe[key] = value;
   }

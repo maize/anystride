@@ -1,0 +1,658 @@
+{
+  "source": "https://www.rrca.org/clubs/",
+  "checkedOn": "2026-12-07",
+  "cities": [
+    {
+      "name": "Atlanta",
+      "state": "GA",
+      "slug": "atlanta",
+      "clubs": [
+        {
+          "name": "Atlanta Track Club",
+          "locality": "Atlanta",
+          "slug": "atlanta-track-club",
+          "source": "https://www.rrca.org/club/atlanta-track-club/",
+          "website": "https://www.atlantatrackclub.org"
+        },
+        {
+          "name": "Chattahoochee Road Runners, Inc",
+          "locality": "Atlanta",
+          "slug": "chattahoochee-road-runners-inc",
+          "source": "https://www.rrca.org/club/chattahoochee-road-runners-inc/",
+          "website": "https://www.crrclub.com"
+        },
+        {
+          "name": "Metro Area Running Club",
+          "locality": "Atlanta",
+          "slug": "metro-area-running-club",
+          "source": "https://www.rrca.org/club/metro-area-running-club/",
+          "website": "https://www.runwithmarc.com"
+        },
+        {
+          "name": "Phidippides Runners",
+          "locality": "Atlanta",
+          "slug": "phidippides-runners",
+          "source": "https://www.rrca.org/club/phidippides-runners/",
+          "website": "https://www.jeffgalloway.com"
+        },
+        {
+          "name": "Sully’s In-town Striders",
+          "locality": "Atlanta",
+          "slug": "sullys-in-town-striders",
+          "source": "https://www.rrca.org/club/sullys-in-town-striders/",
+          "website": "https://www.instagram.com/sullys_intown_striders"
+        },
+        {
+          "name": "West Stride",
+          "locality": "Atlanta",
+          "slug": "west-stride",
+          "source": "https://www.rrca.org/club/west-stride/",
+          "website": "https://www.weststride.com"
+        }
+      ]
+    },
+    {
+      "name": "Austin",
+      "state": "TX",
+      "slug": "austin",
+      "clubs": [
+        {
+          "name": "ATX Runners Inc",
+          "locality": "Austin",
+          "slug": "atx-runners-inc",
+          "source": "https://www.rrca.org/club/atx-runners-inc/",
+          "website": "https://www.atxrunners.org"
+        },
+        {
+          "name": "Gilbert’s Gazelles",
+          "locality": "Austin",
+          "slug": "gilberts-gazelles",
+          "source": "https://www.rrca.org/club/gilberts-gazelles/",
+          "website": "https://www.gilbertsgazelles.com"
+        },
+        {
+          "name": "Goodpain Athletics – ATX",
+          "locality": "Austin",
+          "slug": "goodpain-athletics-atx",
+          "source": "https://www.rrca.org/club/goodpain-athletics-atx/",
+          "website": "https://www.instagram.com/goodpainathletics/"
+        },
+        {
+          "name": "Lago Vista Athletics",
+          "locality": "Austin",
+          "slug": "lago-vista-athletics",
+          "source": "https://www.rrca.org/club/lago-vista-athletics/"
+        },
+        {
+          "name": "Marathon Kids",
+          "locality": "Austin",
+          "slug": "marathon-kids",
+          "source": "https://www.rrca.org/club/marathon-kids/",
+          "website": "https://www.austinrunners.org"
+        },
+        {
+          "name": "Phoenix Rising Running",
+          "locality": "Austin",
+          "slug": "phoenix-rising-running",
+          "source": "https://www.rrca.org/club/phoenix-rising-running/",
+          "website": "https://www.phoenixrisingrunning.com/"
+        },
+        {
+          "name": "Rise and Run South Austin",
+          "locality": "Austin",
+          "slug": "rise-and-run-south-austin",
+          "source": "https://www.rrca.org/club/rise-and-run-south-austin/",
+          "website": "https://linktr.ee/RiseandRunATX"
+        },
+        {
+          "name": "StrikeATX Run Club",
+          "locality": "Austin",
+          "slug": "strikeatx-run-club",
+          "source": "https://www.rrca.org/club/strikeatx-run-club/",
+          "website": "https://instagram.com/StrikeATX/"
+        },
+        {
+          "name": "TRACKRAT",
+          "locality": "Austin",
+          "slug": "trackrat",
+          "source": "https://www.rrca.org/club/trackrat/",
+          "website": "https://www.trackratsprint.club"
+        },
+        {
+          "name": "Trail Roots",
+          "locality": "Austin",
+          "slug": "trail-roots-2",
+          "source": "https://www.rrca.org/club/trail-roots-2/",
+          "website": "https://www.trailroots.com"
+        },
+        {
+          "name": "Twenty-Six Two Marathon Club",
+          "locality": "Austin",
+          "slug": "twenty-six-two-marathon-club",
+          "source": "https://www.rrca.org/club/twenty-six-two-marathon-club/",
+          "website": "https://www.twentysixtwo.org"
+        },
+        {
+          "name": "Your Mother’s Run Crew",
+          "locality": "Austin",
+          "slug": "your-mothers-run-crew",
+          "source": "https://www.rrca.org/club/your-mothers-run-crew/",
+          "website": "https://www.instagram.com/yourmothersruncrew"
+        }
+      ]
+    },
+    {
+      "name": "Chicago",
+      "state": "IL",
+      "slug": "chicago",
+      "clubs": [
+        {
+          "name": "3RUN2 / Three Run Two",
+          "locality": "Chicago",
+          "slug": "3run2-three-run-two",
+          "source": "https://www.rrca.org/club/3run2-three-run-two/",
+          "website": "https://www.3run2.com"
+        },
+        {
+          "name": "Chicago Area Runners Association",
+          "locality": "Chicago",
+          "slug": "chicago-area-runners-association",
+          "source": "https://www.rrca.org/club/chicago-area-runners-association/",
+          "website": "https://www.cararuns.org"
+        },
+        {
+          "name": "Chicago Road Runners",
+          "locality": "Chicago",
+          "slug": "chicago-road-runners",
+          "source": "https://www.rrca.org/club/chicago-road-runners/"
+        },
+        {
+          "name": "Evanston Running Club",
+          "locality": "Chicago",
+          "slug": "evanston-running-club",
+          "source": "https://www.rrca.org/club/evanston-running-club/",
+          "website": "https://EvanstonRunningClub.org"
+        },
+        {
+          "name": "Frontrunners Chicago",
+          "locality": "Chicago",
+          "slug": "frontrunners-chicago",
+          "source": "https://www.rrca.org/club/frontrunners-chicago/",
+          "website": "https://frontrunnerschicago.com/"
+        },
+        {
+          "name": "VRC Community NFP",
+          "locality": "Chicago",
+          "slug": "vrc-community-nfp",
+          "source": "https://www.rrca.org/club/vrc-community-nfp/",
+          "website": "https://www.vrccommunity.org"
+        }
+      ]
+    },
+    {
+      "name": "Denver",
+      "state": "CO",
+      "slug": "denver",
+      "clubs": [
+        {
+          "name": "Colorado Columbines",
+          "locality": "Denver",
+          "slug": "colorado-columbines",
+          "source": "https://www.rrca.org/club/colorado-columbines/",
+          "website": "https://www.columbinesrunning.org"
+        },
+        {
+          "name": "Colorado Front Runners",
+          "locality": "Denver",
+          "slug": "colorado-front-runners",
+          "source": "https://www.rrca.org/club/colorado-front-runners/",
+          "website": "https://www.coloradofrontrunners.org"
+        },
+        {
+          "name": "Rocky Mountain Road Runners",
+          "locality": "Denver",
+          "slug": "rocky-mountain-road-runners",
+          "source": "https://www.rrca.org/club/rocky-mountain-road-runners/",
+          "website": "https://www.rmrr.org"
+        }
+      ]
+    },
+    {
+      "name": "Houston",
+      "state": "TX",
+      "slug": "houston",
+      "clubs": [
+        {
+          "name": "Bay Area Running Club",
+          "locality": "Houston",
+          "slug": "bay-area-running-club",
+          "source": "https://www.rrca.org/club/bay-area-running-club/",
+          "website": "https://www.barchouston.com"
+        },
+        {
+          "name": "Bayou City Road Runners Club",
+          "locality": "Houston",
+          "slug": "bayou-city-road-runners-club",
+          "source": "https://www.rrca.org/club/bayou-city-road-runners-club/",
+          "website": "https://www.bcrr.org"
+        },
+        {
+          "name": "Champion Running Association",
+          "locality": "Houston",
+          "slug": "champion-running-association",
+          "source": "https://www.rrca.org/club/champion-running-association/",
+          "website": "https://championsrunning.org"
+        },
+        {
+          "name": "Houston Area Road Runners Association",
+          "locality": "Houston",
+          "slug": "houston-area-road-runners-association",
+          "source": "https://www.rrca.org/club/houston-area-road-runners-association/",
+          "website": "https://harra.org/"
+        },
+        {
+          "name": "Houston Harriers",
+          "locality": "Houston",
+          "slug": "houston-harriers",
+          "source": "https://www.rrca.org/club/houston-harriers/",
+          "website": "https://www.houstonharriers.com"
+        },
+        {
+          "name": "Houston Masters Sports Association",
+          "locality": "Houston",
+          "slug": "houston-masters-sports-association",
+          "source": "https://www.rrca.org/club/houston-masters-sports-association/",
+          "website": "https://runsignup.com/Club/TX/Houston/HoustonMastersSportsAssociation"
+        },
+        {
+          "name": "Houston Striders",
+          "locality": "Houston",
+          "slug": "houston-striders",
+          "source": "https://www.rrca.org/club/houston-striders/",
+          "website": "https://www.houstonstriders.org"
+        },
+        {
+          "name": "West End Running Club",
+          "locality": "Houston",
+          "slug": "west-end-running-club",
+          "source": "https://www.rrca.org/club/west-end-running-club/"
+        }
+      ]
+    },
+    {
+      "name": "Los Angeles",
+      "state": "CA",
+      "slug": "los-angeles",
+      "clubs": [
+        {
+          "name": "Los Angeles Frontrunners",
+          "locality": "Los Angeles",
+          "slug": "los-angeles-frontrunners",
+          "source": "https://www.rrca.org/club/los-angeles-frontrunners/",
+          "website": "https://www.lafrontrunners.com"
+        },
+        {
+          "name": "Los Angeles Running Club, Inc.",
+          "locality": "Los Angeles",
+          "slug": "los-angeles-running-club-inc",
+          "source": "https://www.rrca.org/club/los-angeles-running-club-inc/",
+          "website": "https://www.larunningclub.com"
+        },
+        {
+          "name": "New Basin Blues Running Club",
+          "locality": "Woodland Hills",
+          "slug": "new-basin-blues-running-club",
+          "source": "https://www.rrca.org/club/new-basin-blues-running-club/",
+          "website": "https://www.newbasinblues.com"
+        },
+        {
+          "name": "UltraLadies aka Trail Run Events",
+          "locality": "Encino",
+          "slug": "ultraladies-aka-trail-run-events",
+          "source": "https://www.rrca.org/club/ultraladies-aka-trail-run-events/",
+          "website": "https://www.ultraladies.com/"
+        },
+        {
+          "name": "Wolf Pack Runners",
+          "locality": "Woodland Hills",
+          "slug": "wolf-pack-runners",
+          "source": "https://www.rrca.org/club/wolf-pack-runners/",
+          "website": "https://www.instagram.com/wolf_packrunners"
+        }
+      ]
+    },
+    {
+      "name": "New York",
+      "state": "NY",
+      "slug": "new-york",
+      "clubs": [
+        {
+          "name": "BK Run Project",
+          "locality": "Brooklyn",
+          "slug": "bk-run-project",
+          "source": "https://www.rrca.org/club/bk-run-project/",
+          "website": "https://www.bkrunproject.com"
+        },
+        {
+          "name": "Brooklyn Rogues",
+          "locality": "Brooklyn",
+          "slug": "brooklyn-rogues",
+          "source": "https://www.rrca.org/club/brooklyn-rogues/",
+          "website": "https://brooklynrogues.org"
+        },
+        {
+          "name": "Crown Heights Running Club",
+          "locality": "Brooklyn",
+          "slug": "crown-heights-running-club",
+          "source": "https://www.rrca.org/club/crown-heights-running-club/",
+          "website": "https://crownheightsrunningclub.nyc"
+        },
+        {
+          "name": "Dashing Whippets",
+          "locality": "New York",
+          "slug": "dashing-whippets",
+          "source": "https://www.rrca.org/club/dashing-whippets/",
+          "website": "https://www.dashingwhippets.org"
+        },
+        {
+          "name": "Forest Trail Striders",
+          "locality": "Ridgewood",
+          "slug": "forest-trail-striders",
+          "source": "https://www.rrca.org/club/forest-trail-striders/",
+          "website": "https://Instagram.com/foresttrailstriders"
+        },
+        {
+          "name": "Front Runners New York",
+          "locality": "New York",
+          "slug": "front-runners-new-york",
+          "source": "https://www.rrca.org/club/front-runners-new-york/",
+          "website": "https://www.frny.org"
+        },
+        {
+          "name": "Hellgate Roadrunners",
+          "locality": "Astoria",
+          "slug": "hellgate-roadrunners",
+          "source": "https://www.rrca.org/club/hellgate-roadrunners/",
+          "website": "https://www.hrronline.org"
+        },
+        {
+          "name": "Lunge Run Club",
+          "locality": "New York",
+          "slug": "lunge-run-club",
+          "source": "https://www.rrca.org/club/lunge-run-club/",
+          "website": "https://lungerunclub.co/"
+        },
+        {
+          "name": "Misty Mountain Runner",
+          "locality": "Rego Park",
+          "slug": "misty-mountain-runner",
+          "source": "https://www.rrca.org/club/misty-mountain-runner/",
+          "website": "https://www.mmrunners.org"
+        },
+        {
+          "name": "New York Flyers Incorporated",
+          "locality": "New York",
+          "slug": "new-york-flyers-incorporated",
+          "source": "https://www.rrca.org/club/new-york-flyers-incorporated/",
+          "website": "https://www.nyflyers.org"
+        },
+        {
+          "name": "Prospect Park Track Club",
+          "locality": "Brooklyn",
+          "slug": "prospect-park-track-club",
+          "source": "https://www.rrca.org/club/prospect-park-track-club/",
+          "website": "https://www.pptc.org"
+        },
+        {
+          "name": "PS8 Brooklyn Run Club",
+          "locality": "Brooklyn",
+          "slug": "ps8-brooklyn-run-club",
+          "source": "https://www.rrca.org/club/ps8-brooklyn-run-club/"
+        },
+        {
+          "name": "Sri Chinmoy Marathon Team",
+          "locality": "Jamaica",
+          "slug": "sri-chinmoy-marathon-team",
+          "source": "https://www.rrca.org/club/sri-chinmoy-marathon-team/",
+          "website": "https://us.srichinmoyraces.org"
+        },
+        {
+          "name": "StartLine Runners",
+          "locality": "New York",
+          "slug": "startline-runners",
+          "source": "https://www.rrca.org/club/startline-runners/",
+          "website": "https://www.eventbrite.com/o/startline-runners-31156520587"
+        },
+        {
+          "name": "Staten Island Athletic Club",
+          "locality": "Staten Island",
+          "slug": "staten-island-athletic-club",
+          "source": "https://www.rrca.org/club/staten-island-athletic-club/",
+          "website": "https://www.siathleticclub.com"
+        },
+        {
+          "name": "Tour De Coffee Inc.",
+          "locality": "Long Island City",
+          "slug": "tour-de-coffee-inc",
+          "source": "https://www.rrca.org/club/tour-de-coffee-inc/",
+          "website": "https://www.instagram.com/tourdecoffee_runclub/"
+        },
+        {
+          "name": "Van Cortlandt Track Club",
+          "locality": "Bronx",
+          "slug": "van-cortlandt-track-club",
+          "source": "https://www.rrca.org/club/van-cortlandt-track-club/",
+          "website": "https://vctc.org"
+        },
+        {
+          "name": "We Run Brownsville",
+          "locality": "Brooklyn",
+          "slug": "we-run-brownsville",
+          "source": "https://www.rrca.org/club/we-run-brownsville/",
+          "website": "https://www.werunbrownsville.org"
+        }
+      ]
+    },
+    {
+      "name": "Portland",
+      "state": "OR",
+      "slug": "portland",
+      "clubs": [
+        {
+          "name": "Evergreen Run Club PDX",
+          "locality": "Portland",
+          "slug": "evergreen-run-club-pdx",
+          "source": "https://www.rrca.org/club/evergreen-run-club-pdx/",
+          "website": "https://www.athletic.net/team/95858/cross-country/2025"
+        },
+        {
+          "name": "Portland Frontrunners",
+          "locality": "Portland",
+          "slug": "portland-frontrunners",
+          "source": "https://www.rrca.org/club/portland-frontrunners/",
+          "website": "https://pdxfrontrunners.com/"
+        },
+        {
+          "name": "Reason to Run",
+          "locality": "Portland",
+          "slug": "reason-to-run",
+          "source": "https://www.rrca.org/club/reason-to-run/",
+          "website": "https://www.reasontorun.com"
+        },
+        {
+          "name": "Rose City Track Club",
+          "locality": "Portland",
+          "slug": "rose-city-track-club",
+          "source": "https://www.rrca.org/club/rose-city-track-club/",
+          "website": "https://rosecitytrack.com"
+        },
+        {
+          "name": "Saturday Miles Run Club",
+          "locality": "Portland",
+          "slug": "saturday-miles-run-club",
+          "source": "https://www.rrca.org/club/saturday-miles-run-club/",
+          "website": "https://instagram.com/smiles.runclub"
+        },
+        {
+          "name": "Team Red Lizard",
+          "locality": "Portland",
+          "slug": "team-red-lizard",
+          "source": "https://www.rrca.org/club/team-red-lizard/",
+          "website": "https://redlizardrunning.com/group-runs/"
+        }
+      ]
+    },
+    {
+      "name": "San Diego",
+      "state": "CA",
+      "slug": "san-diego",
+      "clubs": [
+        {
+          "name": "Front Runners & Walkers San Diego",
+          "locality": "San Diego",
+          "slug": "front-runners-walkers-san-diego",
+          "source": "https://www.rrca.org/club/front-runners-walkers-san-diego/",
+          "website": "https://frwsd.org"
+        },
+        {
+          "name": "Godspeed Run Club",
+          "locality": "San Diego",
+          "slug": "godspeed-run-club",
+          "source": "https://www.rrca.org/club/godspeed-run-club/",
+          "website": "https://www.instagram.com/godspeedrunclubsd/"
+        },
+        {
+          "name": "Nuno’s Run Club",
+          "locality": "San Diego",
+          "slug": "nunos-run-club",
+          "source": "https://www.rrca.org/club/nunos-run-club/"
+        },
+        {
+          "name": "San Diego Track Club",
+          "locality": "San Diego",
+          "slug": "san-diego-track-club",
+          "source": "https://www.rrca.org/club/san-diego-track-club/",
+          "website": "https://sandiegotrackclub.org"
+        }
+      ]
+    },
+    {
+      "name": "San Francisco",
+      "state": "CA",
+      "slug": "san-francisco",
+      "clubs": [
+        {
+          "name": "Golden Gate Running Club",
+          "locality": "San Francisco",
+          "slug": "golden-gate-running-club",
+          "source": "https://www.rrca.org/club/golden-gate-running-club/",
+          "website": "https://www.goldengaterunningclub.org"
+        },
+        {
+          "name": "Hella Bae Running",
+          "locality": "San Francisco",
+          "slug": "hella-bae-running",
+          "source": "https://www.rrca.org/club/hella-bae-running/",
+          "website": "https://www.hellabaerunning.com"
+        },
+        {
+          "name": "Pamakid Runners",
+          "locality": "San Francisco",
+          "slug": "pamakid-runners",
+          "source": "https://www.rrca.org/club/pamakid-runners/",
+          "website": "https://www.pamakidrunners.org/"
+        },
+        {
+          "name": "San Francisco Dolphin South End Runners (DSE)",
+          "locality": "San Francisco",
+          "slug": "san-francisco-dolphin-south-end-runners-dse",
+          "source": "https://www.rrca.org/club/san-francisco-dolphin-south-end-runners-dse/",
+          "website": "https://dserunners.com"
+        },
+        {
+          "name": "San Francisco FrontRunners",
+          "locality": "San Francisco",
+          "slug": "san-francisco-frontrunners",
+          "source": "https://www.rrca.org/club/san-francisco-frontrunners/",
+          "website": "https://www.sffr.org"
+        },
+        {
+          "name": "San Francisco Road Runners Club",
+          "locality": "San Francisco",
+          "slug": "san-francisco-road-runners-club",
+          "source": "https://www.rrca.org/club/san-francisco-road-runners-club/",
+          "website": "https://www.sfrrc.org"
+        }
+      ]
+    },
+    {
+      "name": "Seattle",
+      "state": "WA",
+      "slug": "seattle",
+      "clubs": [
+        {
+          "name": "Club Northwest",
+          "locality": "Seattle",
+          "slug": "club-northwest",
+          "source": "https://www.rrca.org/club/club-northwest/",
+          "website": "https://www.clubnorthwest.org"
+        },
+        {
+          "name": "Rain City Runners Run Club",
+          "locality": "Seattle",
+          "slug": "rain-city-runners-run-club",
+          "source": "https://www.rrca.org/club/rain-city-runners-run-club/",
+          "website": "https://instagram.com/rain.city.runners"
+        },
+        {
+          "name": "Seattle Frontrunners",
+          "locality": "Seattle",
+          "slug": "seattle-frontrunners",
+          "source": "https://www.rrca.org/club/seattle-frontrunners/",
+          "website": "https://www.seattlefrontrunners.org"
+        },
+        {
+          "name": "US Coast Guard Running Club",
+          "locality": "Seattle",
+          "slug": "us-coast-guard-running-club",
+          "source": "https://www.rrca.org/club/us-coast-guard-running-club/"
+        },
+        {
+          "name": "West Seattle Runner",
+          "locality": "Seattle",
+          "slug": "west-seattle-runner",
+          "source": "https://www.rrca.org/club/west-seattle-runner/",
+          "website": "https://www.westseattlerunner.com"
+        },
+        {
+          "name": "West Seattle Running Club",
+          "locality": "Seattle",
+          "slug": "west-seattle-running-club",
+          "source": "https://www.rrca.org/club/west-seattle-running-club/",
+          "website": "https://www.westseattlerunningclub.org/"
+        }
+      ]
+    },
+    {
+      "name": "Washington, DC",
+      "state": "DC",
+      "slug": "washington-dc",
+      "clubs": [
+        {
+          "name": "District Running Collective – DRC",
+          "locality": "Washington",
+          "slug": "district-running-collective-drc",
+          "source": "https://www.rrca.org/club/district-running-collective-drc/",
+          "website": "https://www.districtrunningcollective.com"
+        },
+        {
+          "name": "Georgetown Running Club Inc",
+          "locality": "Washington",
+          "slug": "georgetown-running-club-inc",
+          "source": "https://www.rrca.org/club/georgetown-running-club-inc/",
+          "website": "https://www.grcrunning.com"
+        }
+      ]
+    }
+  ]
+}

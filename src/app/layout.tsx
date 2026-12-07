@@ -54,6 +54,9 @@ function Footer() {
             <Link href="/races" className="transition-colors duration-300 ease-stride hover:text-foreground">
               Races
             </Link>
+            <Link href="/run-clubs" className="transition-colors duration-300 ease-stride hover:text-foreground">
+              Run clubs
+            </Link>
             <Link
               href="/plans"
               className="transition-colors duration-300 ease-stride hover:text-foreground"

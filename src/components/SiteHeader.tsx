@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: "/plans", label: "Plans" },
   { href: "/guides", label: "Guides" },
   { href: "/races", label: "Races" },
+  { href: "/run-clubs", label: "Run clubs" },
   { href: "/calculator", label: "Paces" },
   { href: "/coaches", label: "Coaches" },
 ];

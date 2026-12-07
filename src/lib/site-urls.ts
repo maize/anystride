@@ -10,6 +10,7 @@ import { getAllRaces, getAllRacers } from "./races";
 import { DISTANCE_ORDER } from "@/data/types";
 import { comparisonChecked } from "./coaching-comparisons";
 import { citySlug } from "./slug";
+import { runClubCities } from "./run-clubs";
 
 export const BASE = "https://anystride.com";
 
@@ -37,6 +38,7 @@ function sitePaths(coachSlugs: string[], coachCities: string[]): string[] {
     "/plans",
     "/guides",
     "/races",
+    "/run-clubs",
     "/racers",
     "/compare",
     "/calculator",
@@ -60,6 +62,7 @@ function sitePaths(coachSlugs: string[], coachCities: string[]): string[] {
     ...guides,
     ...coaches,
     ...cityPages,
+    ...runClubCities.map((city) => `/run-clubs/${city.slug}`),
     ...distancePages,
     ...races,
     ...racers,
