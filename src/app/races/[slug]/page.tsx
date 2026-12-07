@@ -1,15 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import {
   formatRaceDate,
   formatRaceStartTime,
+  getAllRacers,
   getAllRaces,
   getRaceBySlug,
   getRacerBySlug,
   getRaceStatus,
   isRaceDataStale,
 } from "@/lib/races";
+import { linkRacerNames } from "@/lib/link-racer-names";
 import { COUNTRY_FLAGS } from "@/data/racers";
 import type { FieldEntry } from "@/data/races";
 import { Avatar } from "@/components/Avatar";
@@ -212,7 +215,21 @@ export default async function RacePage({ params }: PageProps<"/races/[slug]">) {
         </>
       )}
 
-      <p className="mt-6 text-lg leading-relaxed">{race.why}</p>
+      <p className="mt-6 text-lg leading-relaxed">
+        {linkRacerNames(race.why, getAllRacers()).map((segment, index) =>
+          typeof segment === "string" ? (
+            <Fragment key={index}>{segment}</Fragment>
+          ) : (
+            <Link
+              key={index}
+              href={`/racers/${segment.slug}`}
+              className="underline underline-offset-4 hover:text-brand"
+            >
+              {segment.name}
+            </Link>
+          ),
+        )}
+      </p>
 
       {race.watchUrl && (
         <a
