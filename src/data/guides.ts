@@ -2126,6 +2126,111 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
+    slug: "how-to-run-a-faster-5k",
+    title: "How to Run a Faster 5K: Training Strategies That Work",
+    description: "The practical steps to improve your 5K time: easy mileage, intervals, threshold work, pacing strategy and what to realistically expect.",
+    targetQuery: "how to run a faster 5K / improve 5K time",
+    updated: "2026-11-30",
+    intro: [
+      "Improving your 5K time comes from two things: raising your aerobic ceiling and learning to pace the race. Both take weeks of consistent work. A fast 5K is roughly six minutes of hard effort at the elite end and closer to 30 to 40 minutes for most recreational runners — there is no shortcut that bypasses the training.",
+      "If you are running your first 5K, start with the [Couch to 5K plan](/plans/couch-to-5k) first. This guide is for runners who can already cover the distance and want to cover it faster.",
+    ],
+    sections: [
+      {
+        heading: "Build your aerobic base first",
+        body: [
+          "Most runners who want a faster 5K need more easy miles, not more hard ones. Easy running builds the aerobic engine that every faster effort runs on. Adding a fourth or fifth run to your week at conversational effort does more for many runners than adding a second hard session.",
+          "Use the Anystride pace calculator at /calculator with a recent race result to find your easy pace range. Keep easy runs in that zone, even when it feels slower than you want to go. If easy runs feel genuinely easy and you are recovering well between sessions, you are building the base that faster 5K times require.",
+        ],
+      },
+      {
+        heading: "Add one interval session per week",
+        body: [
+          "Interval training is the most direct way to improve 5K performance. Short hard repetitions at roughly 3K to 5K effort push the aerobic system close to its ceiling, which raises that ceiling over time.",
+          "A practical starting session: 6 to 8 repetitions of 400 metres with 90 seconds of easy jogging between each. The effort should feel hard but controlled — you should be able to hold roughly the same pace on the last rep as the first. If you are fading significantly, slow the pace or reduce the rep count. The Anystride pace calculator at /calculator can estimate your interval pace from a recent race result.",
+        ],
+      },
+      {
+        heading: "Add a threshold run",
+        body: [
+          "A weekly threshold run develops the ability to hold a harder effort for longer. In Jack Daniels' framework, threshold effort is roughly what you could race for an hour. For 5K runners, this is slower than interval pace but faster than easy running.",
+          "A simple threshold session: an easy warmup, 20 minutes at a controlled threshold effort, then easy running to finish. Use the pace calculator to find your threshold pace. Shorten the sustained segment if 20 minutes feels too demanding in the first few weeks, and build it gradually.",
+        ],
+      },
+      {
+        heading: "How to structure the week",
+        body: [
+          "Avoid stacking interval and threshold sessions on consecutive days. A simple arrangement separates them with easy running or a rest day:",
+        ],
+        bullets: [
+          "One interval session per week, never the day after a long run.",
+          "One threshold run per week, with easy running on either side.",
+          "The rest of your running at easy, conversational effort.",
+          "One rest or cross-training day, especially when weekly mileage is higher.",
+        ],
+      },
+      {
+        heading: "Race strategy: avoid the too-fast start",
+        body: [
+          "A 5K is short enough that pacing errors are expensive. Going out too fast is the most common mistake: a first kilometre run 10 seconds per kilometre faster than target pace commonly produces a third and fourth kilometre that are 20 or 30 seconds too slow.",
+          "Aim for even splits or a slight negative split — covering the second half a few seconds faster than the first. Use your interval training to establish what your sustainable hard effort actually feels like, so race pace is a known quantity rather than a guess at the start.",
+        ],
+      },
+      {
+        heading: "Strength training as a complement",
+        body: [
+          "Two short strength sessions per week can support 5K improvement. Single-leg squats, calf raises, and hip thrusts strengthen the muscles that absorb impact and drive propulsion. A 2018 systematic review by Blagrove and colleagues found improvements in running economy across many of the included programmes, though individual responses vary.",
+          "Keep strength sessions short and avoid heavy leg work the day before an interval session. If you are adding strength training for the first time alongside a running plan, introduce it gradually rather than changing multiple things at once.",
+        ],
+      },
+      {
+        heading: "Be patient with the process",
+        body: [
+          "5K improvement does not follow a straight line. After a focused training block, many runners find their time improves meaningfully, but individual responses vary with training history, age, consistency and race conditions. A result on a hilly course or in unusual heat may not reflect a fitness change.",
+          "The plans most useful for 5K development on Anystride include the Bridge to 10K, which builds the running volume that also improves 5K fitness, and the Hal Higdon 5K Intermediate plan, which includes interval and threshold work within a structured eight-week schedule.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "How long does it take to improve your 5K time?",
+        a: "Most runners see meaningful improvement after 8 to 12 weeks of consistent training with interval and threshold work added to an easy-running base. Progress depends on training history, consistency and conditions on race day.",
+      },
+      {
+        q: "Should I do intervals every week to get faster?",
+        a: "One interval session per week is enough for most runners. Adding a second hard session before a solid aerobic base is established tends to increase fatigue without proportional benefit. Keep the rest of your running easy.",
+      },
+      {
+        q: "What is a good 5K time?",
+        a: "There is no universal standard. A useful reference point is your own previous performance on the same course in similar conditions. The Anystride pace calculator at /calculator can estimate a 5K pace from a race at another distance if you do not have a recent 5K result.",
+      },
+      {
+        q: "Can I improve my 5K without speedwork?",
+        a: "Adding easy mileage improves aerobic capacity and can produce faster times on its own, particularly for newer runners. At some point, structured faster work adds improvement that more easy miles alone do not. When that point arrives depends on your training history.",
+      },
+      {
+        q: "How do I find my interval pace for 5K training?",
+        a: "Enter a recent race result — at any distance — into the Anystride pace calculator at /calculator. It returns an estimated interval pace alongside your other training zones. Treat the output as a starting estimate and adjust based on how the effort feels during the session.",
+      },
+    ],
+    relatedPlans: [
+      "couch-to-5k",
+      "bridge-to-10k",
+      "higdon-5k-intermediate",
+      "base-building-4-week",
+    ],
+    sources: [
+      {
+        label: "Jack Daniels / V.O2 — definitions of easy, marathon, threshold, interval and repetition training",
+        url: "https://vdoto2.com/learn-more/training-definitions",
+      },
+      {
+        label: "Blagrove et al. (2018) — strength training and distance-running performance: systematic review",
+        url: "https://pubmed.ncbi.nlm.nih.gov/29249083/",
+      },
+    ],
+  },
+  {
     slug: "how-to-breathe-while-running",
     title: "How to Breathe While Running: Rhythm, Technique, and the Side-Stitch Fix",
     description:
