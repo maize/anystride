@@ -17,6 +17,7 @@ import { COUNTRY_FLAGS } from "@/data/racers";
 import type { FieldEntry } from "@/data/races";
 import { Avatar } from "@/components/Avatar";
 import { JsonLd } from "@/components/JsonLd";
+import { RaceTrainingSection } from "@/components/RaceTrainingSection";
 import { raceStructuredData } from "@/lib/race-structured-data";
 
 // Recompute live/date-relative state without requiring a new deployment.
@@ -268,6 +269,8 @@ export default async function RacePage({ params }: PageProps<"/races/[slug]">) {
           </a>
         </p>
       </aside>
+
+      <RaceTrainingSection slug={race.slug} />
 
       {/* Field / results */}
       <div className="mt-10">
