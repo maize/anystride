@@ -32,6 +32,7 @@ export const EXPLAINER_PLANS: TrainingPlan[] = [
     },
     communityNote:
       "Higdon's free plans are a perennial r/running recommendation — clear, beginner-friendly, and battle-tested by millions of runners.",
+    pageOverrides: { updated: "2026-12-14" },
     kind: "explainer",
     outline: [
       "5 running days per week",
@@ -74,6 +75,7 @@ export const EXPLAINER_PLANS: TrainingPlan[] = [
     },
     communityNote:
       "A common 'I can run, now make me faster' pick. Balances the speed of 5K work with the endurance the 10K demands.",
+    pageOverrides: { updated: "2026-12-14" },
     kind: "explainer",
     outline: [
       "5 running days per week",
@@ -110,6 +112,7 @@ export const EXPLAINER_PLANS: TrainingPlan[] = [
     },
     communityNote:
       "Probably the single most-recommended first-half-marathon plan on Reddit. Low-stress, low-injury, gets you to the start line confident.",
+    pageOverrides: { updated: "2026-12-14" },
     kind: "explainer",
     outline: [
       "4 running days + cross-training + rest",
@@ -149,6 +152,7 @@ export const EXPLAINER_PLANS: TrainingPlan[] = [
     },
     communityNote:
       "The natural next step after Novice — same trustworthy structure, with race-pace work that translates current fitness into a faster finish.",
+    pageOverrides: { updated: "2026-12-14" },
     kind: "explainer",
     outline: [
       "5 running days per week",

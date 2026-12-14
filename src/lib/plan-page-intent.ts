@@ -35,12 +35,18 @@ export interface PlanPageCopy {
   sections: PlanIntentSection[];
   structure?: { heading: string; answer: TextPart[] };
   schedule?: { heading: string; intro: string };
+  /** One sentence under the affiliation. Only set when the page names a sibling plan. */
+  crossLink?: TextPart[];
   faqs: PlanFaq[];
 }
 
 const SEARCH_HEADINGS: Record<string, string> = {
   "pfitzinger-18-55": "Pfitz 18/55 Marathon Plan",
   "higdon-marathon-novice-1": "Hal Higdon Marathon Novice 1 Plan",
+  "higdon-half-novice-1": "Hal Higdon Half Marathon Novice 1 Plan",
+  "higdon-half-intermediate-1": "Hal Higdon Half Marathon Intermediate 1 Plan",
+  "higdon-10k-intermediate": "Hal Higdon 10K Intermediate Plan",
+  "higdon-5k-intermediate": "Hal Higdon 5K Intermediate Plan",
   "hansons-marathon-method": "Hansons Marathon Method Plan",
   "bridge-to-10k": "Bridge to 10K Plan",
   "couch-to-5k": "Couch to 5K Plan",
@@ -49,6 +55,10 @@ const SEARCH_HEADINGS: Record<string, string> = {
 const QUESTION_NAMES: Record<string, string> = {
   "pfitzinger-18-55": "Pfitz 18/55",
   "higdon-marathon-novice-1": "Hal Higdon Marathon Novice 1",
+  "higdon-half-novice-1": "Hal Higdon Half Marathon Novice 1",
+  "higdon-half-intermediate-1": "Hal Higdon Half Marathon Intermediate 1",
+  "higdon-10k-intermediate": "Hal Higdon 10K Intermediate",
+  "higdon-5k-intermediate": "Hal Higdon 5K Intermediate",
   "hansons-marathon-method": "Hansons Marathon Method",
   "bridge-to-10k": "Bridge to 10K",
   "couch-to-5k": "Couch to 5K",
@@ -104,12 +114,17 @@ export function planPageFaqs(copy: PlanPageCopy): PlanFaq[] {
   return [...copy.faqs, ...extras];
 }
 
+function searchedName(plan: Pick<TrainingPlan, "slug" | "name">): string {
+  return QUESTION_NAMES[plan.slug] ?? plan.name;
+}
+
 export function planPageCopy(plan: TrainingPlan): PlanPageCopy {
-  const questionName = QUESTION_NAMES[plan.slug] ?? plan.name;
+  const questionName = searchedName(plan);
   return {
     heading: planPageHeading(plan),
     lede: plan.pageOverrides?.lede ?? plan.summary,
     affiliation: affiliation(plan),
+    crossLink: crossLink(plan),
     sections: sections(plan, questionName),
     ...(plan.kind === "explainer"
       ? { structure: structureCopy(plan, questionName) }
@@ -167,6 +182,16 @@ function distanceHub(distance: Distance): TextPart {
 
 function sourceLink(plan: TrainingPlan): TextPart {
   return link(plan.source.url, plan.source.name);
+}
+
+function crossLink(plan: TrainingPlan): TextPart[] | undefined {
+  if (plan.slug !== "higdon-half-novice-1") return undefined;
+  // 26.2 miles is the marathon distance named in src/data/races.ts.
+  return [
+    "Training for the full 26.2 instead? See the ",
+    link("/plans/higdon-marathon-novice-1", "Hal Higdon Marathon Novice 1"),
+    " plan.",
+  ];
 }
 
 function affiliation(plan: TrainingPlan): TextPart[] {
@@ -1031,6 +1056,7 @@ function baseBuildingFaqs(plan: TrainingPlan): PlanFaq[] {
 }
 
 function genericFaqs(plan: TrainingPlan): PlanFaq[] {
+  const name = searchedName(plan);
   const related = relatedPlans(plan);
   const volume = scheduleIsTimed(plan)
     ? `The schedule is written in minutes, not miles. ${volumeSentence(plan)} The biggest session listed is ${plan.peakWorkout}.`
@@ -1052,23 +1078,23 @@ function genericFaqs(plan: TrainingPlan): PlanFaq[] {
 
   return [
     {
-      question: `How long is the ${plan.name} plan?`,
+      question: `How long is the ${name} plan?`,
       answer: [
         `${plan.name} is ${plan.durationWeeks} weeks, with ${plan.daysPerWeek} training days a week and about ${plan.timePerWeek} of training.`,
       ],
     },
     {
-      question: `How many miles a week does the ${plan.name} plan peak at?`,
+      question: `How many miles a week does the ${name} plan peak at?`,
       answer: [volume],
     },
     {
-      question: `Who is the ${plan.name} plan for?`,
+      question: `Who is the ${name} plan for?`,
       answer: [
         `It is ${article(plan.level)} ${plan.level} ${DISTANCE_PROSE[plan.distance]} plan. The listed starting point is: ${plan.prerequisite}. It is listed for ${joinList(plan.bestFor)}.`,
       ],
     },
     {
-      question: `When should I start the ${plan.name} plan?`,
+      question: `When should I start the ${name} plan?`,
       answer: [
         `Count back ${plan.durationWeeks} weeks from race day to start week 1. The `,
         link("/#plan-finder", "plan finder"),
@@ -1078,7 +1104,7 @@ function genericFaqs(plan: TrainingPlan): PlanFaq[] {
       ],
     },
     {
-      question: `What paces does the ${plan.name} plan use?`,
+      question: `What paces does the ${name} plan use?`,
       answer: [
         "This page does not assign numeric paces. The ",
         link("/calculator", "pace calculator"),
@@ -1089,8 +1115,8 @@ function genericFaqs(plan: TrainingPlan): PlanFaq[] {
     },
     {
       question: plan.kind === "explainer"
-        ? `Where is the full ${plan.name} schedule?`
-        : `Where is the ${plan.name} week-by-week schedule?`,
+        ? `Where is the full ${name} schedule?`
+        : `Where is the ${name} week-by-week schedule?`,
       answer: plan.kind === "explainer"
         ? [
             "This page summarizes the plan and does not reproduce a week-by-week schedule. The original source is ",

@@ -24,6 +24,26 @@ const PLAN_PAGE_METADATA: Record<string, { title: string; description: string }>
     description:
       "Free overview of Hal Higdon Marathon Novice 1 for beginner marathon training: 18 weeks, 4 runs a week, long runs to 20 miles, and a link to the original plan.",
   },
+  "higdon-half-novice-1": {
+    title: "Hal Higdon Half Marathon Novice 1: Free 12-Week Overview",
+    description:
+      "Hal Higdon Half Marathon Novice 1 overview: 12 weeks, 4 runs a week, no speedwork, long run building to 10 miles. Who it suits, paces and when to start.",
+  },
+  "higdon-half-intermediate-1": {
+    title: "Hal Higdon Half Marathon Intermediate 1: 12-Week Overview",
+    description:
+      "Hal Higdon Half Marathon Intermediate 1 overview: 12 weeks, 5 runs a week, peak 33 miles, long run to 12 miles. Who it suits, paces and when to start.",
+  },
+  "higdon-10k-intermediate": {
+    title: "Hal Higdon 10K Intermediate: Free 8-Week Overview",
+    description:
+      "Hal Higdon 10K Intermediate overview: 8 weeks, 5 runs a week, peak 26 miles, long run to 6 miles. Who it suits, paces and when to start.",
+  },
+  "higdon-5k-intermediate": {
+    title: "Hal Higdon 5K Intermediate: Free 8-Week Overview",
+    description:
+      "Hal Higdon 5K Intermediate overview: 8 weeks, 5 runs a week, peak 20 miles, with intervals and tempo runs. Who it suits, paces and when to start.",
+  },
   "pfitzinger-18-55": {
     title: "Pfitz 18/55 Plan (Pfitzinger): Free Overview",
     description:

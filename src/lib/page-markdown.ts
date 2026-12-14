@@ -60,6 +60,7 @@ function guideMarkdown(guide: Guide): string {
 function planMarkdown(plan: TrainingPlan): string {
   const copy = planPageCopy(plan);
   const blocks = [copy.lede, partsToMarkdown(copy.affiliation)];
+  if (copy.crossLink) blocks.push(partsToMarkdown(copy.crossLink));
   for (const section of copy.sections) {
     blocks.push(`## ${section.heading}`, partsToMarkdown(section.answer));
     if (section.id === "who") blocks.push(plan.bestFor.map((item) => `- ${item}`).join("\n"));
