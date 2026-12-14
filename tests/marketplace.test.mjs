@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { PGlite } from "@electric-sql/pglite";
 import { load } from "./support/load-module.mjs";
@@ -223,6 +223,20 @@ test("private account entry uses document navigation and analytics stay off the 
   assert.equal(googleTagScope("/account/orders/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"), "off");
   assert.equal(googleTagScope("/account/checkout/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"), "checkout");
   assert.equal(googleTagScope("/coaching/with/axel-coaching-fr-en"), "public");
+});
+
+test("coach storefront profile is server HTML, not a loading fallback", () => {
+  const page = readFileSync(new URL("../src/app/coaching/with/[slug]/page.tsx", import.meta.url), "utf8");
+  const storefront = readFileSync(new URL("../src/components/CoachStorefront.tsx", import.meta.url), "utf8");
+  assert.equal(existsSync(new URL("../src/app/coaching/with/[slug]/loading.tsx", import.meta.url)), false);
+  assert.doesNotMatch(page, /"use client"/);
+  assert.match(page, /readStorefront\(slug\)/);
+  assert.match(page, /<CoachStorefront/);
+  assert.match(storefront, /<h1/);
+  assert.match(storefront, /\{profile\.bio\}/);
+  assert.match(storefront, /\{profile\.headline\}/);
+  assert.doesNotMatch(storefront, /"use client"/);
+  assert.doesNotMatch(storefront, /Loading coach profile/);
 });
 
 test("local marketplace runner requires an explicit test-only Stripe opt-in", () => {

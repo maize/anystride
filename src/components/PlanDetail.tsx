@@ -62,6 +62,11 @@ export async function PlanDetail({ params, basePath = "/plans" }: { params: Prom
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
         <PlanCopy parts={copy.affiliation} />
       </p>
+      {copy.crossLink ? (
+        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+          <PlanCopy parts={copy.crossLink} />
+        </p>
+      ) : null}
       <PlanComparisonLink slug={plan.slug} />
       {planExperimentEnabled(plan.slug) ? (
         <>

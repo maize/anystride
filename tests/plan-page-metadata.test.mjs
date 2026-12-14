@@ -24,6 +24,26 @@ const expected = {
     description:
       "Free overview of Hal Higdon Marathon Novice 1 for beginner marathon training: 18 weeks, 4 runs a week, long runs to 20 miles, and a link to the original plan.",
   },
+  "higdon-half-novice-1": {
+    title: "Hal Higdon Half Marathon Novice 1: Free 12-Week Overview",
+    description:
+      "Hal Higdon Half Marathon Novice 1 overview: 12 weeks, 4 runs a week, no speedwork, long run building to 10 miles. Who it suits, paces and when to start.",
+  },
+  "higdon-half-intermediate-1": {
+    title: "Hal Higdon Half Marathon Intermediate 1: 12-Week Overview",
+    description:
+      "Hal Higdon Half Marathon Intermediate 1 overview: 12 weeks, 5 runs a week, peak 33 miles, long run to 12 miles. Who it suits, paces and when to start.",
+  },
+  "higdon-10k-intermediate": {
+    title: "Hal Higdon 10K Intermediate: Free 8-Week Overview",
+    description:
+      "Hal Higdon 10K Intermediate overview: 8 weeks, 5 runs a week, peak 26 miles, long run to 6 miles. Who it suits, paces and when to start.",
+  },
+  "higdon-5k-intermediate": {
+    title: "Hal Higdon 5K Intermediate: Free 8-Week Overview",
+    description:
+      "Hal Higdon 5K Intermediate overview: 8 weeks, 5 runs a week, peak 20 miles, with intervals and tempo runs. Who it suits, paces and when to start.",
+  },
   "pfitzinger-18-55": {
     title: "Pfitz 18/55 Plan (Pfitzinger): Free Overview",
     description:
@@ -54,6 +74,10 @@ test("ranked plan pages use query-led titles and honest descriptions", () => {
       assert.ok(meta.description.length <= 155, `${slug} description is ${meta.description.length}`);
       assert.match(meta.description, /no account needed/i);
       assert.match(meta.description, /free schedule/i);
+    } else if (slug.startsWith("higdon-") && slug !== "higdon-marathon-novice-1") {
+      assert.ok(meta.description.length <= 155, `${slug} description is ${meta.description.length}`);
+      assert.match(meta.title, new RegExp(`${plan.durationWeeks}-Week`));
+      assert.match(meta.description, new RegExp(`\\b${plan.durationWeeks} weeks\\b`));
     } else {
       assert.ok(
         meta.description.length >= 150 && meta.description.length <= 160,
@@ -83,7 +107,15 @@ test("full schedules can offer print and calendar; explainers stay overviews", (
     assert.equal(bySlug[slug].kind, "full");
   }
 
-  for (const slug of ["higdon-marathon-novice-1", "pfitzinger-18-55", "hansons-marathon-method"]) {
+  for (const slug of [
+    "higdon-marathon-novice-1",
+    "higdon-half-novice-1",
+    "higdon-half-intermediate-1",
+    "higdon-10k-intermediate",
+    "higdon-5k-intermediate",
+    "pfitzinger-18-55",
+    "hansons-marathon-method",
+  ]) {
     const text = `${expected[slug].title} ${expected[slug].description}`;
     assert.match(text, /overview/i);
     assert.doesNotMatch(text, /print|calendar|week-by-week|official|endorsed/i);

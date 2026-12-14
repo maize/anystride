@@ -1,16 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { load } from "./support/load-module.mjs";
 
 const { getAllPlans, getPlanBySlug } = load("src/lib/plans.ts");
 const { getGuideBySlug } = load("src/lib/guides.ts");
 const { planPageMetadata } = load("src/lib/plan-page-metadata.ts");
-const { planPageCopy, planPageHeading, faqPageSchema, faqPlainText } = load("src/lib/plan-page-intent.ts");
+const { pageMarkdown } = load("src/lib/page-markdown.ts");
+const { planPageCopy, planPageHeading, planPageFaqs, faqPageSchema, faqPlainText } = load("src/lib/plan-page-intent.ts");
 
 const plans = getAllPlans();
 const priority = [
   "pfitzinger-18-55",
   "higdon-marathon-novice-1",
+  "higdon-half-novice-1",
+  "higdon-half-intermediate-1",
+  "higdon-10k-intermediate",
+  "higdon-5k-intermediate",
   "hansons-marathon-method",
   "bridge-to-10k",
   "couch-to-5k",
@@ -19,10 +25,21 @@ const priority = [
 const headings = {
   "pfitzinger-18-55": "Pfitz 18/55 Marathon Plan",
   "higdon-marathon-novice-1": "Hal Higdon Marathon Novice 1 Plan",
+  "higdon-half-novice-1": "Hal Higdon Half Marathon Novice 1 Plan",
+  "higdon-half-intermediate-1": "Hal Higdon Half Marathon Intermediate 1 Plan",
+  "higdon-10k-intermediate": "Hal Higdon 10K Intermediate Plan",
+  "higdon-5k-intermediate": "Hal Higdon 5K Intermediate Plan",
   "hansons-marathon-method": "Hansons Marathon Method Plan",
   "bridge-to-10k": "Bridge to 10K Plan",
   "couch-to-5k": "Couch to 5K Plan",
 };
+
+const higdonRemainder = [
+  "higdon-half-novice-1",
+  "higdon-half-intermediate-1",
+  "higdon-10k-intermediate",
+  "higdon-5k-intermediate",
+];
 
 function textOf(copy) {
   const chunks = [
@@ -36,6 +53,7 @@ function textOf(copy) {
     ]),
     copy.structure ? faqPlainText(copy.structure.answer) : "",
     copy.schedule?.intro ?? "",
+    copy.crossLink ? faqPlainText(copy.crossLink) : "",
     ...copy.faqs.flatMap((faq) => [faq.question, faqPlainText(faq.answer)]),
   ];
   return chunks.join("\n");
@@ -57,9 +75,65 @@ function allLinks(copy) {
     if (section.sources) linksOf(section.sources, found);
   }
   if (copy.structure) linksOf(copy.structure.answer, found);
+  if (copy.crossLink) linksOf(copy.crossLink, found);
   for (const faq of copy.faqs) linksOf(faq.answer, found);
   return found;
 }
+
+test("remaining Higdon plan pages use the searched phrase once, without an em dash", () => {
+  const detail = readFileSync(new URL("../src/components/PlanDetail.tsx", import.meta.url), "utf8");
+  assert.equal(detail.match(/<h1\b/g).length, 1);
+  const questions = {
+    "higdon-half-novice-1": "Hal Higdon Half Marathon Novice 1",
+    "higdon-half-intermediate-1": "Hal Higdon Half Marathon Intermediate 1",
+    "higdon-10k-intermediate": "Hal Higdon 10K Intermediate",
+    "higdon-5k-intermediate": "Hal Higdon 5K Intermediate",
+  };
+  for (const slug of higdonRemainder) {
+    const plan = getPlanBySlug(slug);
+    const copy = planPageCopy(plan);
+    const meta = planPageMetadata(plan);
+    const name = questions[slug];
+    assert.ok(meta.title.length <= 60, `${slug} title is ${meta.title.length}: ${meta.title}`);
+    assert.match(meta.title, new RegExp(`${plan.durationWeeks}-Week`));
+    assert.ok(meta.description.length <= 155, `${slug} description is ${meta.description.length}`);
+    assert.match(meta.description, new RegExp(`^${name} overview:`));
+    assert.equal(copy.heading, headings[slug]);
+    assert.equal(copy.heading.includes("—"), false);
+    const markdown = pageMarkdown(`plans/${slug}`);
+    const h1s = markdown.split("\n").filter((line) => line.startsWith("# "));
+    assert.deepEqual(h1s, [`# ${headings[slug]}`]);
+    assert.match(markdown, new RegExp(`^# ${headings[slug].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\n`));
+    const h2s = [
+      ...copy.sections.map((section) => section.heading),
+      copy.structure.heading,
+    ];
+    assert.ok(h2s.includes(`Who is the ${name} plan for?`), slug);
+    for (const heading of h2s) assert.equal(heading.includes("—"), false, heading);
+    for (const faq of copy.faqs) assert.equal(faq.question.includes("—"), false, faq.question);
+    const visible = copy.faqs.map((faq) => faq.question);
+    const schema = faqPageSchema(planPageFaqs(copy));
+    assert.deepEqual(schema.mainEntity.map((entity) => entity.name), visible);
+    schema.mainEntity.forEach((entity, index) => {
+      assert.equal(entity.acceptedAnswer.text, faqPlainText(copy.faqs[index].answer));
+    });
+    assert.equal(plan.pageOverrides.updated, "2026-12-14");
+    assert.match(markdown, /Updated: 2026-12-14/);
+  }
+
+  const half = planPageCopy(getPlanBySlug("higdon-half-novice-1"));
+  assert.equal(faqPlainText(half.crossLink), "Training for the full 26.2 instead? See the Hal Higdon Marathon Novice 1 plan.");
+  assert.equal(half.crossLink[1].href, "/plans/higdon-marathon-novice-1");
+  assert.equal(half.crossLink[1].label, "Hal Higdon Marathon Novice 1");
+  assert.match(pageMarkdown("plans/higdon-half-novice-1"), /\[Hal Higdon Marathon Novice 1\]\(https:\/\/anystride\.com\/plans\/higdon-marathon-novice-1\)/);
+  const marathon = planPageCopy(getPlanBySlug("higdon-marathon-novice-1"));
+  assert.equal(marathon.crossLink, undefined);
+  assert.equal(marathon.heading, "Hal Higdon Marathon Novice 1 Plan");
+  assert.equal(planPageMetadata(getPlanBySlug("higdon-marathon-novice-1")).title, "Hal Higdon Marathon Novice 1: Free 18-Week Overview");
+  for (const slug of ["higdon-half-intermediate-1", "higdon-10k-intermediate", "higdon-5k-intermediate"]) {
+    assert.equal(planPageCopy(getPlanBySlug(slug)).crossLink, undefined);
+  }
+});
 
 test("priority plan pages use the searched phrase as the only H1 source", () => {
   for (const slug of priority) {
