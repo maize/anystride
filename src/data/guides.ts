@@ -344,51 +344,56 @@ export const GUIDES: Guide[] = [
   {
     slug: "fueling-for-long-runs",
     title: "How to Fuel for Long Runs",
-    description: "What to eat before, during and after a long run, with carbohydrate targets, a worked gel example, hydration guidance and original sources.",
+    description: "What to eat before, during and after a long run: 30 to 60 g of carbs per hour, how to count gels, drinking to thirst, and sources.",
     targetQuery: "fueling for long runs / what to eat during a long run",
-    updated: "2026-09-12",
+    updated: "2026-12-16",
+    tldr:
+      "Eat a familiar carbohydrate meal 3 to 4 hours before a long run, or a smaller snack 1 to 2 hours before. On runs over about an hour, aim for 30 to 60 g of carbohydrate per hour (up to 90 g per hour on runs beyond about 2.5 to 3 hours, with glucose plus fructose), and drink to thirst.",
     intro: [
       "A long run is a useful place to rehearse race-day nutrition. Plan what you will carry, check the labels and use training to find what agrees with you.",
       "These are general starting points, not a personal prescription. A sports dietitian can help adapt them to your training and health needs.",
     ],
     sections: [
       {
-        heading: "Before you head out",
+        heading: "What should I eat before a long run?",
         body: [
-          "Choose a familiar carbohydrate-rich meal about three to four hours before running, or a smaller snack one to two hours beforehand. Toast, cereal or fruit are options; timing and portions depend on what you tolerate. Large amounts of fat or fibre close to exercise can cause discomfort.",
+          "Better Health Channel (Victoria) recommends a high-carbohydrate meal 3 to 4 hours before exercise. A small snack 1 to 2 hours before may also help.",
+          "Choose a familiar meal. Toast, cereal or fruit are options, and timing and portions depend on what you tolerate. Large amounts of fat or fibre close to exercise can cause discomfort.",
         ],
       },
       {
-        heading: "Carbohydrate during the run",
+        heading: "How many carbs per hour on a long run?",
         body: [
-          "The Australian Institute of Sport gives a target of 30–60 grams of carbohydrate per hour for endurance exercise lasting one to two-and-a-half hours. For events longer than roughly two-and-a-half to three hours, up to 90 grams per hour may be appropriate, using mixed carbohydrate sources such as glucose and fructose.",
-          "The higher end is not a starting requirement for every runner. Practice a manageable amount in training, then adjust for duration, effort and gut comfort. Gels, chews, drinks and familiar foods can all contribute. Count carbohydrate from everything you consume.",
+          "The Australian Institute of Sport lists 30 to 60 g of carbohydrate per hour for endurance exercise lasting 1 to 2.5 hours, and up to 90 g per hour for events longer than about 2.5 to 3 hours when you use glucose and fructose together. Glucose-only intake above about 60 g per hour gives no extra benefit, because the intestinal transporter saturates, and it can cause gut discomfort.",
+          "The higher end is not a starting requirement for every runner. Practice a manageable amount on long runs such as those in [Pfitzinger 18/55](/plans/pfitzinger-18-55), then adjust for duration, effort and gut comfort. Gels, chews, drinks and familiar foods can all contribute. Count carbohydrate from everything you consume.",
         ],
       },
       {
-        heading: "A worked example, not a prescription",
+        heading: "How many gels do I need for a long run?",
         body: [
-          "If your practiced target is 40 grams per hour and your gel contains 20 grams, two gels per hour provide that amount. Over a four-hour event, that is eight gels if you get no carbohydrate from drinks or food. A 25-gram gel changes the calculation, so check your own product rather than following a universal gel count.",
-          "Write your plan in grams and hours first, then map it to what you can carry and the aid stations available. Start taking regular small amounts early rather than waiting until you feel depleted.",
+          "If your practiced target is 40 grams per hour and your gel contains 20 grams, two gels per hour provide that amount. Over a four-hour event, that is eight gels if you get no carbohydrate from drinks or food.",
+          "A 25-gram gel changes the calculation, so check your own product rather than following a universal gel count. Write your plan in grams and hours first, then map it to what you can carry and the aid stations available. The long runs in [Hal Higdon Marathon Novice 1](/plans/higdon-marathon-novice-1) are a practical place to rehearse that count. Start taking regular small amounts early rather than waiting until you feel depleted.",
         ],
       },
       {
-        heading: "Hydration: avoid forcing fluids",
+        heading: "How much water should I drink on a long run?",
         body: [
-          "Fluid needs vary with the runner, conditions and effort. Thirst is a useful real-time guide; do not force a fixed volume simply because it is on a schedule.",
-          "Drinking more than your body can handle can cause dangerously low blood sodium (exercise-associated hyponatremia). Sports drinks and salt supplements do not prevent this if you overdrink. A personalised strategy is preferable to treating an electrolyte product as insurance.",
+          "Drink to thirst: it is a useful real-time guide, so do not force a fixed volume simply because it is on a schedule. Wilderness Medical Society guidance is that drinking more than your body can handle can cause dangerously low blood sodium (exercise-associated hyponatremia), and that sports drinks and salt supplements do not prevent this if you overdrink.",
+          "Fluid needs vary with the runner, conditions and effort. A personalised strategy is preferable to treating an electrolyte product as insurance.",
         ],
       },
       {
-        heading: "After the run",
+        heading: "What should I eat after a long run?",
         body: [
-          "Include carbohydrate to replenish fuel and protein to support repair in your next meal or snack. Yogurt with fruit, a sandwich or rice with eggs are straightforward options. Prompt refuelling matters especially when another session follows within eight hours; there is no universal 30-minute deadline that makes a later meal worthless.",
+          "Better Health Channel describes around 20 to 25 g of high-quality protein within about 2 hours after exercise, along with carbohydrate. A further meal about 2 hours after exercise also fits recovery.",
+          "Yogurt with fruit, a sandwich or rice with eggs are straightforward options. Prompt refuelling matters especially when another session follows within eight hours. There is no universal 30-minute deadline that makes a later meal worthless.",
         ],
       },
       {
-        heading: "Rehearse before race week",
+        heading: "When should I practice race-day fueling?",
         body: [
-          "Check what the organiser supplies, including serving sizes. Try your chosen products, carrying setup and timing on training runs before relying on them in a race. If you repeatedly struggle to eat or drink comfortably, seek individual advice rather than continually increasing your intake.",
+          "Practice on training runs before race week. Try your chosen products, carrying setup and timing before relying on them in a race, and keep that plan familiar through the [marathon taper](/guides/marathon-taper).",
+          "Check what the organiser supplies, including serving sizes. If you repeatedly struggle to eat or drink comfortably, seek individual advice rather than continually increasing your intake.",
         ],
       },
     ],
@@ -405,18 +410,22 @@ export const GUIDES: Guide[] = [
         q: "Does adding electrolytes make overdrinking safe?",
         a: "No. Sodium-containing drinks do not remove the risk of exercise-associated hyponatremia when you consume excessive fluid. Do not force fluids beyond your needs.",
       },
+      {
+        q: "Do I need to fuel on runs under an hour?",
+        a: "For brief exercise under 45 minutes, the Australian Institute of Sport lists carbohydrate as not needed. For sustained high-intensity exercise of 45 to 75 minutes, it lists small amounts, including a mouth rinse.",
+      },
     ],
     sources: [
       {
-        label: "Australian Institute of Sport — carbohydrate targets and practice during exercise",
+        label: "Australian Institute of Sport: carbohydrate targets during exercise",
         url: "https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-drink/how-and-when-do-i-use-it",
       },
       {
-        label: "Better Health Channel — pre-exercise meals and recovery nutrition",
+        label: "Better Health Channel: pre-exercise meals and recovery nutrition",
         url: "https://www.betterhealth.vic.gov.au/health/healthyliving/sporting-performance-and-food",
       },
       {
-        label: "Wilderness Medical Society — exercise-associated hyponatremia guidelines",
+        label: "Wilderness Medical Society: exercise-associated hyponatremia guidelines",
         url: "https://journals.sagepub.com/doi/full/10.1016/j.wem.2019.11.003",
       },
     ],
