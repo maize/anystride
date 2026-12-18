@@ -9,6 +9,10 @@ export interface Racer {
   gender: "M" | "F";
   country: string;
   hometown?: string;
+  /** Where the athlete trains, when that is published separately from hometown. */
+  trainingBase?: string;
+  /** Published height, for example "6 ft 2 in (187 cm)". */
+  height?: string;
   /** Birth date (YYYY-MM-DD or YYYY); used to compute age. */
   born?: string;
   events: string[];
@@ -321,17 +325,27 @@ export const RACERS: Racer[] = [
     name: "Josh Kerr",
     gender: "M",
     country: "Great Britain",
+    hometown: "Edinburgh, Scotland",
+    trainingBase: "Seattle, Washington (Brooks Beasts)",
+    height: "6 ft 2 in (187 cm)",
+    born: "1997-10-08",
     events: ["1500m", "Mile"],
     prs: [
       { event: "Mile", time: "3:42.66" },
-      { event: "1500m", time: "3:29.35" },
+      { event: "1500m", time: "3:27.62" },
+      { event: "5000m", time: "13:23.78" },
+      { event: "2 Miles (short track)", time: "8:00.67" },
     ],
     honors: [
       "Mile world record — 3:42.66 (London 2026), first man under 3:43",
       "World Ultimate Championship 1500m gold (Budapest 2026, 3:29.35)",
-      "World 1500m champion (2023)",
-      "World indoor mile record holder (3:47.17, 2023)",
+      "Olympic 1500m silver medalist (Paris 2024, 3:27.79)",
+      "Olympic 1500m bronze medalist (Tokyo 2020)",
+      "World 1500m champion (Budapest 2023)",
+      "Two-time World Indoor 3000m champion (Glasgow 2024, Toruń 2026)",
+      "World indoor 2-mile best holder (8:00.67, 2024)",
     ],
+    links: { worldAthletics: "https://worldathletics.org/athletes/great-britain-ni/josh-kerr-14533464" },
   },
   {
     slug: "sisay-lemma",

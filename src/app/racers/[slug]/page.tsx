@@ -60,6 +60,7 @@ export default async function RacerPage({ params }: PageProps<"/racers/[slug]">)
           nationality: racer.country,
           ...(racer.born ? { birthDate: racer.born } : {}),
           ...(racer.hometown ? { homeLocation: racer.hometown } : {}),
+          ...(racer.height ? { height: racer.height } : {}),
           jobTitle: "Professional runner",
           url,
         }}
@@ -127,6 +128,24 @@ export default async function RacerPage({ params }: PageProps<"/racers/[slug]">)
           <div>
             <dt className="text-muted-foreground">{born.label}</dt>
             <dd className="mt-0.5 font-semibold">{born.value}</dd>
+          </div>
+        )}
+        {racer.hometown && (
+          <div>
+            <dt className="text-muted-foreground">Hometown</dt>
+            <dd className="mt-0.5 font-semibold">{racer.hometown}</dd>
+          </div>
+        )}
+        {racer.trainingBase && (
+          <div>
+            <dt className="text-muted-foreground">Training base</dt>
+            <dd className="mt-0.5 font-semibold">{racer.trainingBase}</dd>
+          </div>
+        )}
+        {racer.height && (
+          <div>
+            <dt className="text-muted-foreground">Height</dt>
+            <dd className="mt-0.5 font-semibold">{racer.height}</dd>
           </div>
         )}
         <div>

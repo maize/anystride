@@ -176,6 +176,56 @@ test("Mutiso and Lemma pages use the corrected personal best, birth date, and hi
   );
 });
 
+test("Josh Kerr page answers bio queries and uses the World Athletics 1500m best", () => {
+  const kerr = racer("josh-kerr");
+  assert.equal(kerr.born, "1997-10-08");
+  assert.equal(kerr.hometown, "Edinburgh, Scotland");
+  assert.equal(kerr.trainingBase, "Seattle, Washington (Brooks Beasts)");
+  assert.equal(kerr.height, "6 ft 2 in (187 cm)");
+  assert.equal(kerr.weight, undefined);
+  assert.deepEqual(
+    Array.from(kerr.prs, (pr) => `${pr.event} ${pr.time}`),
+    [
+      "Mile 3:42.66",
+      "1500m 3:27.62",
+      "5000m 13:23.78",
+      "2 Miles (short track) 8:00.67",
+    ],
+  );
+  assert.deepEqual([...kerr.honors], [
+    "Mile world record — 3:42.66 (London 2026), first man under 3:43",
+    "World Ultimate Championship 1500m gold (Budapest 2026, 3:29.35)",
+    "Olympic 1500m silver medalist (Paris 2024, 3:27.79)",
+    "Olympic 1500m bronze medalist (Tokyo 2020)",
+    "World 1500m champion (Budapest 2023)",
+    "Two-time World Indoor 3000m champion (Glasgow 2024, Toruń 2026)",
+    "World indoor 2-mile best holder (8:00.67, 2024)",
+  ]);
+  assert.equal(
+    kerr.links?.worldAthletics,
+    "https://worldathletics.org/athletes/great-britain-ni/josh-kerr-14533464",
+  );
+
+  const fact = bornQuickFact(kerr.born, ageFromBorn(kerr.born));
+  assert.equal(fact?.label, "Age");
+  assert.match(fact?.value ?? "", /^\d+ \(born 1997\)$/);
+
+  const meta = racerSearchMetadata(kerr);
+  assert.equal(meta.title, "Josh Kerr: Mile PB 3:42.66, Born 1997");
+  assert.match(
+    meta.description,
+    /^Great Britain mile runner Josh Kerr \(age \d+, born 1997\): Mile PB 3:42.66\. Personal bests and career highlights\./,
+  );
+  assert.doesNotMatch(`${meta.title} ${meta.description}`, /3:29\.35/);
+  assert.doesNotMatch(kerr.prs.map((pr) => pr.time).join(" "), /3:29\.35/);
+
+  for (const athlete of getAllRacers()) {
+    if (athlete.slug === "josh-kerr") continue;
+    assert.equal(athlete.height, undefined, athlete.slug);
+    assert.equal(athlete.trainingBase, undefined, athlete.slug);
+  }
+});
+
 test("each racer event maps to existing plan routes only", () => {
   const seen = new Set(getAllRacers().flatMap((athlete) => athlete.events));
   assert.deepEqual([...seen].filter((event) => !(event in EXPECTED_LINKS)), []);
