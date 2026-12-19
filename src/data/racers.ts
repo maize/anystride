@@ -920,10 +920,16 @@ export const RACERS: Racer[] = [
     name: "Addisu Gobena",
     gender: "M",
     country: "Ethiopia",
-    events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:04:42" }],
+    born: "2004-10-20",
+    events: ["Marathon", "Half Marathon"],
+    prs: [
+      { event: "Marathon", time: "2:04:42" },
+      { event: "Half Marathon", time: "59:17" },
+    ],
     honors: [
-      "Sydney Marathon champion (2026, course record 2:04:42)",
+      "Sydney Marathon champion (2026, course record 2:04:42) and runner-up (2025, 2:06:16)",
+      "Dubai Marathon champion on marathon debut (2024, 2:05:01)",
+      "Aramco Houston Half Marathon champion (2025, 59:17)",
     ],
   },
   {
@@ -931,9 +937,20 @@ export const RACERS: Racer[] = [
     name: "Tebello Ramakongoana",
     gender: "M",
     country: "Lesotho",
-    events: ["Marathon"],
-    prs: [{ event: "Marathon", time: "2:04:57" }],
-    honors: ["Sydney Marathon 3rd place (2026)"],
+    hometown: "Mohlapiso, Qacha's Nek, Lesotho",
+    born: "1996-10-13",
+    events: ["Marathon", "Half Marathon"],
+    prs: [
+      { event: "Marathon", time: "2:04:57" },
+      { event: "Half Marathon", time: "1:00:17" },
+    ],
+    honors: [
+      "Sydney Marathon 3rd place (2025, 2:06:47; 2026, 2:04:57 NR)",
+      "Olympic marathon 7th place (Paris 2024, 2:07:58)",
+      "World Championships marathon 4th place (Budapest 2023, 2:09:57)",
+      "Boston Marathon 6th place (2026, 2:04:18)",
+      "Lesotho national record holder in the marathon (2:04:57) and half marathon (1:00:17)",
+    ],
   },
   {
     slug: "pietro-riva",

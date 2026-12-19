@@ -120,14 +120,12 @@ test("racer snippets answer with on-page facts and stay within snippet limits", 
 
 test("example racers lead with the personal best and birth year when it exists", () => {
   const tebello = racerSearchMetadata(racer("tebello-ramakongoana"));
-  assert.equal(tebello.title, "Tebello Ramakongoana: Marathon PB 2:04:57");
-  assert.equal(
-    tebello.description.startsWith(
-      "Lesotho marathoner Tebello Ramakongoana: Marathon PB 2:04:57. Personal bests and career highlights.",
-    ),
-    true,
+  assert.equal(tebello.title, "Tebello Ramakongoana: Marathon PB 2:04:57, Born 1996");
+  assert.match(
+    tebello.description,
+    /^Lesotho marathoner Tebello Ramakongoana \(age \d+, born 1996\): Marathon PB 2:04:57\. Personal bests and career highlights\./,
   );
-  assert.equal(racer("tebello-ramakongoana").born, undefined);
+  assert.equal(racer("tebello-ramakongoana").born, "1996-10-13");
 
   const korir = racerSearchMetadata(racer("john-korir"));
   assert.equal(korir.title, "John Korir: Marathon PB 2:02:24, Born 1996");
@@ -224,6 +222,60 @@ test("Josh Kerr page answers bio queries and uses the World Athletics 1500m best
     assert.equal(athlete.height, undefined, athlete.slug);
     assert.equal(athlete.trainingBase, undefined, athlete.slug);
   }
+});
+
+test("Tebello Ramakongoana and Addisu Gobena pages use the verified bio facts, personal bests, and honors", () => {
+  const tebello = racer("tebello-ramakongoana");
+  assert.equal(tebello.born, "1996-10-13");
+  assert.equal(tebello.hometown, "Mohlapiso, Qacha's Nek, Lesotho");
+  assert.deepEqual([...tebello.events], ["Marathon", "Half Marathon"]);
+  assert.deepEqual(
+    Array.from(tebello.prs, (pr) => `${pr.event} ${pr.time}`),
+    ["Marathon 2:04:57", "Half Marathon 1:00:17"],
+  );
+  assert.deepEqual([...tebello.honors], [
+    "Sydney Marathon 3rd place (2025, 2:06:47; 2026, 2:04:57 NR)",
+    "Olympic marathon 7th place (Paris 2024, 2:07:58)",
+    "World Championships marathon 4th place (Budapest 2023, 2:09:57)",
+    "Boston Marathon 6th place (2026, 2:04:18)",
+    "Lesotho national record holder in the marathon (2:04:57) and half marathon (1:00:17)",
+  ]);
+
+  const tebelloFact = bornQuickFact(tebello.born, ageFromBorn(tebello.born));
+  assert.equal(tebelloFact?.label, "Age");
+  assert.match(tebelloFact?.value ?? "", /^\d+ \(born 1996\)$/);
+
+  const tebelloMeta = racerSearchMetadata(tebello);
+  assert.equal(tebelloMeta.title, "Tebello Ramakongoana: Marathon PB 2:04:57, Born 1996");
+  assert.match(
+    tebelloMeta.description,
+    /^Lesotho marathoner Tebello Ramakongoana \(age \d+, born 1996\): Marathon PB 2:04:57\. Personal bests and career highlights\./,
+  );
+
+  const addisu = racer("addisu-gobena");
+  assert.equal(addisu.born, "2004-10-20");
+  assert.equal(addisu.hometown, undefined);
+  assert.deepEqual([...addisu.events], ["Marathon", "Half Marathon"]);
+  assert.deepEqual(
+    Array.from(addisu.prs, (pr) => `${pr.event} ${pr.time}`),
+    ["Marathon 2:04:42", "Half Marathon 59:17"],
+  );
+  assert.deepEqual([...addisu.honors], [
+    "Sydney Marathon champion (2026, course record 2:04:42) and runner-up (2025, 2:06:16)",
+    "Dubai Marathon champion on marathon debut (2024, 2:05:01)",
+    "Aramco Houston Half Marathon champion (2025, 59:17)",
+  ]);
+
+  const addisuFact = bornQuickFact(addisu.born, ageFromBorn(addisu.born));
+  assert.equal(addisuFact?.label, "Age");
+  assert.match(addisuFact?.value ?? "", /^\d+ \(born 2004\)$/);
+
+  const addisuMeta = racerSearchMetadata(addisu);
+  assert.equal(addisuMeta.title, "Addisu Gobena: Marathon PB 2:04:42, Born 2004");
+  assert.match(
+    addisuMeta.description,
+    /^Ethiopia marathoner Addisu Gobena \(age \d+, born 2004\): Marathon PB 2:04:42\. Personal bests and career highlights\./,
+  );
 });
 
 test("each racer event maps to existing plan routes only", () => {
