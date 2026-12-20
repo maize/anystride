@@ -278,6 +278,79 @@ test("Tebello Ramakongoana and Addisu Gobena pages use the verified bio facts, p
   );
 });
 
+test("Timothy Cheruiyot and Yomif Kejelcha pages use the verified bio facts, personal bests, and honors", () => {
+  const cheruiyot = racer("timothy-cheruiyot");
+  assert.equal(cheruiyot.born, "1995-11-20");
+  assert.equal(cheruiyot.hometown, "Singorwet, Bomet County, Kenya");
+  assert.deepEqual([...cheruiyot.events], ["1500m", "Mile"]);
+  assert.deepEqual(
+    Array.from(cheruiyot.prs, (pr) => `${pr.event} ${pr.time}`),
+    [
+      "1500m 3:28.28",
+      "Mile 3:47.39",
+      "800m 1:43.11",
+      "3000m 7:27.24",
+      "5000m 13:16.41",
+    ],
+  );
+  assert.deepEqual([...cheruiyot.honors], [
+    "Olympic 1500m silver medalist (Tokyo 2020)",
+    "World 1500m champion (Doha 2019) and silver medalist (London 2017)",
+    "4x Diamond League 1500m champion (2017, 2018, 2019, 2021)",
+    "Commonwealth Games 1500m silver medalist (2018, 2022) and mile bronze medalist (2026)",
+  ]);
+  assert.doesNotMatch(cheruiyot.prs.map((pr) => pr.time).join(" "), /3:28\.77/);
+
+  const cheruiyotFact = bornQuickFact(cheruiyot.born, ageFromBorn(cheruiyot.born));
+  assert.equal(cheruiyotFact?.label, "Age");
+  assert.match(cheruiyotFact?.value ?? "", /^\d+ \(born 1995\)$/);
+
+  const cheruiyotMeta = racerSearchMetadata(cheruiyot);
+  assert.equal(cheruiyotMeta.title, "Timothy Cheruiyot: 1500m PB 3:28.28, Born 1995");
+  assert.match(
+    cheruiyotMeta.description,
+    /^Kenya 1500m runner Timothy Cheruiyot \(age \d+, born 1995\): 1500m PB 3:28\.28\. Personal bests and career highlights\./,
+  );
+  assert.doesNotMatch(`${cheruiyotMeta.title} ${cheruiyotMeta.description}`, /3:28\.77/);
+
+  const kejelcha = racer("yomif-kejelcha");
+  assert.equal(kejelcha.born, "1997-08-01");
+  assert.equal(kejelcha.hometown, "Showa, Oromia, Ethiopia");
+  assert.deepEqual([...kejelcha.events], ["Marathon", "Half Marathon", "Track"]);
+  assert.deepEqual(
+    Array.from(kejelcha.prs, (pr) => `${pr.event} ${pr.time}`),
+    [
+      "Marathon 1:59:41",
+      "Half Marathon 56:51",
+      "10K 26:31",
+      "10,000m 26:31.01",
+      "5000m 12:38.95",
+      "3000m 7:23.64",
+      "Mile (indoor) 3:47.01",
+    ],
+  );
+  assert.deepEqual([...kejelcha.honors], [
+    "London Marathon runner-up on debut — 1:59:41 Ethiopian record (2026)",
+    "Half marathon world record holder (56:51, Buenos Aires 2026) and 10 km road world record holder (26:31, Castellón 2025)",
+    "World Championships 10,000m silver medalist (Doha 2019, Tokyo 2025)",
+    "2x World Indoor 3000m champion (Portland 2016, Birmingham 2018)",
+    "Former indoor one-mile world record holder (3:47.01, Boston 2019)",
+  ]);
+  assert.doesNotMatch(kejelcha.prs.map((pr) => pr.time).join(" "), /57:30/);
+
+  const kejelchaFact = bornQuickFact(kejelcha.born, ageFromBorn(kejelcha.born));
+  assert.equal(kejelchaFact?.label, "Age");
+  assert.match(kejelchaFact?.value ?? "", /^\d+ \(born 1997\)$/);
+
+  const kejelchaMeta = racerSearchMetadata(kejelcha);
+  assert.equal(kejelchaMeta.title, "Yomif Kejelcha: Marathon PB 1:59:41, Born 1997");
+  assert.match(
+    kejelchaMeta.description,
+    /^Ethiopia marathoner Yomif Kejelcha \(age \d+, born 1997\): Marathon PB 1:59:41\. Personal bests and career highlights\./,
+  );
+  assert.doesNotMatch(`${kejelchaMeta.title} ${kejelchaMeta.description}`, /57:30/);
+});
+
 test("each racer event maps to existing plan routes only", () => {
   const seen = new Set(getAllRacers().flatMap((athlete) => athlete.events));
   assert.deepEqual([...seen].filter((event) => !(event in EXPECTED_LINKS)), []);
