@@ -351,6 +351,80 @@ test("Timothy Cheruiyot and Yomif Kejelcha pages use the verified bio facts, per
   assert.doesNotMatch(`${kejelchaMeta.title} ${kejelchaMeta.description}`, /57:30/);
 });
 
+test("Hellen Obiri and Geoffrey Toroitich pages use the verified bio facts, personal bests, and honors", () => {
+  const obiri = racer("hellen-obiri");
+  assert.equal(obiri.country, "Kenya");
+  assert.equal(obiri.born, "1989-12-13");
+  assert.equal(obiri.hometown, "Kisii, Kenya");
+  assert.deepEqual([...obiri.events], ["Marathon", "5000m", "Cross country"]);
+  assert.deepEqual(
+    Array.from(obiri.prs, (pr) => `${pr.event} ${pr.time}`),
+    [
+      "Marathon 2:15:53",
+      "Half Marathon 1:04:22",
+      "10,000m 30:10.02",
+      "5000m 14:18.37",
+      "3000m 8:20.68",
+      "1500m 3:57.05",
+    ],
+  );
+  assert.deepEqual([...obiri.honors], [
+    "Olympic marathon bronze medalist (Paris 2024)",
+    "Two-time Olympic 5000m silver medalist (Rio 2016, Tokyo 2020)",
+    "Two-time World 5000m champion (London 2017, Doha 2019)",
+    "World Cross Country champion (Aarhus 2019) and World Indoor 3000m champion (Istanbul 2012)",
+    "Two-time Boston Marathon champion (2023, 2024) and two-time New York City Marathon champion (2023, 2025)",
+  ]);
+  assert.equal(
+    obiri.links?.worldAthletics,
+    "https://worldathletics.org/athletes/kenya/hellen-obiri-14424921",
+  );
+
+  const obiriFact = bornQuickFact(obiri.born, ageFromBorn(obiri.born));
+  assert.equal(obiriFact?.label, "Age");
+  assert.match(obiriFact?.value ?? "", /^\d+ \(born 1989\)$/);
+
+  const obiriMeta = racerSearchMetadata(obiri);
+  assert.equal(obiriMeta.title, "Hellen Obiri: Marathon PB 2:15:53, Born 1989");
+  assert.match(
+    obiriMeta.description,
+    /^Kenya marathoner Hellen Obiri \(age \d+, born 1989\): Marathon PB 2:15:53\. Personal bests and career highlights\./,
+  );
+
+  const toroitich = racer("geoffrey-toroitich");
+  assert.equal(toroitich.country, "Kenya");
+  assert.equal(toroitich.born, "2000-02-01");
+  assert.equal(toroitich.hometown, undefined);
+  assert.deepEqual([...toroitich.events], ["Marathon", "Half Marathon"]);
+  assert.deepEqual(
+    Array.from(toroitich.prs, (pr) => `${pr.event} ${pr.time}`),
+    ["Marathon 2:03:30", "Half Marathon 59:13", "10 Miles 45:17"],
+  );
+  assert.deepEqual([...toroitich.honors], [
+    "Amsterdam Marathon champion and course record holder (2025, 2:03:30)",
+    "Tokyo Marathon runner-up (2026, 2:03:37)",
+    "Two-time Malaga Half Marathon champion (2023, 2024)",
+  ]);
+  assert.equal(
+    toroitich.links?.worldAthletics,
+    "https://worldathletics.org/athletes/-/14855730",
+  );
+  assert.doesNotMatch(toroitich.prs.map((pr) => pr.time).join(" "), /2:03:37/);
+  assert.doesNotMatch(toroitich.country, /Uganda/);
+
+  const toroitichFact = bornQuickFact(toroitich.born, ageFromBorn(toroitich.born));
+  assert.equal(toroitichFact?.label, "Age");
+  assert.match(toroitichFact?.value ?? "", /^\d+ \(born 2000\)$/);
+
+  const toroitichMeta = racerSearchMetadata(toroitich);
+  assert.equal(toroitichMeta.title, "Geoffrey Toroitich: Marathon PB 2:03:30, Born 2000");
+  assert.match(
+    toroitichMeta.description,
+    /^Kenya marathoner Geoffrey Toroitich \(age \d+, born 2000\): Marathon PB 2:03:30\. Personal bests and career highlights\./,
+  );
+  assert.doesNotMatch(`${toroitichMeta.title} ${toroitichMeta.description}`, /2:03:37|Uganda/);
+});
+
 test("each racer event maps to existing plan routes only", () => {
   const seen = new Set(getAllRacers().flatMap((athlete) => athlete.events));
   assert.deepEqual([...seen].filter((event) => !(event in EXPECTED_LINKS)), []);
