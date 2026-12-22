@@ -425,6 +425,91 @@ test("Hellen Obiri and Geoffrey Toroitich pages use the verified bio facts, pers
   assert.doesNotMatch(`${toroitichMeta.title} ${toroitichMeta.description}`, /2:03:37|Uganda/);
 });
 
+test("Jake Heyward and Bertukan Welde pages use the verified bio facts, personal bests, and honors", () => {
+  const heyward = racer("jake-hayward");
+  assert.equal(heyward.name, "Jake Heyward");
+  assert.equal(heyward.slug, "jake-hayward");
+  assert.equal(heyward.country, "Great Britain");
+  assert.equal(heyward.born, "1999-04-26");
+  assert.equal(heyward.hometown, "Cardiff, Wales");
+  assert.deepEqual([...heyward.events], ["Mile", "1500m", "800m"]);
+  assert.deepEqual(
+    Array.from(heyward.prs, (pr) => `${pr.event} ${pr.time}`),
+    [
+      "Mile 3:46.73",
+      "1500m 3:31.08",
+      "1000m 2:18.55",
+      "800m 1:46.47",
+      "3000m (indoor) 7:48.83",
+    ],
+  );
+  assert.deepEqual([...heyward.honors], [
+    "European Championships 1500m silver medalist (Munich 2022)",
+    "Olympic Games 1500m finalist (Tokyo 2020, 9th)",
+    "London Diamond League mile 3rd place (2026, 3:46.73)",
+    "European U20 (2017) and U18 (2016) 1500m champion",
+  ]);
+  assert.equal(
+    heyward.links?.worldAthletics,
+    "https://worldathletics.org/athletes/-/14597392",
+  );
+  assert.doesNotMatch(heyward.prs.map((pr) => pr.time).join(" "), /8:00\.93/);
+
+  const heywardFact = bornQuickFact(heyward.born, ageFromBorn(heyward.born));
+  assert.equal(heywardFact?.label, "Age");
+  assert.match(heywardFact?.value ?? "", /^\d+ \(born 1999\)$/);
+
+  const heywardMeta = racerSearchMetadata(heyward);
+  assert.equal(heywardMeta.title, "Jake Heyward: Mile PB 3:46.73, Born 1999");
+  assert.match(
+    heywardMeta.description,
+    /^Great Britain mile runner Jake Heyward \(age \d+, born 1999\): Mile PB 3:46\.73\. Personal bests and career highlights\./,
+  );
+  assert.doesNotMatch(`${heywardMeta.title} ${heywardMeta.description}`, /8:00\.93/);
+
+  const welde = racer("bertukan-welde");
+  assert.equal(welde.name, "Bertukan Welde");
+  assert.equal(welde.slug, "bertukan-welde");
+  assert.equal(welde.country, "Ethiopia");
+  assert.equal(welde.born, "2004-05-10");
+  assert.equal(welde.hometown, undefined);
+  assert.deepEqual([...welde.events], ["Marathon", "Half Marathon", "10,000m", "5000m"]);
+  assert.deepEqual(
+    Array.from(welde.prs, (pr) => `${pr.event} ${pr.time}`),
+    [
+      "Marathon 2:16:36",
+      "Half Marathon 1:07:15",
+      "10K 30:53",
+      "10,000m 31:24.38",
+      "5000m 15:16.93",
+      "3000m 8:59.10",
+    ],
+  );
+  assert.deepEqual([...welde.honors], [
+    "Tokyo Marathon runner-up (2026, 2:16:36)",
+    "Prague Marathon champion (2025, 2:20:55)",
+    "World Cross Country Championships senior women's team silver medalist (Belgrade 2024, 8th individual)",
+    "Riyadh Half Marathon champion (2024, 1:10:24)",
+  ]);
+  assert.equal(
+    welde.links?.worldAthletics,
+    "https://worldathletics.org/athletes/ethiopia/bertukan-welde-14975265",
+  );
+  assert.doesNotMatch(welde.prs.map((pr) => pr.time).join(" "), /1:07:44|1:07\.44/);
+
+  const weldeFact = bornQuickFact(welde.born, ageFromBorn(welde.born));
+  assert.equal(weldeFact?.label, "Age");
+  assert.match(weldeFact?.value ?? "", /^\d+ \(born 2004\)$/);
+
+  const weldeMeta = racerSearchMetadata(welde);
+  assert.equal(weldeMeta.title, "Bertukan Welde: Marathon PB 2:16:36, Born 2004");
+  assert.match(
+    weldeMeta.description,
+    /^Ethiopia marathoner Bertukan Welde \(age \d+, born 2004\): Marathon PB 2:16:36\. Personal bests and career highlights\./,
+  );
+  assert.doesNotMatch(`${weldeMeta.title} ${weldeMeta.description}`, /1:07:44|1:07\.44/);
+});
+
 test("each racer event maps to existing plan routes only", () => {
   const seen = new Set(getAllRacers().flatMap((athlete) => athlete.events));
   assert.deepEqual([...seen].filter((event) => !(event in EXPECTED_LINKS)), []);
