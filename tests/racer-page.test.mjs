@@ -43,11 +43,13 @@ const EXPECTED_LINKS = {
   ],
   "10,000m": TEN_K,
   "10K road": TEN_K,
+  "10K": TEN_K,
   "Cross country": TEN_K,
   "5000m": FIVE_K,
   "1500m": FIVE_K,
   Mile: FIVE_K,
   "3000m": FIVE_K,
+  "3000m Steeplechase": FIVE_K,
   "800m": FIVE_K,
   "1000m": FIVE_K,
   Track: FIVE_K,
@@ -508,6 +510,92 @@ test("Jake Heyward and Bertukan Welde pages use the verified bio facts, personal
     /^Ethiopia marathoner Bertukan Welde \(age \d+, born 2004\): Marathon PB 2:16:36\. Personal bests and career highlights\./,
   );
   assert.doesNotMatch(`${weldeMeta.title} ${weldeMeta.description}`, /1:07:44|1:07\.44/);
+});
+
+test("Tigst Assefa and Aynalem Desta pages use the verified bio facts, personal bests, and honors", () => {
+  const assefa = racer("tigst-assefa");
+  assert.equal(assefa.name, "Tigst Assefa");
+  assert.equal(assefa.slug, "tigst-assefa");
+  assert.equal(assefa.country, "Ethiopia");
+  assert.equal(assefa.born, "1996-12-03");
+  assert.equal(assefa.hometown, "Holeta, Oromia, Ethiopia");
+  assert.deepEqual([...assefa.events], ["Marathon", "Half Marathon", "10K", "800m"]);
+  assert.deepEqual(
+    Array.from(assefa.prs, (pr) => `${pr.event} ${pr.time}`),
+    [
+      "Marathon 2:11:04",
+      "Half Marathon 1:07:28",
+      "10K 30:52",
+      "800m 1:59.24",
+      "400m 54.05",
+    ],
+  );
+  assert.deepEqual([...assefa.honors], [
+    "Berlin Marathon champion (2022, 2023, 2026; course record 2:11:04 in 2026)",
+    "London Marathon champion (2025, 2026; women-only world record 2:15:41 in 2026)",
+    "Former outright marathon world record holder (2:11:53, Berlin 2023)",
+    "Olympic marathon silver medalist (Paris 2024)",
+    "World Championships marathon silver medalist (Tokyo 2025)",
+  ]);
+  assert.equal(
+    assefa.links?.worldAthletics,
+    "https://worldathletics.org/athletes/-/14388506",
+  );
+  assert.doesNotMatch(assefa.honors.join(" "), /—/);
+
+  const assefaFact = bornQuickFact(assefa.born, ageFromBorn(assefa.born));
+  assert.equal(assefaFact?.label, "Age");
+  assert.match(assefaFact?.value ?? "", /^\d+ \(born 1996\)$/);
+
+  const assefaMeta = racerSearchMetadata(assefa);
+  assert.equal(assefaMeta.title, "Tigst Assefa: Marathon PB 2:11:04, Born 1996");
+  assert.match(
+    assefaMeta.description,
+    /^Ethiopia marathoner Tigst Assefa \(age \d+, born 1996\): Marathon PB 2:11:04\. Personal bests and career highlights\./,
+  );
+
+  const desta = racer("aynalem-desta");
+  assert.equal(desta.name, "Aynalem Desta");
+  assert.equal(desta.slug, "aynalem-desta");
+  assert.equal(desta.country, "Ethiopia");
+  assert.equal(desta.born, "2004-01-21");
+  assert.equal(desta.hometown, undefined);
+  assert.deepEqual(
+    [...desta.events],
+    ["Marathon", "Half Marathon", "10K", "3000m Steeplechase", "5000m"],
+  );
+  assert.deepEqual(
+    Array.from(desta.prs, (pr) => `${pr.event} ${pr.time}`),
+    [
+      "Marathon 2:17:06",
+      "Half Marathon 1:12:19",
+      "10K 31:27",
+      "3000m Steeplechase 9:48.79",
+      "5000m 16:04.7h",
+    ],
+  );
+  assert.deepEqual([...desta.honors], [
+    "Amsterdam Marathon champion (2025, 2:17:37) and runner-up (2026, 2:17:06)",
+    "Nagoya Women's Marathon 3rd place (2026)",
+    "Bogota Half Marathon champion (2025, 1:12:19) and 3rd place (2026, 1:12:32)",
+    "Malaga Marathon champion (2024, 2:25:10)",
+  ]);
+  assert.equal(
+    desta.links?.worldAthletics,
+    "https://worldathletics.org/athletes/ethiopia/aynalem-desta-15009589",
+  );
+  assert.doesNotMatch(desta.honors.join(" "), /—/);
+
+  const destaFact = bornQuickFact(desta.born, ageFromBorn(desta.born));
+  assert.equal(destaFact?.label, "Age");
+  assert.match(destaFact?.value ?? "", /^\d+ \(born 2004\)$/);
+
+  const destaMeta = racerSearchMetadata(desta);
+  assert.equal(destaMeta.title, "Aynalem Desta: Marathon PB 2:17:06, Born 2004");
+  assert.match(
+    destaMeta.description,
+    /^Ethiopia marathoner Aynalem Desta \(age \d+, born 2004\): Marathon PB 2:17:06\. Personal bests and career highlights\./,
+  );
 });
 
 test("each racer event maps to existing plan routes only", () => {
