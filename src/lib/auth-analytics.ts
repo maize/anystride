@@ -3,6 +3,7 @@ export type ConfirmedAuthEvent = "sign_up" | "login";
 
 export interface AuthAnalyticsUser {
   created_at?: string;
+  confirmed_at?: string | null;
   email_confirmed_at?: string | null;
   last_sign_in_at?: string | null;
   is_anonymous?: boolean;
@@ -11,9 +12,12 @@ export interface AuthAnalyticsUser {
 const FIFTEEN_MINUTES = 15 * 60 * 1000;
 const TWO_MINUTES = 2 * 60 * 1000;
 const ONE_DAY = 24 * 60 * 60 * 1000;
+const SEVEN_DAYS = 7 * ONE_DAY;
 const COOKIE = /^(sign_up|login)\.(coach|runner|checkout|invite)\.([a-f0-9]{16})$/;
 
 export const AUTH_ANALYTICS_COOKIE = "anystride_ae";
+/** Same-browser marker set when an account link is requested. Holds no email or id. */
+export const AUTH_START_COOKIE = "anystride_as";
 
 /** The shared email form's destination, never the address itself. */
 export function authEntry(path: string): AuthEntry {
@@ -29,20 +33,38 @@ function time(value: string | null | undefined) {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
+function recent(timestamp: number | null, now: number, windowMs: number) {
+  return timestamp !== null && timestamp - now < TWO_MINUTES && now - timestamp < windowMs;
+}
+
+export function readCookie(header: string | null, name: string) {
+  const value = header?.split(";").map((part) => part.trim()).find((part) => part.startsWith(`${name}=`))?.slice(name.length + 1);
+  return value ? value : null;
+}
+
 /**
- * A confirmed magic-link callback is a signup only for a new account's first
- * session. Later callbacks are logins. Anonymous or unconfirmed users are neither.
+ * A confirmed magic-link callback is a signup for a new account's first session.
+ * Later callbacks are logins. Anonymous or unconfirmed users are neither.
+ *
+ * Confirmation time is "now" when the project requires email confirmation, even
+ * if the message sat unopened. Auto-confirm projects stamp confirmation at
+ * account creation, so a same-browser start cookie covers a delayed first click.
+ * The first session is the sign-in that just happened, not a match between
+ * last_sign_in_at and email_confirmed_at.
  */
-export function confirmedAuthEvent(user: AuthAnalyticsUser | null | undefined, now: number): ConfirmedAuthEvent | null {
+export function confirmedAuthEvent(user: AuthAnalyticsUser | null | undefined, now: number, pending = false): ConfirmedAuthEvent | null {
   if (!user || user.is_anonymous) return null;
   const created = time(user.created_at);
-  const confirmed = time(user.email_confirmed_at);
+  const confirmed = time(user.email_confirmed_at) ?? time(user.confirmed_at);
   if (created === null || confirmed === null) return null;
-  const signedIn = time(user.last_sign_in_at) ?? confirmed;
-  const fresh = confirmed - now < TWO_MINUTES && now - confirmed < FIFTEEN_MINUTES;
-  const firstSession = Math.abs(signedIn - confirmed) < TWO_MINUTES;
-  const recentAccount = confirmed >= created && confirmed - created < ONE_DAY;
-  if (fresh && firstSession && recentAccount) return "sign_up";
+  const signedIn = time(user.last_sign_in_at);
+  const justConfirmed = recent(confirmed, now, FIFTEEN_MINUTES);
+  const justSignedIn = signedIn === null || recent(signedIn, now, FIFTEEN_MINUTES);
+  const firstConfirmationSession = signedIn === null || Math.abs(signedIn - confirmed) < TWO_MINUTES;
+  const newAccount = recent(created, now, ONE_DAY);
+  const recentAccount = recent(created, now, SEVEN_DAYS);
+  if (justSignedIn && justConfirmed && recentAccount && firstConfirmationSession) return "sign_up";
+  if (justSignedIn && pending && newAccount) return "sign_up";
   return "login";
 }
 
@@ -65,9 +87,14 @@ export function authAnalyticsCookie(input: {
   optOut: boolean;
   redirectPath: string;
   nonce: string;
+  pending?: boolean;
 }) {
   if (input.optOut || (input.host !== "anystride.com" && input.host !== "www.anystride.com")) return null;
-  const event = confirmedAuthEvent(input.user, input.now);
+  const event = confirmedAuthEvent(input.user, input.now, Boolean(input.pending));
   if (!event) return null;
   return formatAuthAnalyticsCookie(event, authEntry(input.redirectPath), input.nonce);
+}
+
+export function authStartCookieOptions(secure: boolean) {
+  return { path: "/", maxAge: ONE_DAY / 1000, httpOnly: true, secure, sameSite: "lax" as const };
 }

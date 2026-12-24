@@ -27,6 +27,7 @@ test("passwordless auth requires same-origin JSON and never accepts user roles o
   assert.equal(sent.email, "runner@example.test");
   assert.equal(sent.options.shouldCreateUser, false);
   assert.equal(sent.options.emailRedirectTo, `${origin}/account/callback`);
+  assert.match(result.headers.get("set-cookie"), /anystride_as=1/);
   const next = "/account/checkout/dea00001-0000-4000-8000-000000000001";
   const selected = await POST(request({ action: "sign-up", email: "runner@example.test", next }));
   assert.equal(sent.options.emailRedirectTo, `${origin}/account/callback`);

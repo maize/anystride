@@ -8,9 +8,9 @@ Events are sent only on `anystride.com` and `www.anystride.com`, and only in pro
 
 ## Sign-up and login
 
-The live account form is one email field. `/account/sign-up` redirects to `/account/sign-in`. Coach entry is `/coaching/apply`. Both call Supabase magic-link sign-in with account creation enabled, so the form cannot tell a new address from a returning one. `sign_up` and `login` are chosen only after `/account/callback` exchanges the email code.
+The live account form is one email field. `/account/sign-up` redirects to `/account/sign-in`, which shows the email form directly. Coach entry is `/coaching/apply`. Both call Supabase magic-link sign-in with account creation enabled, so the form cannot tell a new address from a returning one. `sign_up` and `login` are chosen only after `/account/callback` completes the email link, either by exchanging a PKCE `code` or by verifying a `token_hash`.
 
-A signup is the first session of an account whose email was confirmed within the last 15 minutes and created within the last day. Every other confirmed callback is a login. The callback sets a five-minute cookie, `anystride_ae`, containing only `sign_up` or `login`, an entry (`coach`, `runner`, `checkout` or `invite`) and a random nonce. The next page sends the event once and deletes the cookie.
+Requesting a link sets a one-day HttpOnly cookie, `anystride_as`, with no email or account id. The callback refreshes the Auth user, then classifies the session. A signup is a just-completed sign-in whose email confirmation and sign-in timestamps fall within two minutes of each other, for an account created within the last seven days and confirmed in the last 15 minutes. A same-browser start cookie (`anystride_as=1`) also marks a signup when the account was created within the last day, which covers auto-confirm projects where confirmation is stamped at account creation. Every other confirmed callback is a login. The callback sets a five-minute cookie, `anystride_ae`, containing only `sign_up` or `login`, an entry (`coach`, `runner`, `checkout` or `invite`) and a random nonce. The next page sends the event once and then deletes the cookie.
 
 | Event | When it fires | Params |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ A signup is the first session of an account whose email was confirmed within the
 
 ## Coach storefront
 
-The storefront editor is `/account/storefront`, for a pending or approved coach. It is one page, not a wizard. The checklist steps that exist in the product are the profile, a service offer, and Stripe payout onboarding. Publishing is a separate action and only appears after approval.
+The storefront editor is `/account/storefront`, for a pending or approved coach. It is one page, not a wizard. The checklist steps that exist in the product are the profile, a service offer, and Stripe payout onboarding. Publishing is a separate action and only appears after approval. Saving a private profile stays on the editor. The preview page also offers Publish my profile for an approved unpublished draft.
 
 | Event | When it fires | Params |
 | --- | --- | --- |
