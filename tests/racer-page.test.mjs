@@ -598,6 +598,80 @@ test("Tigst Assefa and Aynalem Desta pages use the verified bio facts, personal 
   );
 });
 
+test("Amos Kipruto and Emmanuel Wanyonyi pages use the verified bio facts, personal bests, and honors", () => {
+  const kipruto = racer("amos-kipruto");
+  assert.equal(kipruto.name, "Amos Kipruto");
+  assert.equal(kipruto.slug, "amos-kipruto");
+  assert.equal(kipruto.country, "Kenya");
+  assert.equal(kipruto.born, "1992-09-16");
+  assert.equal(kipruto.hometown, undefined);
+  assert.deepEqual([...kipruto.events], ["Marathon", "Half Marathon", "10K"]);
+  assert.deepEqual(
+    Array.from(kipruto.prs, (pr) => `${pr.event} ${pr.time}`),
+    ["Marathon 2:01:09", "Half Marathon 1:00:24", "10K 28:37"],
+  );
+  assert.deepEqual([...kipruto.honors], [
+    "Chicago Marathon champion (2026, 2:01:09 PB)",
+    "London Marathon champion (2022, 2:04:39)",
+    "World Athletics Championships marathon bronze medalist (Doha 2019)",
+    "World Marathon Majors runner-up: Berlin (2018), Tokyo (2022), Chicago (2025)",
+    "World Marathon Majors third place: Tokyo (2018), Chicago (2024)",
+  ]);
+  assert.equal(
+    kipruto.links?.worldAthletics,
+    "https://worldathletics.org/athletes/kenya/amos-kipruto-14694013",
+  );
+  assert.doesNotMatch(kipruto.honors.join(" "), /—/);
+
+  const kiprutoFact = bornQuickFact(kipruto.born, ageFromBorn(kipruto.born));
+  assert.equal(kiprutoFact?.label, "Age");
+  assert.match(kiprutoFact?.value ?? "", /^\d+ \(born 1992\)$/);
+
+  const kiprutoMeta = racerSearchMetadata(kipruto);
+  assert.equal(kiprutoMeta.title, "Amos Kipruto: Marathon PB 2:01:09, Born 1992");
+  assert.match(
+    kiprutoMeta.description,
+    /^Kenya marathoner Amos Kipruto \(age \d+, born 1992\): Marathon PB 2:01:09\. Personal bests and career highlights\./,
+  );
+
+  const wanyonyi = racer("emmanuel-wanyonyi");
+  assert.equal(wanyonyi.name, "Emmanuel Wanyonyi");
+  assert.equal(wanyonyi.slug, "emmanuel-wanyonyi");
+  assert.equal(wanyonyi.country, "Kenya");
+  assert.equal(wanyonyi.born, "2004-08-01");
+  assert.equal(wanyonyi.hometown, "Kapretwa, Trans-Nzoia County, Kenya");
+  assert.deepEqual([...wanyonyi.events], ["800m", "1000m", "1500m", "Mile"]);
+  assert.deepEqual(
+    Array.from(wanyonyi.prs, (pr) => `${pr.event} ${pr.time}`),
+    ["800m 1:41.11", "1000m 2:11.83", "1500m 3:34.11", "Mile 3:52.45"],
+  );
+  assert.deepEqual([...wanyonyi.honors], [
+    "Olympic 800m champion (Paris 2024)",
+    "World Athletics Championships 800m champion (Tokyo 2025) and silver medalist (Budapest 2023)",
+    "1000m world record: 2:11.83 (Monaco 2026)",
+    "Four-time Diamond League 800m Final champion (2023, 2024, 2025, 2026)",
+  ]);
+  assert.equal(
+    wanyonyi.links?.worldAthletics,
+    "https://worldathletics.org/athletes/kenya/emmanuel-wanyonyi-14974928",
+  );
+  assert.doesNotMatch(wanyonyi.honors.join(" "), /—/);
+  assert.equal(wanyonyi.prs[0].event, "800m");
+  assert.equal(wanyonyi.prs[0].time, "1:41.11");
+
+  const wanyonyiFact = bornQuickFact(wanyonyi.born, ageFromBorn(wanyonyi.born));
+  assert.equal(wanyonyiFact?.label, "Age");
+  assert.match(wanyonyiFact?.value ?? "", /^\d+ \(born 2004\)$/);
+
+  const wanyonyiMeta = racerSearchMetadata(wanyonyi);
+  assert.equal(wanyonyiMeta.title, "Emmanuel Wanyonyi: 800m PB 1:41.11, Born 2004");
+  assert.match(
+    wanyonyiMeta.description,
+    /^Kenya 800m runner Emmanuel Wanyonyi \(age \d+, born 2004\): 800m PB 1:41\.11\. Personal bests and career highlights\./,
+  );
+  assert.doesNotMatch(`${wanyonyiMeta.title} ${wanyonyiMeta.description}`, /1000m PB 2:11\.83/);
+});
+
 test("each racer event maps to existing plan routes only", () => {
   const seen = new Set(getAllRacers().flatMap((athlete) => athlete.events));
   assert.deepEqual([...seen].filter((event) => !(event in EXPECTED_LINKS)), []);
