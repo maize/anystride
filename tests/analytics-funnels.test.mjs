@@ -221,6 +221,9 @@ test("confirmed auth is signup only for a new account's first session", () => {
   assert.equal(confirmedAuthEvent(fresh, now), "sign_up");
   assert.equal(confirmedAuthEvent({ ...fresh, last_sign_in_at: "2026-11-27T15:10:00Z" }, now + 11 * 60 * 1000), "login");
   assert.equal(confirmedAuthEvent({ ...fresh, created_at: "2026-11-20T14:30:00Z" }, now), "login");
+  assert.equal(confirmedAuthEvent({ ...fresh, created_at: "2026-11-25T14:30:00Z", email_confirmed_at: "2026-11-27T14:59:30Z" }, now), "sign_up");
+  assert.equal(confirmedAuthEvent({ created_at: "2026-11-27T14:20:00Z", confirmed_at: "2026-11-27T14:20:00Z", last_sign_in_at: "2026-11-27T14:59:40Z" }, now, true), "sign_up");
+  assert.equal(confirmedAuthEvent({ created_at: "2026-11-27T14:20:00Z", email_confirmed_at: "2026-11-27T14:20:00Z", last_sign_in_at: "2026-11-27T14:59:40Z" }, now), "login");
   assert.equal(confirmedAuthEvent({ ...fresh, is_anonymous: true }, now), null);
   assert.equal(confirmedAuthEvent({ created_at: fresh.created_at }, now), null);
   const cookie = authAnalyticsCookie({
@@ -253,7 +256,7 @@ test("the auth callback sets a non-identifying event cookie only after a real co
     return load("src/app/account/callback/route.ts", {
       "next/server": { NextResponse, after: () => {} },
       "@/lib/marketplace-config": { marketplaceOrigin: () => "https://anystride.com" },
-      "@/lib/supabase-server": { accountAuthClient: async () => ({ auth: { exchangeCodeForSession: async () => result } }) },
+      "@/lib/supabase-server": { accountAuthClient: async () => ({ auth: { exchangeCodeForSession: async () => result, verifyOtp: async () => result, getUser: async () => ({ data: { user: result.data?.user ?? null } }) } }) },
       "@/lib/signup-notifications": { notifyVerifiedSignup: async () => {} },
     }, { Request, Response });
   }
@@ -273,4 +276,13 @@ test("the auth callback sets a non-identifying event cookie only after a real co
   const preview = await route({ data: { user }, error: null }).GET(new Request("https://preview.anystride.com/account/callback?code=ok"));
   assert.equal(preview.headers.get("location"), "https://anystride.com/account");
   assert.equal(preview.headers.getSetCookie().some((cookie) => cookie.startsWith("anystride_ae=")), false);
+  const delayed = { ...user, created_at: new Date(now - 40 * 60 * 1000).toISOString(), email_confirmed_at: new Date(now - 40 * 60 * 1000).toISOString(), last_sign_in_at: new Date(now - 1_000).toISOString() };
+  const pendingSignup = await route({ data: { user: delayed }, error: null }).GET(new Request("https://anystride.com/account/callback?code=ok", { headers: { cookie: "anystride_as=1" } }));
+  assert.match(pendingSignup.headers.getSetCookie().find((cookie) => cookie.startsWith("anystride_ae=")), /^anystride_ae=sign_up\.runner\.[a-f0-9]{16};/);
+  assert.equal(pendingSignup.headers.getSetCookie().some((cookie) => cookie.startsWith("anystride_as=") && /Max-Age=0/.test(cookie)), true);
+  const stale = await route({ data: { user: delayed }, error: null }).GET(new Request("https://anystride.com/account/callback?code=ok"));
+  assert.match(stale.headers.getSetCookie().find((cookie) => cookie.startsWith("anystride_ae=")), /^anystride_ae=login\.runner\.[a-f0-9]{16};/);
+  const hashed = await route({ data: { user }, error: null }).GET(new Request("https://anystride.com/account/callback?token_hash=abc&type=magiclink"));
+  assert.equal(hashed.headers.get("location"), "https://anystride.com/account");
+  assert.match(hashed.headers.getSetCookie().find((cookie) => cookie.startsWith("anystride_ae=")), /^anystride_ae=sign_up\.runner\.[a-f0-9]{16};/);
 });

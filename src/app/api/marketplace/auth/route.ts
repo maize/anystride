@@ -5,6 +5,7 @@ import { paymentBody } from "@/lib/payment-http";
 import { PaymentError } from "@/lib/payment-config";
 import { accountViewCookie, accountViewCookieOptions } from "@/lib/account-view";
 import { checkoutReturnCookie, checkoutReturnPath } from "@/lib/account-return";
+import { AUTH_START_COOKIE, authStartCookieOptions } from "@/lib/auth-analytics";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "private, no-store", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex" };
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
       const response = NextResponse.json({ requested: true }, { headers });
       const path = checkoutReturnPath(next);
       response.cookies.set(checkoutReturnCookie, path === "/account" ? "" : path, { httpOnly: true, secure: origin.startsWith("https:"), sameSite: "lax", path: "/account", maxAge: path === "/account" ? 0 : 3600 });
+      response.cookies.set(AUTH_START_COOKIE, "1", authStartCookieOptions(origin.startsWith("https:")));
       if (next === undefined) response.cookies.set(accountViewCookie, "", { ...accountViewCookieOptions(origin.startsWith("https:")), maxAge: 0 });
       else if (path === "/account/runner" || path === "/account/athletes" || path.startsWith("/account/checkout/")) response.cookies.set(accountViewCookie, "runner", accountViewCookieOptions(origin.startsWith("https:")));
       else if (path === "/account/coach" || path.startsWith("/account/services")) response.cookies.set(accountViewCookie, "coach", accountViewCookieOptions(origin.startsWith("https:")));
@@ -58,7 +60,12 @@ export async function POST(request: Request) {
       const hiddenAccountFailure = error && (["user_not_found", "signup_disabled", "otp_disabled"].includes(error.code ?? "") || error.status === 400 || error.status === 422);
       if (error && !hiddenAccountFailure) throw new MarketplaceError("Could not request a sign in email. Try again shortly.", error.status === 429 ? 429 : 503);
     }
-    return requested(body.action === "sign-out" ? undefined : body.next);
+    if (body.action === "sign-out") {
+      const response = requested(undefined);
+      response.cookies.set(AUTH_START_COOKIE, "", { ...authStartCookieOptions(origin.startsWith("https:")), maxAge: 0 });
+      return response;
+    }
+    return requested(body.next);
   } catch (error) {
     const known = error instanceof MarketplaceError || error instanceof PaymentError;
     return NextResponse.json({ error: known ? error.message : "Account service unavailable." }, { status: known ? error.status : 503, headers });

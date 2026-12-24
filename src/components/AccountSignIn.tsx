@@ -21,9 +21,14 @@ export function AccountSignIn({ createAccount = false, next = "/account", unifie
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [email, setEmail] = useState("");
+  const savedEmail = useSyncExternalStore(subscribe, () => {
+    try { return window.sessionStorage.getItem("anystride:account-email") ?? ""; } catch { return ""; }
+  }, () => "");
+  const [draftEmail, setDraftEmail] = useState<string | null>(null);
+  const email = draftEmail ?? savedEmail;
   const [cooldown, setCooldown] = useState(0);
   const [editing, setEditing] = useState(false);
+  const emailKey = "anystride:account-email";
   const entry = authEntry(next);
   const abandon = useFormAbandon({
     event: "sign_up_abandon",
@@ -42,10 +47,17 @@ export function AccountSignIn({ createAccount = false, next = "/account", unifie
   async function requestLink() {
     if (busy.current || cooldown > 0) return;
     if (abandon.noteStart("email")) trackProductEvent("sign_up_start", { method: "email", entry });
+    const address = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      setFailed(true);
+      setMessage("Enter a valid email address.");
+      status.current?.focus();
+      return;
+    }
     busy.current = true;
     setPending(true); setFailed(false); setMessage("");
-    const address = email.trim();
-    setEmail(address);
+    setDraftEmail(address);
+    try { window.sessionStorage.setItem(emailKey, address); } catch { /* The typed address is still in the field. */ }
     try {
       const response = await fetch("/api/marketplace/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: createAccount || unified ? "sign-up" : "sign-in", email: address, ...(next !== "/account" ? { next } : {}) }), signal: AbortSignal.timeout(15000) });
       if (!response.ok) {
@@ -77,11 +89,11 @@ export function AccountSignIn({ createAccount = false, next = "/account", unifie
       <h3 className="text-2xl font-semibold">Check your inbox</h3>
       <p className="mt-4 text-sm text-muted-foreground">Link requested for</p>
       <p className="mt-2 break-all font-semibold">{email}</p>
-      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Open the latest Anystride email and follow its link in this browser.</p>
+      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Open the latest Anystride email and follow its link in this same browser. The link expires, so use the newest message.</p>
     </div> : <fieldset disabled={pending} className="space-y-6">
       <p className="text-muted-foreground">We’ll email you a secure link. No password to remember.</p>
       <label className="block text-sm font-medium" htmlFor="account-email">Email address
-        <input ref={emailInput} id="account-email" type="email" name="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" autoCapitalize="none" spellCheck={false} inputMode="email" required maxLength={254} aria-describedby="email-hint" className="mt-2 w-full rounded-lg border border-border bg-background px-4 py-4 text-base focus:outline-2 focus:outline-brand" />
+        <input ref={emailInput} id="account-email" type="email" name="email" value={email} onChange={(event) => setDraftEmail(event.target.value)} autoComplete="email" autoCapitalize="none" spellCheck={false} inputMode="email" required maxLength={254} aria-describedby="email-hint" className="mt-2 w-full rounded-lg border border-border bg-background px-4 py-4 text-base focus:outline-2 focus:outline-brand" />
       </label>
       <p id="email-hint" className="text-sm text-muted-foreground">{createAccount || unified ? "Use an email address you can access on this device." : "Use the email address you signed up with."}</p>
       {(createAccount || unified) && <p className="text-sm text-muted-foreground">Read our <Link href="/privacy" className="underline">privacy policy</Link> and <Link href="/terms" className="underline">site terms</Link>. This creates an optional account, not a coaching contract or marketing subscription.</p>}
@@ -93,7 +105,7 @@ export function AccountSignIn({ createAccount = false, next = "/account", unifie
       <div className="space-y-4 border-t border-border pt-6">
         <p className="text-sm text-muted-foreground">No email yet? Check your spam or junk folder.</p>
         <button type="button" disabled={pending || cooldown > 0} className={button} onClick={() => void requestLink()}>{pending ? "Requesting your link…" : cooldown > 0 ? `Resend available in ${cooldown}s` : "Resend email link"}</button>
-        <button type="button" disabled={pending} className={`text-sm ${textButton}`} onClick={() => { abandon.restart(); setSent(false); setMessage(""); setFailed(false); setEditing(true); }}>Use a different email</button>
+        <button type="button" disabled={pending} className={`text-sm ${textButton}`} onClick={() => { abandon.restart(); setSent(false); setMessage(""); setFailed(false); setDraftEmail(""); setEditing(true); try { window.sessionStorage.removeItem(emailKey); } catch { /* Optional. */ } }}>Use a different email</button>
       </div>
     </div>}
     {!unified && <div className="border-t border-border pt-6 text-sm leading-relaxed">
