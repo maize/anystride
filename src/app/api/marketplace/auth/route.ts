@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       response.cookies.set(checkoutReturnCookie, path === "/account" ? "" : path, { httpOnly: true, secure: origin.startsWith("https:"), sameSite: "lax", path: "/account", maxAge: path === "/account" ? 0 : 3600 });
       response.cookies.set(AUTH_START_COOKIE, "1", authStartCookieOptions(origin.startsWith("https:")));
       if (next === undefined) response.cookies.set(accountViewCookie, "", { ...accountViewCookieOptions(origin.startsWith("https:")), maxAge: 0 });
-      else if (path === "/account/runner" || path === "/account/athletes" || path.startsWith("/account/checkout/")) response.cookies.set(accountViewCookie, "runner", accountViewCookieOptions(origin.startsWith("https:")));
+      else if (path === "/account/runner" || path === "/account/athletes" || path.startsWith("/account/checkout/") || path.startsWith("/account/free-plans/")) response.cookies.set(accountViewCookie, "runner", accountViewCookieOptions(origin.startsWith("https:")));
       else if (path === "/account/coach" || path.startsWith("/account/services")) response.cookies.set(accountViewCookie, "coach", accountViewCookieOptions(origin.startsWith("https:")));
       return response;
     };

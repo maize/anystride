@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getPlanBySlug } from "@/lib/plans";
 import { DistanceBadge, LevelBadge, IntensityMeter } from "@/components/Badge";
 import { PlanExperience } from "@/components/PlanExperience";
+import { PlanExplainerSetup } from "@/components/PlanExplainerSetup";
+import { PlanStartCard } from "@/components/PlanStartCard";
 import { PlanStartExperiment } from "@/components/PlanStartExperiment";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -12,6 +14,7 @@ import {
   type TextPart,
 } from "@/lib/plan-page-intent";
 import { PLAN_START_BOOT_SCRIPT, planExperimentAlternatives, planExperimentEnabled } from "@/lib/plan-experiment";
+import { planStartCardEnabled } from "@/lib/plan-cta";
 
 export async function PlanDetail({ params, basePath = "/plans" }: { params: Promise<{ slug: string }>; basePath?: string }) {
   const { slug } = await params;
@@ -59,6 +62,7 @@ export async function PlanDetail({ params, basePath = "/plans" }: { params: Prom
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
         {copy.lede}
       </p>
+      {planStartCardEnabled(plan.slug, basePath) ? <PlanStartCard slug={plan.slug} /> : null}
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
         <PlanCopy parts={copy.affiliation} />
       </p>
@@ -78,6 +82,7 @@ export async function PlanDetail({ params, basePath = "/plans" }: { params: Prom
               durationWeeks={plan.durationWeeks}
               kind={plan.kind}
               alternatives={planExperimentAlternatives(plan.slug)}
+              showAccountCta={basePath === "/plans"}
             />
           </div>
         </>
@@ -184,6 +189,7 @@ export async function PlanDetail({ params, basePath = "/plans" }: { params: Prom
           }}
           scheduleHeading={copy.schedule.heading}
           scheduleIntro={copy.schedule.intro}
+          showAccountCta={basePath === "/plans"}
         />
       ) : (
         copy.structure && (
@@ -248,6 +254,14 @@ export async function PlanDetail({ params, basePath = "/plans" }: { params: Prom
               We summarize this popular plan and link to the original rather than
               reproduce its copyrighted week-by-week schedule.
             </p>
+            {!planExperimentEnabled(plan.slug) ? (
+              <PlanExplainerSetup
+                slug={plan.slug}
+                name={plan.name}
+                durationWeeks={plan.durationWeeks}
+                showAccountCta={basePath === "/plans"}
+              />
+            ) : null}
           </>
         )
       )}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type FormEvent, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { PlanAccountCta } from "@/components/PlanAccountCta";
 import { trackProductEvent, trackProductEventOnce } from "@/lib/analytics";
 import {
   PLAN_START_EXPERIMENT_ID,
@@ -21,6 +22,7 @@ interface PlanStartExperimentProps {
   durationWeeks: number;
   kind: "full" | "explainer";
   alternatives: PlanAlternative[];
+  showAccountCta?: boolean;
 }
 
 function formatDate(date: string) {
@@ -94,6 +96,7 @@ function ExplainerStart({
   durationWeeks,
   variant,
   alternatives,
+  showAccountCta = false,
 }: PlanStartExperimentProps & { variant: PlanExperimentVariant }) {
   const store = useMemo(() => getProgressStore(slug), [slug]);
   const progress = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
@@ -216,9 +219,10 @@ function ExplainerStart({
             >
               Download calendar
             </a>
-            <p className="w-full pt-1 text-xs text-muted-foreground sm:ml-auto sm:w-auto sm:pt-0">
+            <p className="w-full pt-1 text-xs text-muted-foreground sm:w-auto sm:pt-0">
               Saved only in this browser. Week markers only — no daily workouts.
             </p>
+            {showAccountCta ? <PlanAccountCta slug={slug} /> : null}
           </div>
         )}
       </section>

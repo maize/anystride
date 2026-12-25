@@ -139,6 +139,14 @@ body::before {
   }
 }
 
+/* Server-rendered plan start card. Min-height matches the idle card so hydration cannot shift the intro. */
+.plan-start-card {
+  min-height: 220px;
+}
+@media (min-width: 640px) {
+  .plan-start-card { min-height: 188px; }
+}
+
 /* Reserved before paint on enrolled plan pages. Heights match the idle start card, plus 8px, so it can mount without moving the stats. */
 .plan-start-slot {
   min-height: 518px;
@@ -184,7 +192,7 @@ html[data-homepage-cta="treatment"] .homepage-cta-treatment {
 }
 
 @media print {
-  body::before, body > header, body > footer, .plan-start-slot { display: none; }
+  body::before, body > header, body > footer, .plan-start-slot, .plan-start-card { display: none; }
   .reveal.is-pending { opacity: 1; transform: none; }
 }
 

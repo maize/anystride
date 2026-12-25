@@ -11,6 +11,8 @@ export const PRODUCT_EVENTS = [
   "plan_resume",
   "workout_complete",
   "plan_calendar_download",
+  "plan_start_cta_click",
+  "plan_account_cta_click",
   "plan_print",
   "race_source_click",
   "run_club_visit",
@@ -178,6 +180,7 @@ export function productEventParameters(input: Record<string, unknown>) {
   if (input.coaching_focus === "beginners" || input.coaching_focus === "half-marathon" || input.coaching_focus === "marathon") safe.coaching_focus = input.coaching_focus;
   if (input.method === "email") safe.method = "email";
   if (input.entry === "coach" || input.entry === "runner" || input.entry === "checkout" || input.entry === "invite") safe.entry = input.entry;
+  if (input.cta_location === "above_fold" || input.cta_location === "post_activation") safe.cta_location = input.cta_location;
   if (input.experiment === "plan_start_cta" || input.experiment === "homepage_cta") safe.experiment = input.experiment;
   if ((safe.experiment === "plan_start_cta" || safe.experiment === "homepage_cta") && (input.variant === "control" || input.variant === "treatment")) safe.variant = input.variant;
   if (typeof input.last_field === "string" && (LAST_FIELDS as readonly string[]).includes(input.last_field)) safe.last_field = input.last_field;

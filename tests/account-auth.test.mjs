@@ -32,6 +32,10 @@ test("passwordless auth requires same-origin JSON and never accepts user roles o
   const selected = await POST(request({ action: "sign-up", email: "runner@example.test", next }));
   assert.equal(sent.options.emailRedirectTo, `${origin}/account/callback`);
   assert.match(selected.headers.get("set-cookie"), /anystride-checkout-return=%2Faccount%2Fcheckout%2Fdea00001/);
+  const planReturn = await POST(request({ action: "sign-up", email: "runner@example.test", next: "/plans/bridge-to-10k" }));
+  assert.match(planReturn.headers.get("set-cookie"), /anystride-checkout-return=%2Fplans%2Fbridge-to-10k/);
+  const freePlanReturn = await POST(request({ action: "sign-up", email: "runner@example.test", next: "/account/free-plans/hansons-marathon-method" }));
+  assert.match(freePlanReturn.headers.get("set-cookie"), /anystride-checkout-return=%2Faccount%2Ffree-plans%2Fhansons-marathon-method/);
   assert.match(selected.headers.get("set-cookie"), /HttpOnly/);
   await POST(request({ action: "sign-up", email: "runner@example.test" }));
   assert.equal(sent.options.shouldCreateUser, true);
@@ -78,6 +82,10 @@ test("callback exchanges one-time codes and uses a fixed redirect, never a suppl
   assert.match(selected.headers.get("set-cookie"), /Max-Age=0/);
   const injected = await GET(new Request(`${origin}/account/callback?code=selected`, {headers:{cookie:"anystride-checkout-return=https%3A%2F%2Fattacker.test"}}));
   assert.equal(injected.headers.get("location"), `${origin}/account`);
+  const planReturn = await GET(new Request(`${origin}/account/callback?code=selected`, {headers:{cookie:"anystride-checkout-return=%2Fplans%2Fbridge-to-10k"}}));
+  assert.equal(planReturn.headers.get("location"), `${origin}/plans/bridge-to-10k`);
+  const freePlanReturn = await GET(new Request(`${origin}/account/callback?code=selected`, {headers:{cookie:"anystride-checkout-return=%2Faccount%2Ffree-plans%2Fpfitzinger-18-55"}}));
+  assert.equal(freePlanReturn.headers.get("location"), `${origin}/account/free-plans/pfitzinger-18-55`);
   fail = true;
   const rejected = await GET(new Request(`${origin}/account/callback?code=private-one-time-code`));
   assert.equal(rejected.status, 400);

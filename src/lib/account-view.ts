@@ -23,7 +23,7 @@ export function accountViewCookieOptions(secure: boolean) {
 
 export function accountViewDestination(view: AccountView, next: unknown) {
   const path = checkoutReturnPath(next);
-  if (view === "runner" && (path === "/account/athletes" || path.startsWith("/account/checkout/"))) return path;
+  if (view === "runner" && (path === "/account/athletes" || path.startsWith("/account/checkout/") || path.startsWith("/account/free-plans/"))) return path;
   if (view === "coach" && path.startsWith("/account/services")) return path;
   return "/account";
 }

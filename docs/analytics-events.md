@@ -89,8 +89,12 @@ Full schedules already start from the date form on the plan page (`plan_activate
 | `plan_activation_abandon` | That form was started and left before a successful start | `plan_slug`, `step_name`, `step_number`, `last_field`, plus `experiment` and `variant` when assigned |
 | `plan_activated` | A valid start date was submitted | `plan_slug`, plus `experiment` and `variant` when this browser has a plan assignment |
 | `plan_calendar_download` | Calendar download requested after a start | `plan_slug`, plus `experiment` and `variant` when this browser has a plan assignment |
+| `plan_start_cta_click` | The above-the-fold “Start this plan” button is clicked on a public plan page that is not in the `plan_start_cta` experiment | `plan_slug`, `cta_location` = `above_fold` |
+| `plan_account_cta_click` | “Save it with a free account” is clicked, either on the above-the-fold card or after a plan is activated | `plan_slug`, `cta_location` = `above_fold` or `post_activation` |
 
 `last_field` is `start_date` or `distance_unit`. It is the control name, not the date or the unit the visitor picked. `experiment` is `plan_start_cta`. `variant` is `control` or `treatment`. A variant is kept only when the experiment id is present. If this browser has no plan assignment, those two parameters are left off the hit. They are not sent as empty strings.
+
+`cta_location` is `above_fold` or `post_activation`. These click events do not carry `experiment` or `variant`. `/plans/pfitzinger-18-55` keeps its experiment start path and does not show the above-the-fold card. After activation, every public plan page, including Pfitzinger, can send `plan_account_cta_click` with `cta_location` = `post_activation`. The start date, email, names and Strava fields are dropped.
 
 The assignment is read when the event is sent. Local storage (`anystride:experiment:plan_start_cta`) wins, then the `anystride_xv` cookie (`plan_start_cta.control`, `plan_start_cta.treatment`, or a legacy bare `control` or `treatment`). A `homepage_cta` token in that cookie is ignored. This read does not draw or write a variant, so opening another plan does not enroll the visitor.
 
@@ -162,6 +166,8 @@ These were already sent from public pages. Their parameters stay limited to publ
 | `plan_resume` | A saved plan is resumed | `plan_slug` |
 | `workout_complete` | A workout is marked complete | `plan_slug` |
 | `plan_calendar_download` | A plan calendar is downloaded | `plan_slug` (see Free plan activation for the experiment params) |
+| `plan_start_cta_click` | The above-the-fold plan start button is clicked | `plan_slug`, `cta_location` |
+| `plan_account_cta_click` | A plan-page free-account link is clicked | `plan_slug`, `cta_location` |
 | `plan_print` | A plan is printed | `plan_slug` |
 | `race_source_click` | A race source link is clicked | `race_slug`, `link_kind` |
 | `guide_plan_click` | A plan link inside a guide is clicked | `guide_slug`, `plan_slug` |
