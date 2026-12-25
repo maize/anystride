@@ -7,7 +7,7 @@ const { getAllPlans, getPlanBySlug } = load("src/lib/plans.ts");
 const { getGuideBySlug } = load("src/lib/guides.ts");
 const { planPageMetadata } = load("src/lib/plan-page-metadata.ts");
 const { pageMarkdown } = load("src/lib/page-markdown.ts");
-const { planPageCopy, planPageHeading, planPageFaqs, faqPageSchema, faqPlainText } = load("src/lib/plan-page-intent.ts");
+const { planPageCopy, planPageHeading, planPageFaqs, faqPageSchema, faqPlainText, planWebPageSchema, planHowToSchema } = load("src/lib/plan-page-intent.ts");
 
 const plans = getAllPlans();
 const priority = [
@@ -129,7 +129,7 @@ test("remaining Higdon plan pages use the searched phrase once, without an em da
   const marathon = planPageCopy(getPlanBySlug("higdon-marathon-novice-1"));
   assert.equal(marathon.crossLink, undefined);
   assert.equal(marathon.heading, "Hal Higdon Marathon Novice 1 Plan");
-  assert.equal(planPageMetadata(getPlanBySlug("higdon-marathon-novice-1")).title, "Hal Higdon Marathon Novice 1: Free 18-Week Overview");
+  assert.equal(planPageMetadata(getPlanBySlug("higdon-marathon-novice-1")).title, "Hal Higdon Marathon Novice 1: Beginner Overview");
   for (const slug of ["higdon-half-intermediate-1", "higdon-10k-intermediate", "higdon-5k-intermediate"]) {
     assert.equal(planPageCopy(getPlanBySlug(slug)).crossLink, undefined);
   }
@@ -252,6 +252,7 @@ test("FAQ links point at real internal pages or the plan source", () => {
     "/coaching/focus/half-marathon",
     "/coaching/focus/beginners",
     "/guides/how-to-choose-a-training-plan",
+    "/compare/pfitz-18-55-vs-hansons",
     ...plans.map((plan) => `/plans/${plan.slug}`),
     ...new Set(plans.map((plan) => `/training-plans/${plan.distance}`)),
   ]);
@@ -277,6 +278,36 @@ test("FAQ links point at real internal pages or the plan source", () => {
       );
     }
   }
+});
+
+test("priority CTR pages expose WebPage schema and full schedules expose HowTo", () => {
+  for (const slug of ["pfitzinger-18-55", "higdon-marathon-novice-1", "base-building-4-week"]) {
+    const plan = getPlanBySlug(slug);
+    const copy = planPageCopy(plan);
+    const meta = planPageMetadata(plan);
+    const web = planWebPageSchema(plan, copy, meta.description);
+    assert.equal(web["@type"], "WebPage");
+    assert.equal(web.name, copy.heading);
+    assert.equal(web.description, meta.description);
+    assert.equal(web.url, `https://anystride.com/plans/${slug}`);
+    assert.equal(web.dateModified, plan.pageOverrides?.updated ?? "2026-11-23");
+  }
+  assert.equal(planHowToSchema(getPlanBySlug("pfitzinger-18-55")), null);
+  assert.equal(planHowToSchema(getPlanBySlug("higdon-marathon-novice-1")), null);
+  const howTo = planHowToSchema(getPlanBySlug("base-building-4-week"));
+  assert.equal(howTo["@type"], "HowTo");
+  assert.equal(howTo.step.length, 4);
+  assert.match(howTo.step[0].text, /20 min easy/);
+  assert.match(howTo.step[3].text, /40 min easy/);
+});
+
+test("Pfitz and Higdon FAQ schema include definition answers for AEO", () => {
+  const pfitz = planPageFaqs(planPageCopy(getPlanBySlug("pfitzinger-18-55")));
+  const higdon = planPageFaqs(planPageCopy(getPlanBySlug("higdon-marathon-novice-1")));
+  assert.ok(pfitz.some((faq) => faq.question === "What is Pfitz 18/55?"));
+  assert.ok(higdon.some((faq) => faq.question === "What is Hal Higdon Marathon Novice 1?"));
+  assert.ok(pfitz.some((faq) => faq.question === "How does Pfitz 18/55 compare with Higdon Novice 1 or Hansons?"));
+  assert.ok(higdon.some((faq) => faq.question === "How many days a week is Hal Higdon Marathon Novice 1?"));
 });
 
 test("base building page answers from the schedule and does not count back from race day", () => {

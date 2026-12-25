@@ -1,4 +1,5 @@
 import type { Distance, TrainingPlan } from "@/data/types";
+import { planAnswersRevision } from "@/lib/content-revisions";
 import { getAllPlans, getPlanBySlug } from "@/lib/plans";
 
 /**
@@ -70,6 +71,7 @@ const RELATED_SLUGS: Record<string, string[]> = {
   "hansons-marathon-method": ["pfitzinger-18-55", "higdon-marathon-novice-1"],
   "bridge-to-10k": ["couch-to-5k", "higdon-10k-intermediate"],
   "couch-to-5k": ["bridge-to-10k", "base-building-4-week"],
+  "base-building-4-week": ["couch-to-5k", "bridge-to-10k"],
 };
 
 const DISTANCE_PROSE: Record<Distance, string> = {
@@ -99,6 +101,56 @@ export function faqPageSchema(faqs: PlanFaq[]) {
       name: faq.question,
       acceptedAnswer: { "@type": "Answer", text: faqPlainText(faq.answer) },
     })),
+  };
+}
+
+/** WebPage JSON-LD for /plans/[slug], matching guide Article dateModified conventions. */
+export function planWebPageSchema(
+  plan: TrainingPlan,
+  copy: PlanPageCopy,
+  description: string,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: copy.heading,
+    description,
+    url: `https://anystride.com/plans/${plan.slug}`,
+    dateModified: plan.pageOverrides?.updated ?? planAnswersRevision,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "anystride",
+      url: "https://anystride.com",
+    },
+  };
+}
+
+/**
+ * HowTo JSON-LD for full schedules with week data (e.g. base building).
+ * Explainer pages stay FAQ-only because they do not reproduce copyrighted weeks.
+ */
+export function planHowToSchema(plan: TrainingPlan) {
+  if (plan.kind !== "full" || !plan.weeks?.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: `Follow the ${plan.name} schedule`,
+    description: plan.pageOverrides?.lede ?? plan.summary,
+    totalTime: `P${plan.durationWeeks}W`,
+    step: plan.weeks.map((week) => {
+      const sessions = week.days
+        .filter((day) => day.type !== "rest")
+        .map((day) => day.label)
+        .join("; ");
+      return {
+        "@type": "HowToStep",
+        position: week.week,
+        name: week.focus ? `Week ${week.week}: ${week.focus}` : `Week ${week.week}`,
+        text: sessions
+          ? `Week ${week.week} sessions: ${sessions}.`
+          : `Week ${week.week} of the ${plan.name} schedule.`,
+      };
+    }),
   };
 }
 
@@ -294,6 +346,26 @@ function customSections(plan: TrainingPlan, name: string): PlanIntentSection[] |
             link("/guides/how-to-choose-a-training-plan", "guide to choosing a training plan"),
             " walks through whether that starting mileage and five-day week fit.",
           ],
+          details: [
+            {
+              heading: "What is Pfitz 18/55?",
+              answer: [
+                "Pfitz 18/55 is Pete Pfitzinger's 18-week advanced marathon plan from Advanced Marathoning. It peaks at 55 miles (89 km) a week on five running days, with threshold work, midweek medium-long runs, and long runs up to 20 miles.",
+              ],
+            },
+            {
+              heading: "How does Pfitz 18/55 compare with Higdon Novice 1 or Hansons?",
+              answer: [
+                "Pfitz 18/55 starts higher (33 miles in week 1) and peaks at 55 miles on five days. ",
+                link("/plans/higdon-marathon-novice-1", "Hal Higdon Marathon Novice 1"),
+                " is a beginner plan peaking at 40 miles on four days. The ",
+                link("/plans/hansons-marathon-method", "Hansons Marathon Method"),
+                " uses six running days and caps the long run at 16 miles. See also ",
+                link("/compare/pfitz-18-55-vs-hansons", "Pfitz 18/55 vs Hansons"),
+                ".",
+              ],
+            },
+          ],
         },
         {
           id: "duration",
@@ -336,7 +408,21 @@ function customSections(plan: TrainingPlan, name: string): PlanIntentSection[] |
           id: "who",
           heading: `Who is the ${name} plan for?`,
           answer: [
-            "Hal Higdon Marathon Novice 1 is a beginner marathon plan. The listed starting point is being able to run 3–6 miles comfortably. It is listed for a first marathon, runners who want to finish rather than race a time, and people training four days a week.",
+            "Hal Higdon Marathon Novice 1 is a beginner plan for a first marathon. The listed starting point is being able to run 3–6 miles comfortably. It uses four running days a week with no speedwork, and it is listed for runners who want to finish rather than race a time.",
+          ],
+          details: [
+            {
+              heading: "What is Hal Higdon Marathon Novice 1?",
+              answer: [
+                "It is Hal Higdon's 18-week beginner marathon plan: four runs a week, weekly volume from 15 to 40 miles, no speedwork, and one 20-mile long run in Week 15. This page is a free overview with a link to the original schedule.",
+              ],
+            },
+            {
+              heading: "How many days a week is Hal Higdon Marathon Novice 1?",
+              answer: [
+                "Four running days a week, plus cross-training and two rest days in the outline. Listed training time is about 4–6 hours a week.",
+              ],
+            },
           ],
         },
         {
@@ -659,9 +745,9 @@ function faqs(plan: TrainingPlan): PlanFaq[] {
 function pfitzFaqs(plan: TrainingPlan): PlanFaq[] {
   return [
     {
-      question: "Is Pfitz 18/55 the same as the Pfitzinger 18/55 plan?",
+      question: "What is Pfitz 18/55?",
       answer: [
-        "Yes. On this page, Pfitz 18/55 and Pfitzinger 18/55 name the same 18-week marathon plan, peaking at 55 miles a week. The original source is ",
+        "Pfitz 18/55 is Pete Pfitzinger's advanced 18-week marathon plan from Advanced Marathoning. It peaks at 55 miles a week on five running days. On this page, Pfitz 18/55 and Pfitzinger 18/55 name the same plan. The original source is ",
         sourceLink(plan),
         ".",
       ],
@@ -714,6 +800,14 @@ function pfitzFaqs(plan: TrainingPlan): PlanFaq[] {
 function higdonFaqs(plan: TrainingPlan): PlanFaq[] {
   return [
     {
+      question: "What is Hal Higdon Marathon Novice 1?",
+      answer: [
+        "Hal Higdon Marathon Novice 1 is an 18-week beginner marathon plan for a first marathon: 4 runs a week, no speedwork, weekly volume from 15 to 40 miles, and one 20-mile long run in Week 15. This page is a free overview; the original schedule is at ",
+        sourceLink(plan),
+        ".",
+      ],
+    },
+    {
       question: "Is Hal Higdon Marathon Novice 1 for beginners?",
       answer: [
         "Yes. It is listed as a beginner marathon plan for a first marathon. The starting point is being able to run 3–6 miles comfortably, on 4 running days a week.",
@@ -738,14 +832,6 @@ function higdonFaqs(plan: TrainingPlan): PlanFaq[] {
       answer: [
         "This page covers the 18-week Marathon Novice 1 plan (peaking at 40 miles and a 20-mile long run in Week 15). If you want the 12-week 13.1-mile version, see the ",
         link("/plans/higdon-half-novice-1", "Hal Higdon Half Marathon Novice 1 overview"),
-        ".",
-      ],
-    },
-    {
-      question: "Where is the original Hal Higdon Marathon Novice 1 schedule?",
-      answer: [
-        "The week-by-week schedule is not reproduced here. The original plan is at ",
-        sourceLink(plan),
         ".",
       ],
     },
@@ -976,6 +1062,14 @@ function baseBuildingSections(): PlanIntentSection[] {
         "Base building in this plan is 4 weeks of easy running before a 5K or 10K plan: 4 days a week, with 3 easy runs and 1 low-impact cross-train day. Easy runs should let you talk in full sentences: the CDC talk test says a person doing moderate-intensity activity can talk but not sing, and a person doing vigorous activity cannot say more than a few words without pausing for breath. Read ",
         link("/guides/base-building-for-runners", "how to build an aerobic base"),
         " to choose the block, and use this page as the schedule.",
+      ],
+      details: [
+        {
+          heading: "Does this page include the full 4-week base building schedule?",
+          answer: [
+            "Yes. The full 4-week schedule is on this page in minutes: easy runs from 20 minutes up to a 40-minute easy run, plus one low-impact cross-train day each week. You can set a start date, print it, or download a calendar with no account.",
+          ],
+        },
       ],
     },
     {

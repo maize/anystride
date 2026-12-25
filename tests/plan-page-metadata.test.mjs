@@ -20,9 +20,9 @@ const expected = {
       "Free Couch to 5K plan: the full 9-week run/walk schedule, 3 days a week. Print it or download a calendar. No account needed. Builds to 30 minutes of running.",
   },
   "higdon-marathon-novice-1": {
-    title: "Hal Higdon Marathon Novice 1: Free 18-Week Overview",
+    title: "Hal Higdon Marathon Novice 1: Beginner Overview",
     description:
-      "Free overview of Hal Higdon Marathon Novice 1 for beginner marathon training: 18 weeks, 4 runs a week, long runs to 20 miles, and a link to the original plan.",
+      "Free beginner overview of Hal Higdon Marathon Novice 1: first marathon, 18 weeks, 4 runs a week, no speedwork, long run to 20 miles. Link to the original.",
   },
   "higdon-half-novice-1": {
     title: "Hal Higdon Half Marathon Novice 1: Free 12-Week Overview",
@@ -45,9 +45,9 @@ const expected = {
       "Hal Higdon 5K Intermediate overview: 8 weeks, 5 runs a week, peak 20 miles, with intervals and tempo runs. Who it suits, paces and when to start.",
   },
   "pfitzinger-18-55": {
-    title: "Pfitz 18/55 Plan (Pfitzinger): Free Overview",
+    title: "Pfitz 18/55 Marathon Plan: Free Overview",
     description:
-      "Free overview of Pfitz 18/55, the Pfitzinger marathon plan: 18 weeks, five running days, up to 55 miles a week. Starting requirements and a link to the book.",
+      "What is Pfitz 18/55? Pete Pfitzinger's advanced 18-week marathon plan peaking at 55 miles a week. Free overview: who it suits, five run days, book link.",
   },
   "hansons-marathon-method": {
     title: "Hansons Marathon Method: Free 18-Week Overview",
@@ -55,9 +55,9 @@ const expected = {
       "Free overview of the Hansons Marathon Method: 18 weeks, six runs a week, cumulative fatigue, and a 16-mile long-run cap. Also called the Hansons Method.",
   },
   "base-building-4-week": {
-    title: "4-Week Base Building Running Plan: Easy-Run Schedule",
+    title: "4-Week Base Building Running Plan: Free Schedule",
     description:
-      "A 4-week base building running plan: 4 days a week, 3 easy runs and one cross-train day, 20 to 40 minutes. Free schedule, no account needed.",
+      "Free 4-week base building running plan: 4 days a week of easy runs (20–40 min) plus cross-train before a 5K or 10K. Free schedule, no account needed.",
   },
 };
 

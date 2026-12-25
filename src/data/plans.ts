@@ -203,8 +203,8 @@ const baseBuilding: TrainingPlan = {
   pageOverrides: {
     heading: "4-Week Base Building Running Plan",
     lede:
-      "This is a 4-week base building running plan with 4 days a week: 3 easy runs and 1 low-impact cross-train day. It fits runners who can already jog 20 to 30 minutes and builds up to a 40-minute easy run.",
-    updated: "2026-12-02",
+      "This is a 4-week base building running plan with 4 days a week: 3 easy runs and 1 low-impact cross-train day. It fits runners who can already jog 20 to 30 minutes and builds to a 40-minute easy run.",
+    updated: "2026-12-25",
   },
   weeks: [
     {
