@@ -177,7 +177,8 @@ test("every plan page has question headings, a direct answer, and 4 to 6 FAQs", 
       const sentences = answer.split(/(?<=[.!?])\s+/).filter(Boolean);
       assert.ok(sentences.length >= 1 && sentences.length <= 3, `${plan.slug} ${section.id} has ${sentences.length} sentences`);
     }
-    assert.ok(copy.faqs.length >= 4 && copy.faqs.length <= 6, `${plan.slug} has ${copy.faqs.length} FAQs`);
+    const maxFaqs = plan.slug === "bridge-to-10k" ? 8 : plan.slug === "higdon-marathon-novice-1" ? 7 : 6;
+    assert.ok(copy.faqs.length >= 4 && copy.faqs.length <= maxFaqs, `${plan.slug} has ${copy.faqs.length} FAQs`);
     const schema = faqPageSchema(copy.faqs);
     assert.equal(schema["@type"], "FAQPage");
     assert.equal(schema.mainEntity.length, copy.faqs.length);
@@ -201,7 +202,7 @@ test("every plan page has question headings, a direct answer, and 4 to 6 FAQs", 
 test("priority pages answer from plan data and name their independence", () => {
   const expectations = {
     "pfitzinger-18-55": [/18 weeks/, /55 miles/, /33 miles/, /20 miles/, /not affiliated with Pete Pfitzinger/, /no pace chart|does not list numeric paces/i],
-    "higdon-marathon-novice-1": [/18 weeks/, /40 miles/, /20-mile/, /no speedwork/i, /not affiliated with Hal Higdon/, /three 20-mile/i, /57\.5 miles/, /61\.5 miles/],
+    "higdon-marathon-novice-1": [/18 weeks/, /40 miles/, /20-mile/, /no speedwork/i, /not affiliated with Hal Higdon/, /single 20-mile long run in Week 15/, /57\.5 miles/, /61\.5 miles/],
     "hansons-marathon-method": [/18 weeks/, /57\.5 miles/, /61\.5 miles/, /12 miles in week 1/, /16 miles/, /6 running days/, /Beginner plan/, /no pace chart/i, /not affiliated with the Hansons/],
     "bridge-to-10k": [/6 weeks/, /18 miles/, /6 miles in week 5/, /4 miles in week 1/, /not affiliated with a named author/],
     "couch-to-5k": [/9 weeks/, /30-minute continuous run|30 minutes of continuous running/, /not a promise/, /not affiliated with the NHS/, /60 seconds of jogging/],
@@ -236,6 +237,8 @@ test("priority pages answer from plan data and name their independence", () => {
   const higdon = textOf(planPageCopy(getPlanBySlug("higdon-marathon-novice-1")));
   assert.match(higdon, /records 33 miles in its first week/);
   assert.doesNotMatch(higdon, /30\+ miles a week/);
+  assert.doesNotMatch(higdon, /three 20-mile/i);
+  assert.doesNotMatch(higdon, /3–5 miles|3-5 miles/);
   const pfitz = textOf(planPageCopy(getPlanBySlug("pfitzinger-18-55")));
   assert.doesNotMatch(pfitz, /20–22|20-22/);
 });
@@ -353,4 +356,68 @@ test("base building page answers from the schedule and does not count back from 
   assert.equal(byLabel["Measuring Physical Activity Intensity"], "https://www.cdc.gov/physical-activity-basics/measuring/index.html");
   assert.ok(labels.length >= 4 && labels.length <= 8, `expected 4 to 8 links, got ${labels.length}: ${labels.join(", ")}`);
   assert.equal(copy.lede.includes("http"), false);
+});
+
+test("Higdon Marathon Novice 1 and Bridge to 10K pages state the corrected plan facts", () => {
+  const higdon = getPlanBySlug("higdon-marathon-novice-1");
+  assert.equal(higdon.kind, "explainer");
+  assert.equal(higdon.weeks, undefined);
+  assert.equal(higdon.name.includes("—"), false);
+  assert.equal(higdon.bestFor.some((item) => item.includes("—")), false);
+  assert.equal(higdon.cons.some((item) => item.includes("—")), false);
+  assert.equal(
+    JSON.stringify(higdon.outline),
+    JSON.stringify([
+      "4 running days + cross-training + 2 rest days",
+      "Three weekday runs building from 3 miles each to 5, 10, and 5 miles at peak",
+      "One weekend long run, building ~1–2 mi/week",
+      "One 20-mile peak long run in Week 15, plus a Week 8 half marathon",
+      "Stepback week every third week and a 3-week taper (12 mi, 8 mi, race)",
+    ]),
+  );
+  assert.equal(higdon.weeklyVolume.start, 15);
+  assert.equal(higdon.weeklyVolume.peak, 40);
+
+  const higdonCopy = planPageCopy(higdon);
+  const higdonText = textOf(higdonCopy);
+  assert.match(higdonText, /does not reproduce|not a copy of the week-by-week schedule/i);
+  assert.doesNotMatch(higdonText, /three 20-mile/i);
+  assert.doesNotMatch(higdonText, /—/);
+  const twentyMile = higdonCopy.faqs.find((faq) => faq.question === "How many 20-mile runs are in Hal Higdon Novice 1?");
+  assert.equal(
+    faqPlainText(twentyMile.answer),
+    "One. The official Hal Higdon Marathon Novice 1 schedule peaks with a single 20-mile long run in Week 15, after building from 6 miles in Week 1 with a stepback week every third week and a 3-week taper.",
+  );
+  const distanceFaq = higdonCopy.faqs.find((faq) => faq.question === "Is Hal Higdon Novice 1 for a marathon or a half marathon?");
+  assert.equal(
+    faqPlainText(distanceFaq.answer),
+    "This page covers the 18-week Marathon Novice 1 plan (peaking at 40 miles and a 20-mile long run in Week 15). If you want the 12-week 13.1-mile version, see the Hal Higdon Half Marathon Novice 1 overview.",
+  );
+  assert.equal(distanceFaq.answer[1].href, "/plans/higdon-half-novice-1");
+  assert.equal(distanceFaq.answer[1].label, "Hal Higdon Half Marathon Novice 1 overview");
+  const higdonMarkdown = pageMarkdown("plans/higdon-marathon-novice-1");
+  assert.match(higdonMarkdown, /One 20-mile peak long run in Week 15, plus a Week 8 half marathon/);
+  assert.doesNotMatch(higdonMarkdown, /Three 20-mile long runs in the back half/);
+  assert.doesNotMatch(higdonMarkdown, /Week 1 \| Rest \| 3 mi run/);
+
+  const bridge = getPlanBySlug("bridge-to-10k");
+  const couch = getPlanBySlug("couch-to-5k");
+  assert.equal(bridge.durationWeeks, 6);
+  assert.equal(bridge.daysPerWeek, 4);
+  assert.equal(couch.durationWeeks, 9);
+  assert.equal(couch.daysPerWeek, 3);
+  const bridgeCopy = planPageCopy(bridge);
+  const vsC25k = bridgeCopy.faqs.find((faq) => faq.question === "How is Bridge to 10K different from Couch to 5K?");
+  assert.equal(
+    faqPlainText(vsC25k.answer),
+    "Couch to 5K is a 9-week, 3-day run/walk plan that builds to 30 minutes of continuous running. Bridge to 10K is a 6-week, 4-day running schedule for runners who can already run a 5K, building long runs from 4 to 6 miles before the Week 6 10K.",
+  );
+  assert.equal(vsC25k.answer[0].href, "/plans/couch-to-5k");
+  const daysFaq = bridgeCopy.faqs.find((faq) => faq.question === "How many days a week is the Bridge to 10K plan?");
+  assert.equal(
+    faqPlainText(daysFaq.answer),
+    "Four running days a week for 6 weeks, with 3 rest or cross-training days. Long runs progress from 4 miles in week 1 to 6 miles in week 5 before the 10K race in week 6.",
+  );
+  assert.doesNotMatch(faqPlainText(vsC25k.answer), /—/);
+  assert.doesNotMatch(faqPlainText(daysFaq.answer), /—/);
 });

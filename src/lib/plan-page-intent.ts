@@ -343,14 +343,14 @@ function customSections(plan: TrainingPlan, name: string): PlanIntentSection[] |
           id: "duration",
           heading: `How long is the ${name} plan?`,
           answer: [
-            "Hal Higdon Marathon Novice 1 is 18 weeks, with 4 running days a week and about 4–6 hours of training. The outline also includes cross-training, two rest days, step-back weeks, and a 3-week taper.",
+            "Hal Higdon Marathon Novice 1 is 18 weeks, with 4 running days a week and about 4–6 hours of training. The outline also includes cross-training, two rest days, a stepback week every third week, and a 3-week taper.",
           ],
         },
         {
           id: "volume",
           heading: `How many miles a week does the ${name} plan peak at?`,
           answer: [
-            "The plan records weekly volume of 15 miles at the start and 40 miles at the peak. Weekday runs are described as 3–5 miles, and the long run builds to 20 miles.",
+            "The plan records weekly volume of 15 miles at the start and 40 miles at the peak. Three weekday runs build from 3 miles each to 5, 10, and 5 miles, and the long run peaks once at 20 miles in Week 15.",
           ],
         },
         {
@@ -584,7 +584,7 @@ function structureCopy(plan: TrainingPlan, questionName: string): { heading: str
       return {
         heading,
         answer: [
-          "This page is an overview, not a copy of the week-by-week schedule. The outline lists four running days, weekday runs of 3–5 miles, a weekend long run, three 20-mile long runs in the back half, step-back weeks, and a 3-week taper.",
+          "This page is an overview, not a copy of the week-by-week schedule. The outline lists four running days, three weekday runs building from 3 miles each to 5, 10, and 5 miles at peak, one 20-mile peak long run in Week 15, a Week 8 half marathon, a stepback week every third week, and a 3-week taper.",
         ],
       };
     case "hansons-marathon-method":
@@ -730,7 +730,15 @@ function higdonFaqs(plan: TrainingPlan): PlanFaq[] {
     {
       question: "How many 20-mile runs are in Hal Higdon Novice 1?",
       answer: [
-        "The outline lists three 20-mile long runs in the back half. The peak workout is a 20-mile long run.",
+        "One. The official Hal Higdon Marathon Novice 1 schedule peaks with a single 20-mile long run in Week 15, after building from 6 miles in Week 1 with a stepback week every third week and a 3-week taper.",
+      ],
+    },
+    {
+      question: "Is Hal Higdon Novice 1 for a marathon or a half marathon?",
+      answer: [
+        "This page covers the 18-week Marathon Novice 1 plan (peaking at 40 miles and a 20-mile long run in Week 15). If you want the 12-week 13.1-mile version, see the ",
+        link("/plans/higdon-half-novice-1", "Hal Higdon Half Marathon Novice 1 overview"),
+        ".",
       ],
     },
     {
@@ -845,6 +853,19 @@ function bridgeFaqs(plan: TrainingPlan): PlanFaq[] {
         "Runners who can comfortably run a 5K. If you are still using walk/run intervals, start with ",
         link("/plans/couch-to-5k", "Couch to 5K"),
         " instead.",
+      ],
+    },
+    {
+      question: "How is Bridge to 10K different from Couch to 5K?",
+      answer: [
+        link("/plans/couch-to-5k", "Couch to 5K"),
+        " is a 9-week, 3-day run/walk plan that builds to 30 minutes of continuous running. Bridge to 10K is a 6-week, 4-day running schedule for runners who can already run a 5K, building long runs from 4 to 6 miles before the Week 6 10K.",
+      ],
+    },
+    {
+      question: "How many days a week is the Bridge to 10K plan?",
+      answer: [
+        "Four running days a week for 6 weeks, with 3 rest or cross-training days. Long runs progress from 4 miles in week 1 to 6 miles in week 5 before the 10K race in week 6.",
       ],
     },
     {
