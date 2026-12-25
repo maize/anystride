@@ -166,7 +166,7 @@ export const EXPLAINER_PLANS: TrainingPlan[] = [
   },
   {
     slug: "higdon-marathon-novice-1",
-    name: "Hal Higdon — Marathon Novice 1",
+    name: "Hal Higdon Marathon Novice 1",
     distance: "marathon",
     level: "beginner",
     durationWeeks: 18,
@@ -180,7 +180,7 @@ export const EXPLAINER_PLANS: TrainingPlan[] = [
     bestFor: [
       "Your first marathon",
       "Runners who want to finish strong, not race",
-      "Busy people — only 4 runs/week",
+      "Busy people with only 4 runs a week",
     ],
     weeklyVolume: { start: 15, peak: 40 },
     source: {
@@ -192,14 +192,14 @@ export const EXPLAINER_PLANS: TrainingPlan[] = [
     kind: "explainer",
     outline: [
       "4 running days + cross-training + 2 rest days",
-      "Three shorter weekday runs (3–5 mi)",
+      "Three weekday runs building from 3 miles each to 5, 10, and 5 miles at peak",
       "One weekend long run, building ~1–2 mi/week",
-      "Three 20-mile long runs in the back half",
-      "Step-back weeks and a 3-week taper",
+      "One 20-mile peak long run in Week 15, plus a Week 8 half marathon",
+      "Stepback week every third week and a 3-week taper (12 mi, 8 mi, race)",
     ],
     pros: ["Realistic schedule, low injury risk", "Gets first-timers to the line"],
     cons: [
-      "No speedwork — not built for a time goal",
+      "No speedwork, so it is not built for a time goal",
       "Long runs are a big share of weekly volume",
     ],
   },
