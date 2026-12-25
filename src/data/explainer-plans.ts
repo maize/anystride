@@ -190,6 +190,9 @@ export const EXPLAINER_PLANS: TrainingPlan[] = [
     communityNote:
       "The default first-marathon recommendation across r/running and r/firstmarathon for decades. Only 4 runs/week makes it realistic for normal lives.",
     kind: "explainer",
+    pageOverrides: {
+      updated: "2026-12-25",
+    },
     outline: [
       "4 running days + cross-training + 2 rest days",
       "Three weekday runs building from 3 miles each to 5, 10, and 5 miles at peak",
@@ -229,6 +232,9 @@ export const EXPLAINER_PLANS: TrainingPlan[] = [
     communityNote:
       "The most-discussed serious marathon plan on r/AdvancedRunning. The signature midweek medium-long runs build enormous endurance — runners swear by the results, and by how demanding it is.",
     kind: "explainer",
+    pageOverrides: {
+      updated: "2026-12-25",
+    },
     outline: [
       "Five running days per week, peaking at 55 miles (89 km)",
       "Lactate-threshold (tempo) runs of 4–7 mi at ~15K–half effort",

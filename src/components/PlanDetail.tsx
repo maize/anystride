@@ -9,10 +9,13 @@ import { PlanStartExperiment } from "@/components/PlanStartExperiment";
 import { JsonLd } from "@/components/JsonLd";
 import {
   faqPageSchema,
+  planHowToSchema,
   planPageCopy,
   planPageFaqs,
+  planWebPageSchema,
   type TextPart,
 } from "@/lib/plan-page-intent";
+import { planPageMetadata } from "@/lib/plan-page-metadata";
 import { PLAN_START_BOOT_SCRIPT, planExperimentAlternatives, planExperimentEnabled } from "@/lib/plan-experiment";
 import { planStartCardEnabled } from "@/lib/plan-cta";
 
@@ -21,6 +24,8 @@ export async function PlanDetail({ params, basePath = "/plans" }: { params: Prom
   const plan = getPlanBySlug(slug);
   if (!plan) notFound();
   const copy = planPageCopy(plan);
+  const { description } = planPageMetadata(plan);
+  const howTo = planHowToSchema(plan);
 
   return (
     <div className={basePath === "/plans" ? "mx-auto max-w-5xl px-5 py-12" : ""}>
@@ -44,7 +49,9 @@ export async function PlanDetail({ params, basePath = "/plans" }: { params: Prom
           ],
         }}
       />
+      <JsonLd data={planWebPageSchema(plan, copy, description)} />
       <JsonLd data={faqPageSchema(planPageFaqs(copy))} />
+      {howTo ? <JsonLd data={howTo} /> : null}
       <Link
         href={basePath}
         className="text-sm font-medium text-muted-foreground hover:text-brand"
