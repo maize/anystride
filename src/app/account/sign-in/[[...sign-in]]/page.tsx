@@ -4,7 +4,7 @@ import { AccountSignIn } from "@/components/AccountSignIn";
 import { requireMarketplaceActor } from "@/lib/marketplace-auth";
 import { marketplaceEnabled, MarketplaceError } from "@/lib/marketplace-config";
 import { AccountUnavailable } from "@/components/AccountUnavailable";
-import { checkoutReturnPath } from "@/lib/account-return";
+import { checkoutReturnPath, isPublicPlanReturnPath } from "@/lib/account-return";
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ next?: string; as?: string }> }) {
   if (!marketplaceEnabled()) return <AccountUnavailable />;
@@ -16,7 +16,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   catch (error) { if (!(error instanceof MarketplaceError) || error.status !== 401) throw error; }
   const purchasing = next.startsWith("/account/checkout/");
   const invited = next === "/account/athletes";
-  if (actor) redirect(next === "/account" ? "/account" : `/account/runner${next === "/account/runner" ? "" : `?next=${encodeURIComponent(next)}`}`);
+  if (actor) redirect(isPublicPlanReturnPath(next) ? next : next === "/account" ? "/account" : `/account/runner${next === "/account/runner" ? "" : `?next=${encodeURIComponent(next)}`}`);
   return <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
     <section className="order-2 lg:order-1">
       <p className="mb-4 text-sm font-semibold text-brand">Runner account</p>

@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { PlanWeek } from "@/data/types";
+import { PlanAccountCta } from "@/components/PlanAccountCta";
 import { WeekTable } from "@/components/WeekTable";
 import { planActivationParameters } from "@/lib/plan-experiment";
 import {
@@ -30,6 +31,7 @@ interface PlanExperienceProps {
   };
   scheduleHeading: string;
   scheduleIntro: string;
+  showAccountCta?: boolean;
 }
 
 function formatDate(date: string) {
@@ -42,7 +44,7 @@ function formatDate(date: string) {
   }).format(parsed);
 }
 
-export function PlanExperience({ plan, scheduleHeading, scheduleIntro }: PlanExperienceProps) {
+export function PlanExperience({ plan, scheduleHeading, scheduleIntro, showAccountCta = false }: PlanExperienceProps) {
   const store = useMemo(() => getProgressStore(plan.slug), [plan.slug]);
   const progress = useSyncExternalStore(
     store.subscribe,
@@ -262,9 +264,10 @@ export function PlanExperience({ plan, scheduleHeading, scheduleIntro }: PlanExp
             >
               Print plan
             </button>
-            <p className="w-full pt-1 text-xs text-muted-foreground sm:ml-auto sm:w-auto sm:pt-0">
+            <p className="w-full pt-1 text-xs text-muted-foreground sm:w-auto sm:pt-0">
               Saved only in this browser. No account needed.
             </p>
+            {showAccountCta ? <PlanAccountCta slug={plan.slug} /> : null}
           </div>
         )}
       </section>
