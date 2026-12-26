@@ -15,9 +15,9 @@ const PLAN_PAGE_METADATA: Record<string, { title: string; description: string }>
       "Free Bridge to 10K plan with the full 6-week, 4-day schedule. Print it or download a calendar. No account needed. For runners who can already run a 5K.",
   },
   "couch-to-5k": {
-    title: "Couch to 5K: Free 9-Week Run/Walk Plan",
+    title: "Couch to 5K Walking Plan: Free 9-Week Schedule",
     description:
-      "Free Couch to 5K plan: the full 9-week run/walk schedule, 3 days a week. Print it or download a calendar. No account needed. Builds to 30 minutes of running.",
+      "Couch to 5K walking plan: 9 weeks, 3 days a week of run/walk steps. Print the full schedule or download a calendar. No account needed. Builds to 30 minutes.",
   },
   "higdon-marathon-novice-1": {
     title: "Hal Higdon Marathon Novice 1: Beginner Overview",
@@ -50,9 +50,9 @@ const PLAN_PAGE_METADATA: Record<string, { title: string; description: string }>
       "What is Pfitz 18/55? Pete Pfitzinger's advanced 18-week marathon plan peaking at 55 miles a week. Free overview: who it suits, five run days, book link.",
   },
   "hansons-marathon-method": {
-    title: "Hansons Marathon Method: Free 18-Week Overview",
+    title: "Hansons Marathon Method: Free Marathon Overview",
     description:
-      "Free overview of the Hansons Marathon Method: 18 weeks, six runs a week, cumulative fatigue, and a 16-mile long-run cap. Also called the Hansons Method.",
+      "What is the Hansons Marathon Method? Free overview: 18-week marathon plan, 6 runs a week, SOS workouts, cumulative fatigue, and a 16-mile long-run cap.",
   },
   "base-building-4-week": {
     title: "4-Week Base Building Running Plan: Free Schedule",

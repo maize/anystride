@@ -1,24 +1,40 @@
 {
   "couch-to-5k": {
     "metadata": {
-      "title": "Couch to 5K: Free 9-Week Run/Walk Plan",
-      "description": "Free Couch to 5K plan: the full 9-week run/walk schedule, 3 days a week. Print it or download a calendar. No account needed. Builds to 30 minutes of running."
+      "title": "Couch to 5K Walking Plan: Free 9-Week Schedule",
+      "description": "Couch to 5K walking plan: 9 weeks, 3 days a week of run/walk steps. Print the full schedule or download a calendar. No account needed. Builds to 30 minutes."
     },
     "heading": "Couch to 5K Plan",
     "summary": "A nine-week run/walk program that builds from short jogging intervals to 30 minutes of continuous running. Your distance in 30 minutes will depend on your pace.",
     "communityNote": "The default recommendation in r/C25K and r/running for brand-new runners. Builds the habit safely with walk/run intervals so you don't get injured ramping up too fast.",
     "peakWorkout": "30-min continuous run",
-    "markdown": "# Couch to 5K Plan\n\nCanonical: https://anystride.com/plans/couch-to-5k\n\nUpdated: 2026-11-23\n\nA nine-week run/walk program that builds from short jogging intervals to 30 minutes of continuous running. Your distance in 30 minutes will depend on your pace.\n\nAnystride is independent and is not affiliated with the NHS or Cool Running. The source named for this schedule is [NHS / Cool Running (community standard)](https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/).\n\n## Who is the Couch to 5K plan for?\n\nCouch to 5K is a beginner plan for new runners and people returning after a long break. The listed starting point is being able to walk briskly for 30 minutes. It builds running time with walk/run intervals and does not promise a set distance.\n\n- Brand-new runners starting from scratch\n- Returning after a long break\n- Anyone who wants a gentle, injury-safe on-ramp\n\n## How long is the Couch to 5K plan?\n\nCouch to 5K is 9 weeks, with 3 sessions a week and about 1.5–2 hours of training. Early walk/run sessions include a 5-minute brisk-walk warmup and a 5-minute walk cooldown.\n\n## How many miles a week does the Couch to 5K plan peak at?\n\nThe schedule is written in minutes, not miles. It builds to a 30-minute continuous run. The plan records weekly volume of 5 miles at the start and 10 miles at the peak, which is the figure used to match plans.\n\n## What paces should I run on the Couch to 5K plan?\n\nSessions are prescribed by time and effort, not by a pace chart. Keep the jogging easy enough to finish the interval. The [pace calculator](https://anystride.com/calculator) can estimate paces from a recent result once you have one.\n\n## When should I start the Couch to 5K plan for my race?\n\nThe plan is 9 weeks. If you have a date in mind, count back 9 weeks so week 9 lines up with it. Week 9 includes a session labeled 30 min / 5K; the distance covered still depends on pace.\n\n## What does the Couch to 5K week-by-week schedule include?\n\nThe schedule below is the full 9-week plan, from 60-second jogs in week 1 to 30-minute continuous runs in week 9. You can set a start date, print it, or download a calendar. No account is required.\n\n## Frequently asked questions\n\n### How many days a week is Couch to 5K?\n\nThree sessions a week for 9 weeks, with rest days between the sessions in this schedule. The recorded time is about 1.5–2 hours a week.\n\n### Will Couch to 5K get me to a 5K?\n\nThe plan builds to 30 minutes of continuous running. How far that takes you depends on your pace. Week 9 includes a session labeled 30 min / 5K, which is a time target on this page, not a promise that every runner covers 5 kilometers.\n\n### What is week 1 of Couch to 5K?\n\nWeek 1 repeats 60 seconds of jogging and 90 seconds of walking, eight times, on each of the three run days. The session note adds a 5-minute brisk-walk warmup and a 5-minute walk cooldown.\n\n### Do I need an account to use Couch to 5K?\n\nNo. You can follow, print, or download the calendar from this page without an account. A start date is saved only in this browser.\n\n### What should I do after Couch to 5K?\n\nIf you can jog 20–30 minutes, the [4-week base-building plan](https://anystride.com/plans/base-building-4-week) is listed for that starting point. If you can run a 5K comfortably, the [Bridge to 10K plan](https://anystride.com/plans/bridge-to-10k) is 6 weeks and adds a long run and a tempo. The [plan finder](https://anystride.com/#plan-finder) matches plans to your mileage, and [coaches who work with new runners](https://anystride.com/coaching/focus/beginners) are optional.\n\n### Is Anystride affiliated with the NHS Couch to 5K program?\n\nNo. Anystride is independent and is not affiliated with the NHS or Cool Running. The source named for this schedule is [NHS / Cool Running (community standard)](https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/).\n\n## Source\n\n[NHS / Cool Running (community standard)](https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/)\n",
+    "markdown": "# Couch to 5K Plan\n\nCanonical: https://anystride.com/plans/couch-to-5k\n\nUpdated: 2026-12-26\n\nA nine-week run/walk program that builds from short jogging intervals to 30 minutes of continuous running. Your distance in 30 minutes will depend on your pace.\n\nAnystride is independent and is not affiliated with the NHS or Cool Running. The source named for this schedule is [NHS / Cool Running (community standard)](https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/).\n\n## Who is the Couch to 5K plan for?\n\nCouch to 5K is a 9-week beginner plan with 3 sessions a week and 27 total workouts, using walk/run intervals that build to 30 minutes of continuous running. It is for new runners and people returning after a long break. The listed starting point is being able to walk briskly for 30 minutes.\n\n- Brand-new runners starting from scratch\n- Returning after a long break\n- Anyone who wants a gentle, injury-safe on-ramp\n\n## How long is the Couch to 5K plan?\n\nCouch to 5K takes 9 weeks, with 3 sessions per week and 27 total workouts, building to 30 minutes of continuous running. Early walk/run sessions include a 5-minute brisk-walk warmup and a 5-minute walk cooldown. Listed training time is about 1.5–2 hours a week.\n\n### How long does Couch to 5K take?\n\nCouch to 5K takes 9 weeks, with 3 sessions per week and 27 total workouts, building to 30 minutes of continuous running. The [Couch to 5K guide](https://anystride.com/guides/couch-to-5k-guide) explains the weekly structure, and [Bridge to 10K](https://anystride.com/plans/bridge-to-10k) is the next step after 5K if you can already run a 5K comfortably.\n\n### How do the walking and running intervals step down each week?\n\nRunning intervals get longer and walking breaks get shorter or fewer each week on this 9-week, 3-day schedule. Week 1 is 60 seconds of jogging and 90 seconds of walking, eight times. Week 5 adds a 20-minute continuous jog, and weeks 7 to 9 are continuous runs of 25, 28, and 30 minutes.\n\n## How many miles a week does the Couch to 5K plan peak at?\n\nThe 9-week schedule is written in minutes, not miles, and it builds to a 30-minute continuous run across 27 workouts. The plan records weekly volume of 5 miles at the start and 10 miles at the peak, which is the figure used to match plans.\n\n## What paces should I run on the Couch to 5K plan?\n\nThe 9-week, 3-day Couch to 5K plan prescribes sessions by time and effort, not by a pace chart. Keep the jogging easy enough to finish the interval. The [pace calculator](https://anystride.com/calculator) can estimate paces from a recent result once you have one.\n\n## When should I start the Couch to 5K plan for my race?\n\nCouch to 5K is 9 weeks with 3 sessions a week and 27 total workouts, building to 30 minutes of continuous running. Count back 9 weeks if you have a date in mind. Week 9 includes a session labeled 30 min / 5K; the distance covered still depends on pace.\n\n## What does the Couch to 5K week-by-week schedule include?\n\nThe schedule below is the full 9-week plan with 3 sessions a week and 27 total workouts, from 60-second jogs in week 1 to 30-minute continuous runs in week 9. You can set a start date, print it, or download a calendar. No account is required.\n\n## Frequently asked questions\n\n### How long does Couch to 5K take?\n\nCouch to 5K takes 9 weeks, with 3 sessions per week and 27 total workouts, building to 30 minutes of continuous running. The [Couch to 5K guide](https://anystride.com/guides/couch-to-5k-guide) explains the weekly structure, and [Bridge to 10K](https://anystride.com/plans/bridge-to-10k) is the next step after 5K if you can already run a 5K comfortably.\n\n### How do the walking and running intervals step down each week?\n\nRunning intervals get longer and walking breaks get shorter or fewer each week on this 9-week, 3-day schedule. Week 1 is 60 seconds of jogging and 90 seconds of walking, eight times. Week 2 is 90 seconds of jogging and 2 minutes of walking, six times. Week 3 repeats 90 seconds of jogging, 90 seconds of walking, 3 minutes of jogging, and 3 minutes of walking, twice. Week 4 uses 3, 5, 3, and 5 minute jogs with walks between them. Week 5 mixes longer jog-walk sets with a 20-minute continuous jog, week 6 mixes longer jog-walk sets with a 25-minute continuous jog, and weeks 7 to 9 are continuous runs of 25, 28, and 30 minutes.\n\n### How many days a week is Couch to 5K?\n\nThree sessions a week for 9 weeks, with 27 total workouts and rest days between the sessions in this schedule. The recorded time is about 1.5–2 hours a week.\n\n### Will Couch to 5K get me to a 5K?\n\nThe 9-week plan builds to 30 minutes of continuous running. How far that takes you depends on your pace. Week 9 includes a session labeled 30 min / 5K, which is a time target on this page, not a promise that every runner covers 5 kilometers.\n\n### What is week 1 of Couch to 5K?\n\nWeek 1 of this 9-week plan repeats 60 seconds of jogging and 90 seconds of walking, eight times, on each of the three run days. The session note adds a 5-minute brisk-walk warmup and a 5-minute walk cooldown.\n\n### Do I need an account to use Couch to 5K?\n\nNo. You can follow, print, or download the 9-week calendar from this page without an account. A start date is saved only in this browser.\n\n### What should I do after Couch to 5K?\n\nAfter the 9-week plan, if you can jog 20–30 minutes, the [4-week base-building plan](https://anystride.com/plans/base-building-4-week) is listed for that starting point. If you can run a 5K comfortably, the [Bridge to 10K plan](https://anystride.com/plans/bridge-to-10k) is the next step after 5K: 6 weeks that add a long run and a tempo. The [Couch to 5K guide](https://anystride.com/guides/couch-to-5k-guide) covers what to do next, and the [plan finder](https://anystride.com/#plan-finder) matches plans to your mileage. [coaches who work with new runners](https://anystride.com/coaching/focus/beginners) are optional.\n\n### Is Anystride affiliated with the NHS Couch to 5K program?\n\nNo. Anystride is independent and is not affiliated with the NHS or Cool Running. The source named for this 9-week schedule is [NHS / Cool Running (community standard)](https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/).\n\n## Source\n\n[NHS / Cool Running (community standard)](https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/)\n",
     "faqSchema": {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "How long does Couch to 5K take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Couch to 5K takes 9 weeks, with 3 sessions per week and 27 total workouts, building to 30 minutes of continuous running. The Couch to 5K guide explains the weekly structure, and Bridge to 10K is the next step after 5K if you can already run a 5K comfortably."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do the walking and running intervals step down each week?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Running intervals get longer and walking breaks get shorter or fewer each week on this 9-week, 3-day schedule. Week 1 is 60 seconds of jogging and 90 seconds of walking, eight times. Week 2 is 90 seconds of jogging and 2 minutes of walking, six times. Week 3 repeats 90 seconds of jogging, 90 seconds of walking, 3 minutes of jogging, and 3 minutes of walking, twice. Week 4 uses 3, 5, 3, and 5 minute jogs with walks between them. Week 5 mixes longer jog-walk sets with a 20-minute continuous jog, week 6 mixes longer jog-walk sets with a 25-minute continuous jog, and weeks 7 to 9 are continuous runs of 25, 28, and 30 minutes."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How many days a week is Couch to 5K?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Three sessions a week for 9 weeks, with rest days between the sessions in this schedule. The recorded time is about 1.5–2 hours a week."
+            "text": "Three sessions a week for 9 weeks, with 27 total workouts and rest days between the sessions in this schedule. The recorded time is about 1.5–2 hours a week."
           }
         },
         {
@@ -26,7 +42,7 @@
           "name": "Will Couch to 5K get me to a 5K?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The plan builds to 30 minutes of continuous running. How far that takes you depends on your pace. Week 9 includes a session labeled 30 min / 5K, which is a time target on this page, not a promise that every runner covers 5 kilometers."
+            "text": "The 9-week plan builds to 30 minutes of continuous running. How far that takes you depends on your pace. Week 9 includes a session labeled 30 min / 5K, which is a time target on this page, not a promise that every runner covers 5 kilometers."
           }
         },
         {
@@ -34,7 +50,7 @@
           "name": "What is week 1 of Couch to 5K?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Week 1 repeats 60 seconds of jogging and 90 seconds of walking, eight times, on each of the three run days. The session note adds a 5-minute brisk-walk warmup and a 5-minute walk cooldown."
+            "text": "Week 1 of this 9-week plan repeats 60 seconds of jogging and 90 seconds of walking, eight times, on each of the three run days. The session note adds a 5-minute brisk-walk warmup and a 5-minute walk cooldown."
           }
         },
         {
@@ -42,7 +58,7 @@
           "name": "Do I need an account to use Couch to 5K?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. You can follow, print, or download the calendar from this page without an account. A start date is saved only in this browser."
+            "text": "No. You can follow, print, or download the 9-week calendar from this page without an account. A start date is saved only in this browser."
           }
         },
         {
@@ -50,7 +66,7 @@
           "name": "What should I do after Couch to 5K?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If you can jog 20–30 minutes, the 4-week base-building plan is listed for that starting point. If you can run a 5K comfortably, the Bridge to 10K plan is 6 weeks and adds a long run and a tempo. The plan finder matches plans to your mileage, and coaches who work with new runners are optional."
+            "text": "After the 9-week plan, if you can jog 20–30 minutes, the 4-week base-building plan is listed for that starting point. If you can run a 5K comfortably, the Bridge to 10K plan is the next step after 5K: 6 weeks that add a long run and a tempo. The Couch to 5K guide covers what to do next, and the plan finder matches plans to your mileage. coaches who work with new runners are optional."
           }
         },
         {
@@ -58,7 +74,31 @@
           "name": "Is Anystride affiliated with the NHS Couch to 5K program?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Anystride is independent and is not affiliated with the NHS or Cool Running. The source named for this schedule is NHS / Cool Running (community standard)."
+            "text": "No. Anystride is independent and is not affiliated with the NHS or Cool Running. The source named for this 9-week schedule is NHS / Cool Running (community standard)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the Couch to 5K plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Couch to 5K takes 9 weeks, with 3 sessions per week and 27 total workouts, building to 30 minutes of continuous running. Early walk/run sessions include a 5-minute brisk-walk warmup and a 5-minute walk cooldown. Listed training time is about 1.5–2 hours a week."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does Couch to 5K take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Couch to 5K takes 9 weeks, with 3 sessions per week and 27 total workouts, building to 30 minutes of continuous running. The Couch to 5K guide explains the weekly structure, and Bridge to 10K is the next step after 5K if you can already run a 5K comfortably."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do the walking and running intervals step down each week?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Running intervals get longer and walking breaks get shorter or fewer each week on this 9-week, 3-day schedule. Week 1 is 60 seconds of jogging and 90 seconds of walking, eight times. Week 5 adds a 20-minute continuous jog, and weeks 7 to 9 are continuous runs of 25, 28, and 30 minutes."
           }
         }
       ]

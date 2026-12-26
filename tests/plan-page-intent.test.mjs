@@ -177,7 +177,11 @@ test("every plan page has question headings, a direct answer, and 4 to 6 FAQs", 
       const sentences = answer.split(/(?<=[.!?])\s+/).filter(Boolean);
       assert.ok(sentences.length >= 1 && sentences.length <= 3, `${plan.slug} ${section.id} has ${sentences.length} sentences`);
     }
-    const maxFaqs = plan.slug === "bridge-to-10k" ? 8 : plan.slug === "higdon-marathon-novice-1" ? 7 : 6;
+    const maxFaqs = plan.slug === "bridge-to-10k" || plan.slug === "couch-to-5k"
+      ? 8
+      : plan.slug === "higdon-marathon-novice-1" || plan.slug === "hansons-marathon-method"
+        ? 7
+        : 6;
     assert.ok(copy.faqs.length >= 4 && copy.faqs.length <= maxFaqs, `${plan.slug} has ${copy.faqs.length} FAQs`);
     const schema = faqPageSchema(copy.faqs);
     assert.equal(schema["@type"], "FAQPage");
@@ -252,11 +256,13 @@ test("FAQ links point at real internal pages or the plan source", () => {
     "/coaching/focus/half-marathon",
     "/coaching/focus/beginners",
     "/guides/how-to-choose-a-training-plan",
+    "/guides/couch-to-5k-guide",
     "/compare/pfitz-18-55-vs-hansons",
     ...plans.map((plan) => `/plans/${plan.slug}`),
     ...new Set(plans.map((plan) => `/training-plans/${plan.distance}`)),
   ]);
   assert.ok(getGuideBySlug("how-to-choose-a-training-plan"));
+  assert.ok(getGuideBySlug("couch-to-5k-guide"));
 
   for (const slug of priority) {
     const plan = getPlanBySlug(slug);
@@ -281,7 +287,7 @@ test("FAQ links point at real internal pages or the plan source", () => {
 });
 
 test("priority CTR pages expose WebPage schema and full schedules expose HowTo", () => {
-  for (const slug of ["pfitzinger-18-55", "higdon-marathon-novice-1", "base-building-4-week"]) {
+  for (const slug of ["pfitzinger-18-55", "higdon-marathon-novice-1", "base-building-4-week", "hansons-marathon-method", "couch-to-5k"]) {
     const plan = getPlanBySlug(slug);
     const copy = planPageCopy(plan);
     const meta = planPageMetadata(plan);
@@ -294,6 +300,12 @@ test("priority CTR pages expose WebPage schema and full schedules expose HowTo",
   }
   assert.equal(planHowToSchema(getPlanBySlug("pfitzinger-18-55")), null);
   assert.equal(planHowToSchema(getPlanBySlug("higdon-marathon-novice-1")), null);
+  assert.equal(planHowToSchema(getPlanBySlug("hansons-marathon-method")), null);
+  const couchHowTo = planHowToSchema(getPlanBySlug("couch-to-5k"));
+  assert.equal(couchHowTo["@type"], "HowTo");
+  assert.equal(couchHowTo.step.length, 9);
+  assert.match(couchHowTo.step[0].text, /60s jog/);
+  assert.match(couchHowTo.step[8].text, /30 min continuous jog/);
   const howTo = planHowToSchema(getPlanBySlug("base-building-4-week"));
   assert.equal(howTo["@type"], "HowTo");
   assert.equal(howTo.step.length, 4);
@@ -308,6 +320,23 @@ test("Pfitz and Higdon FAQ schema include definition answers for AEO", () => {
   assert.ok(higdon.some((faq) => faq.question === "What is Hal Higdon Marathon Novice 1?"));
   assert.ok(pfitz.some((faq) => faq.question === "How does Pfitz 18/55 compare with Higdon Novice 1 or Hansons?"));
   assert.ok(higdon.some((faq) => faq.question === "How many days a week is Hal Higdon Marathon Novice 1?"));
+});
+
+test("Hansons and Couch to 5K FAQ schema answer the searched questions", () => {
+  const hansons = planPageFaqs(planPageCopy(getPlanBySlug("hansons-marathon-method")));
+  const couch = planPageFaqs(planPageCopy(getPlanBySlug("couch-to-5k")));
+  assert.ok(hansons.some((faq) => faq.question === "What is the Hansons Marathon Method?"));
+  assert.ok(hansons.some((faq) => faq.question === "Why does the Hansons Marathon Method cap long runs at 16 miles?"));
+  assert.ok(hansons.some((faq) => faq.question === "How does Hansons compare to Pfitzinger 18/55?"));
+  assert.ok(couch.some((faq) => faq.question === "How long does Couch to 5K take?"));
+  assert.ok(couch.some((faq) => faq.question === "How do the walking and running intervals step down each week?"));
+  const hansonsCompare = hansons.find((faq) => faq.question === "How does Hansons compare to Pfitzinger 18/55?");
+  assert.equal(hansonsCompare.answer[1].href, "/plans/pfitzinger-18-55");
+  assert.equal(hansonsCompare.answer[3].href, "/compare/pfitz-18-55-vs-hansons");
+  const couchDuration = couch.find((faq) => faq.question === "How long does Couch to 5K take?");
+  assert.match(faqPlainText(couchDuration.answer), /9 weeks, with 3 sessions per week and 27 total workouts/);
+  assert.equal(couchDuration.answer[1].href, "/guides/couch-to-5k-guide");
+  assert.equal(couchDuration.answer[3].href, "/plans/bridge-to-10k");
 });
 
 test("base building page answers from the schedule and does not count back from race day", () => {

@@ -466,32 +466,50 @@ function customSections(plan: TrainingPlan, name: string): PlanIntentSection[] |
           id: "who",
           heading: `Who is the ${name} plan for?`,
           answer: [
-            "The Hansons Marathon Method is an intermediate marathon plan. Luke Humphrey suggests building to about 20 miles a week before the Beginner plan, which starts at 12 miles in week 1. It is listed for runners who improve with frequency, want a specific pace goal, and can run often instead of relying on a 20-mile long run.",
+            "The Hansons Marathon Method is an 18-week plan with 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap. Beginner uses 6 running days from week 6, and Advanced uses 6 every week. Luke Humphrey suggests about 20 miles a week first, and Beginner week 1 is 12 miles.",
+          ],
+          details: [
+            {
+              heading: "What is the Hansons Marathon Method?",
+              answer: [
+                "The Hansons Marathon Method is an 18-week marathon plan built on 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap. This page is a free overview with links to the free Beginner and Advanced schedules.",
+              ],
+            },
+            {
+              heading: "How does Hansons compare to Pfitzinger 18/55?",
+              answer: [
+                "Hansons is 18 weeks with 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap. ",
+                link("/plans/pfitzinger-18-55", "Pfitzinger 18/55"),
+                " is also 18 weeks, with five running days, 33 miles in week 1, a 55-mile peak, and long runs up to 20 miles. See ",
+                link("/compare/pfitz-18-55-vs-hansons", "Pfitz 18/55 vs Hansons"),
+                ".",
+              ],
+            },
           ],
         },
         {
           id: "first-marathon",
           heading: "Is the Hansons Marathon Method good for a first marathon?",
           answer: [
-            "It can be, if you already run regularly. Luke Humphrey, co-author of the Hansons method, says the Beginner plan is not for brand-new runners and suggests building to about 20 comfortable miles a week first. He says to add running days before volume over about four to six weeks, and that a typical Beginner plan runner has run about 15 to 30 miles a week.",
+            "It can work for a first marathon if you already run regularly on this 18-week plan with 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap. Luke Humphrey, co-author of the Hansons method, says the Beginner plan is not for brand-new runners and suggests building to about 20 comfortable miles a week first. He says to add running days before volume over about four to six weeks, and that a typical Beginner plan runner has run about 15 to 30 miles a week.",
           ],
           details: [
             {
               heading: "Is a 16-mile long run enough for a first marathon?",
               answer: [
-                "Both free Hansons plans cap the long run at 16 miles by design, and the free Beginner plan schedules three of them in weeks 11, 13, and 15. The method relies on six running days a week so the long run comes on tired legs (cumulative fatigue).",
+                "Both free Hansons plans cap the long run at 16 miles by design on this 18-week method with 6 running days, Something of Substance workouts, and cumulative fatigue. The free Beginner plan schedules three 16-mile runs in weeks 11, 13, and 15, with the long run done on tired legs.",
               ],
             },
             {
               heading: "How much time does the Hansons Marathon Method take each week?",
               answer: [
-                "The Beginner plan builds from 12 miles in week 1 to 24 miles in week 5 on four to five running days. From week 6 it runs six days (40 miles) and peaks at 57.5 miles in week 15; Advanced runs six days from week 1 (38 miles) to a 61.5-mile peak.",
+                "On this 18-week plan with 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap, Beginner builds from 12 miles in week 1 to 24 miles in week 5. From week 6 it runs six days (40 miles) and peaks at 57.5 miles in week 15; Advanced runs six days from week 1 (38 miles) to a 61.5-mile peak.",
               ],
             },
             {
               heading: "Do I need the Hansons book, or are the free plans enough?",
               answer: [
-                "Hansons Coaching Services publishes the free ",
+                "On this 18-week plan with 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap, Hansons Coaching Services publishes the free ",
                 link(
                   "https://s3.us-central-1.wasabisys.com/hansons/Beginner_Marathon_-_new.pdf",
                   "Beginner schedule",
@@ -528,14 +546,14 @@ function customSections(plan: TrainingPlan, name: string): PlanIntentSection[] |
           id: "duration",
           heading: `How long is the ${name} plan?`,
           answer: [
-            "The Hansons Marathon Method is 18 weeks, and listed training time is about 6-8 hours. The Beginner plan has 6 running days a week from week 6. The Advanced plan has 6 running days every week.",
+            "The Hansons Marathon Method is 18 weeks with 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap. Beginner uses 6 running days from week 6, and Advanced uses 6 every week. Listed training time is about 6-8 hours.",
           ],
         },
         {
           id: "volume",
           heading: `How many miles a week does the ${name} plan peak at?`,
           answer: [
-            "The free ",
+            "Both free Hansons plans cap the long run at 16 miles on this 18-week method with 6 running days, Something of Substance workouts, and cumulative fatigue. The free ",
             link(
               "https://s3.us-central-1.wasabisys.com/hansons/Beginner_Marathon_-_new.pdf",
               "Hansons Beginner plan",
@@ -545,14 +563,14 @@ function customSections(plan: TrainingPlan, name: string): PlanIntentSection[] |
               "https://s3.us-central-1.wasabisys.com/hansons/Advanced_Marathon_-_new.pdf",
               "Hansons Advanced plan",
             ),
-            " peaks at 61.5 miles, and its tempo runs rise from 6 miles to 10 miles. Both plans cap the long run at 16 miles.",
+            " peaks at 61.5 miles, and its tempo runs rise from 6 miles to 10 miles.",
           ],
         },
         {
           id: "paces",
           heading: `What paces should I run on the ${name} plan?`,
           answer: [
-            "Tempo runs are described at goal marathon pace. This page does not include a Hansons pace chart or other numeric pace tables. The ",
+            "Tempo Something of Substance workouts are at goal marathon pace on this 18-week plan with 6 running days, cumulative fatigue, and a 16-mile long-run cap. This page does not include a Hansons pace chart or other numeric pace tables. The ",
             link("/calculator", "pace calculator"),
             " estimates paces from a recent race result, and those estimates are not a Hansons chart.",
           ],
@@ -561,7 +579,7 @@ function customSections(plan: TrainingPlan, name: string): PlanIntentSection[] |
           id: "start",
           heading: `When should I start the ${name} plan for my race?`,
           answer: [
-            "Count back 18 weeks from marathon day to start week 1. This overview does not list a separate taper length. If six running days does not fit, compare ",
+            "Count back 18 weeks from marathon day to start week 1 of this plan with 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap. This overview does not list a separate taper length. If six running days does not fit, compare ",
             link("/training-plans/marathon", "other marathon plans"),
             " or use the ",
             link("/#plan-finder", "plan finder"),
@@ -617,28 +635,46 @@ function customSections(plan: TrainingPlan, name: string): PlanIntentSection[] |
           id: "who",
           heading: `Who is the ${name} plan for?`,
           answer: [
-            "Couch to 5K is a beginner plan for new runners and people returning after a long break. The listed starting point is being able to walk briskly for 30 minutes. It builds running time with walk/run intervals and does not promise a set distance.",
+            "Couch to 5K is a 9-week beginner plan with 3 sessions a week and 27 total workouts, using walk/run intervals that build to 30 minutes of continuous running. It is for new runners and people returning after a long break. The listed starting point is being able to walk briskly for 30 minutes.",
           ],
         },
         {
           id: "duration",
           heading: `How long is the ${name} plan?`,
           answer: [
-            "Couch to 5K is 9 weeks, with 3 sessions a week and about 1.5–2 hours of training. Early walk/run sessions include a 5-minute brisk-walk warmup and a 5-minute walk cooldown.",
+            "Couch to 5K takes 9 weeks, with 3 sessions per week and 27 total workouts, building to 30 minutes of continuous running. Early walk/run sessions include a 5-minute brisk-walk warmup and a 5-minute walk cooldown. Listed training time is about 1.5–2 hours a week.",
+          ],
+          details: [
+            {
+              heading: "How long does Couch to 5K take?",
+              answer: [
+                "Couch to 5K takes 9 weeks, with 3 sessions per week and 27 total workouts, building to 30 minutes of continuous running. The ",
+                link("/guides/couch-to-5k-guide", "Couch to 5K guide"),
+                " explains the weekly structure, and ",
+                link("/plans/bridge-to-10k", "Bridge to 10K"),
+                " is the next step after 5K if you can already run a 5K comfortably.",
+              ],
+            },
+            {
+              heading: "How do the walking and running intervals step down each week?",
+              answer: [
+                "Running intervals get longer and walking breaks get shorter or fewer each week on this 9-week, 3-day schedule. Week 1 is 60 seconds of jogging and 90 seconds of walking, eight times. Week 5 adds a 20-minute continuous jog, and weeks 7 to 9 are continuous runs of 25, 28, and 30 minutes.",
+              ],
+            },
           ],
         },
         {
           id: "volume",
           heading: `How many miles a week does the ${name} plan peak at?`,
           answer: [
-            "The schedule is written in minutes, not miles. It builds to a 30-minute continuous run. The plan records weekly volume of 5 miles at the start and 10 miles at the peak, which is the figure used to match plans.",
+            "The 9-week schedule is written in minutes, not miles, and it builds to a 30-minute continuous run across 27 workouts. The plan records weekly volume of 5 miles at the start and 10 miles at the peak, which is the figure used to match plans.",
           ],
         },
         {
           id: "paces",
           heading: `What paces should I run on the ${name} plan?`,
           answer: [
-            "Sessions are prescribed by time and effort, not by a pace chart. Keep the jogging easy enough to finish the interval. The ",
+            "The 9-week, 3-day Couch to 5K plan prescribes sessions by time and effort, not by a pace chart. Keep the jogging easy enough to finish the interval. The ",
             link("/calculator", "pace calculator"),
             " can estimate paces from a recent result once you have one.",
           ],
@@ -647,7 +683,7 @@ function customSections(plan: TrainingPlan, name: string): PlanIntentSection[] |
           id: "start",
           heading: `When should I start the ${name} plan for my race?`,
           answer: [
-            "The plan is 9 weeks. If you have a date in mind, count back 9 weeks so week 9 lines up with it. Week 9 includes a session labeled 30 min / 5K; the distance covered still depends on pace.",
+            "Couch to 5K is 9 weeks with 3 sessions a week and 27 total workouts, building to 30 minutes of continuous running. Count back 9 weeks if you have a date in mind. Week 9 includes a session labeled 30 min / 5K; the distance covered still depends on pace.",
           ],
         },
       ];
@@ -677,7 +713,7 @@ function structureCopy(plan: TrainingPlan, questionName: string): { heading: str
       return {
         heading,
         answer: [
-          "This page summarizes the method and does not reproduce a week-by-week schedule. The outline lists speed, strength, tempo, and long-run days, cumulative fatigue, and a 16-mile long-run cap. Beginner tempo runs are 5 miles in week 6 and reach 9 miles by week 12, and Advanced tempo runs rise from 6 miles to 10 miles.",
+          "This page summarizes the 18-week method and does not reproduce a week-by-week schedule. The outline lists 6 running days, Something of Substance days for speed, strength, tempo, and long runs, cumulative fatigue, and a 16-mile long-run cap. Beginner tempo runs are 5 miles in week 6 and reach 9 miles by week 12, and Advanced tempo runs rise from 6 miles to 10 miles.",
         ],
       };
     default:
@@ -705,7 +741,7 @@ function scheduleCopy(plan: TrainingPlan, questionName: string): { heading: stri
       return {
         heading,
         intro:
-          "The schedule below is the full 9-week plan, from 60-second jogs in week 1 to 30-minute continuous runs in week 9. You can set a start date, print it, or download a calendar. No account is required.",
+          "The schedule below is the full 9-week plan with 3 sessions a week and 27 total workouts, from 60-second jogs in week 1 to 30-minute continuous runs in week 9. You can set a start date, print it, or download a calendar. No account is required.",
       };
     case "base-building-4-week":
       return {
@@ -871,21 +907,31 @@ function higdonFaqs(plan: TrainingPlan): PlanFaq[] {
 function hansonsFaqs(plan: TrainingPlan): PlanFaq[] {
   return [
     {
-      question: "Why does the Hansons Marathon Method cap the long run at 16 miles?",
+      question: "Why does the Hansons Marathon Method cap long runs at 16 miles?",
       answer: [
-        "The long run is capped at 16 miles by design. The page describes cumulative fatigue from six runs a week, with the long run done on tired legs, instead of one longer long run.",
+        "The Hansons Marathon Method caps the long run at 16 miles by design on this 18-week plan. It uses 6 running days, Something of Substance workouts, and cumulative fatigue, so the long run is done on tired legs instead of one longer long run.",
+      ],
+    },
+    {
+      question: "How does Hansons compare to Pfitzinger 18/55?",
+      answer: [
+        "Hansons is 18 weeks with 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap. ",
+        link("/plans/pfitzinger-18-55", "Pfitzinger 18/55"),
+        " is also 18 weeks, with five running days, 33 miles in week 1, a 55-mile peak, and long runs up to 20 miles. See ",
+        link("/compare/pfitz-18-55-vs-hansons", "Pfitz 18/55 vs Hansons"),
+        ".",
       ],
     },
     {
       question: "How many days a week is the Hansons Marathon Method?",
       answer: [
-        "The Beginner plan has 6 running days a week from week 6. The Advanced plan has 6 running days every week. Listed training time is about 6-8 hours, and the outline lists speed, strength, tempo, and long-run days.",
+        "The Hansons Marathon Method uses 6 running days a week from week 6 on the Beginner plan and every week on the Advanced plan. The 18-week outline lists Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap. Listed training time is about 6-8 hours.",
       ],
     },
     {
       question: "Does this page include a Hansons Marathon Method pace chart?",
       answer: [
-        "No. This overview has no pace chart. Beginner tempos at goal marathon pace are 5 miles in week 6 and reach 9 miles by week 12, and Advanced tempos rise from 6 miles to 10 miles. The ",
+        "No. This 18-week Hansons plan with 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap has no pace chart. Beginner tempos at goal marathon pace are 5 miles in week 6 and reach 9 miles by week 12, and Advanced tempos rise from 6 miles to 10 miles. The ",
         link("/calculator", "pace calculator"),
         " estimates paces from a recent race result, and it is not a Hansons chart.",
       ],
@@ -893,7 +939,7 @@ function hansonsFaqs(plan: TrainingPlan): PlanFaq[] {
     {
       question: "What mileage do I need to start the Hansons Marathon Method?",
       answer: [
-        "Luke Humphrey suggests building to about 20 miles a week before the Beginner plan. The free ",
+        "On this 18-week plan with 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap, Luke Humphrey suggests about 20 miles a week first. The free ",
         link(
           "https://s3.us-central-1.wasabisys.com/hansons/Beginner_Marathon_-_new.pdf",
           "Hansons Beginner plan",
@@ -915,7 +961,7 @@ function hansonsFaqs(plan: TrainingPlan): PlanFaq[] {
     {
       question: "Where is the original Hansons Marathon Method?",
       answer: [
-        "This page is a summary, not the full schedule. The source linked here is ",
+        "This page summarizes the 18-week Hansons plan with 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap. It is not the full schedule. The source linked here is ",
         sourceLink(plan),
         ".",
       ],
@@ -923,7 +969,7 @@ function hansonsFaqs(plan: TrainingPlan): PlanFaq[] {
     {
       question: "Is Anystride affiliated with the Hansons?",
       answer: [
-        "No. Anystride is independent and is not affiliated with the Hansons or Luke Humphrey Running. See ",
+        "No. Anystride is independent and is not affiliated with the Hansons or Luke Humphrey Running. This 18-week overview covers 6 running days, Something of Substance workouts, cumulative fatigue, and a 16-mile long-run cap. See ",
         coachLink(plan),
         " if you want coaching, which is separate from this plan.",
       ],
@@ -1000,39 +1046,57 @@ function bridgeFaqs(plan: TrainingPlan): PlanFaq[] {
 function couchFaqs(plan: TrainingPlan): PlanFaq[] {
   return [
     {
+      question: "How long does Couch to 5K take?",
+      answer: [
+        "Couch to 5K takes 9 weeks, with 3 sessions per week and 27 total workouts, building to 30 minutes of continuous running. The ",
+        link("/guides/couch-to-5k-guide", "Couch to 5K guide"),
+        " explains the weekly structure, and ",
+        link("/plans/bridge-to-10k", "Bridge to 10K"),
+        " is the next step after 5K if you can already run a 5K comfortably.",
+      ],
+    },
+    {
+      question: "How do the walking and running intervals step down each week?",
+      answer: [
+        "Running intervals get longer and walking breaks get shorter or fewer each week on this 9-week, 3-day schedule. Week 1 is 60 seconds of jogging and 90 seconds of walking, eight times. Week 2 is 90 seconds of jogging and 2 minutes of walking, six times. Week 3 repeats 90 seconds of jogging, 90 seconds of walking, 3 minutes of jogging, and 3 minutes of walking, twice. Week 4 uses 3, 5, 3, and 5 minute jogs with walks between them. Week 5 mixes longer jog-walk sets with a 20-minute continuous jog, week 6 mixes longer jog-walk sets with a 25-minute continuous jog, and weeks 7 to 9 are continuous runs of 25, 28, and 30 minutes.",
+      ],
+    },
+    {
       question: "How many days a week is Couch to 5K?",
       answer: [
-        "Three sessions a week for 9 weeks, with rest days between the sessions in this schedule. The recorded time is about 1.5–2 hours a week.",
+        "Three sessions a week for 9 weeks, with 27 total workouts and rest days between the sessions in this schedule. The recorded time is about 1.5–2 hours a week.",
       ],
     },
     {
       question: "Will Couch to 5K get me to a 5K?",
       answer: [
-        "The plan builds to 30 minutes of continuous running. How far that takes you depends on your pace. Week 9 includes a session labeled 30 min / 5K, which is a time target on this page, not a promise that every runner covers 5 kilometers.",
+        "The 9-week plan builds to 30 minutes of continuous running. How far that takes you depends on your pace. Week 9 includes a session labeled 30 min / 5K, which is a time target on this page, not a promise that every runner covers 5 kilometers.",
       ],
     },
     {
       question: "What is week 1 of Couch to 5K?",
       answer: [
-        "Week 1 repeats 60 seconds of jogging and 90 seconds of walking, eight times, on each of the three run days. The session note adds a 5-minute brisk-walk warmup and a 5-minute walk cooldown.",
+        "Week 1 of this 9-week plan repeats 60 seconds of jogging and 90 seconds of walking, eight times, on each of the three run days. The session note adds a 5-minute brisk-walk warmup and a 5-minute walk cooldown.",
       ],
     },
     {
       question: "Do I need an account to use Couch to 5K?",
       answer: [
-        "No. You can follow, print, or download the calendar from this page without an account. A start date is saved only in this browser.",
+        "No. You can follow, print, or download the 9-week calendar from this page without an account. A start date is saved only in this browser.",
       ],
     },
     {
       question: "What should I do after Couch to 5K?",
       answer: [
-        "If you can jog 20–30 minutes, the ",
+        "After the 9-week plan, if you can jog 20–30 minutes, the ",
         link("/plans/base-building-4-week", "4-week base-building plan"),
         " is listed for that starting point. If you can run a 5K comfortably, the ",
         link("/plans/bridge-to-10k", "Bridge to 10K plan"),
-        " is 6 weeks and adds a long run and a tempo. The ",
+        " is the next step after 5K: 6 weeks that add a long run and a tempo. The ",
+        link("/guides/couch-to-5k-guide", "Couch to 5K guide"),
+        " covers what to do next, and the ",
         link("/#plan-finder", "plan finder"),
-        " matches plans to your mileage, and ",
+        " matches plans to your mileage. ",
         coachLink(plan),
         " are optional.",
       ],
@@ -1040,7 +1104,7 @@ function couchFaqs(plan: TrainingPlan): PlanFaq[] {
     {
       question: "Is Anystride affiliated with the NHS Couch to 5K program?",
       answer: [
-        "No. Anystride is independent and is not affiliated with the NHS or Cool Running. The source named for this schedule is ",
+        "No. Anystride is independent and is not affiliated with the NHS or Cool Running. The source named for this 9-week schedule is ",
         sourceLink(plan),
         ".",
       ],
