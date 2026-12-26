@@ -52,6 +52,9 @@ const c25k: TrainingPlan = {
   },
   communityNote:
     "The default recommendation in r/C25K and r/running for brand-new runners. Builds the habit safely with walk/run intervals so you don't get injured ramping up too fast.",
+  pageOverrides: {
+    updated: "2026-12-26",
+  },
   weeks: [
     {
       week: 1,
@@ -111,7 +114,7 @@ const c25k: TrainingPlan = {
         rest,
         walkRun("8 min jog, 5 min walk, 8 min jog"),
         rest,
-        easy("20 min continuous jog", "No walking breaks — keep it slow and steady."),
+        easy("20 min continuous jog", "No walking breaks. Keep it slow and steady."),
         rest,
         rest,
       ],
@@ -161,7 +164,7 @@ const c25k: TrainingPlan = {
         rest,
         easy("30 min continuous jog"),
         rest,
-        { type: "race", label: "30 min / 5K", note: "You did it — run your 5K!" },
+        { type: "race", label: "30 min / 5K", note: "You did it. Run your 5K." },
         rest,
         rest,
       ],

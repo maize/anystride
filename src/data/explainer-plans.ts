@@ -272,12 +272,15 @@ export const EXPLAINER_PLANS: TrainingPlan[] = [
     ],
     weeklyVolume: { start: 12, peak: 57.5 },
     source: {
-      name: "Hansons Marathon Method — Luke Humphrey Running",
+      name: "Hansons Marathon Method, Luke Humphrey Running",
       url: "https://lukehumphreyrunning.com/",
     },
     communityNote:
       "A Reddit favorite and lightning rod: the 16-mile long-run cap is famous (and controversial). The idea is that running tired all week simulates the marathon's final miles better than one long run does.",
     kind: "explainer",
+    pageOverrides: {
+      updated: "2026-12-26",
+    },
     outline: [
       "6 running days a week from week 6 on the Beginner plan, and every week on the Advanced plan",
       "'Something of Substance' days: speed, strength, tempo, long",
