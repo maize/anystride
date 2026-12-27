@@ -672,6 +672,114 @@ test("Amos Kipruto and Emmanuel Wanyonyi pages use the verified bio facts, perso
   assert.doesNotMatch(`${wanyonyiMeta.title} ${wanyonyiMeta.description}`, /1000m PB 2:11\.83/);
 });
 
+test("Gabriel Geay, Sabastian Sawe, and Jirata Dinki pages use the verified bio facts, personal bests, and honors", () => {
+  const geay = racer("gabriel-geay");
+  assert.equal(geay.born, "1996-09-10");
+  assert.equal(geay.hometown, undefined);
+  assert.deepEqual([...geay.events], ["Marathon", "Half Marathon", "10K", "5000m"]);
+  assert.deepEqual(
+    Array.from(geay.prs, (pr) => `${pr.event} ${pr.time}`),
+    [
+      "Marathon 2:03:00",
+      "Half Marathon 59:18",
+      "10K 27:49",
+      "10,000m 28:04.98",
+      "5000m 13:20.35",
+    ],
+  );
+  assert.deepEqual([...geay.honors], [
+    "Valencia Marathon runner-up (2022, 2:03:00 NR)",
+    "Boston Marathon runner-up (2023, 2:06:04)",
+    "Berlin Marathon 3rd place (2026, 2:03:59)",
+  ]);
+  assert.equal(
+    geay.links?.worldAthletics,
+    "https://worldathletics.org/athletes/tanzania/gabriel-gerald-geay-14677692",
+  );
+  assert.doesNotMatch(geay.prs.map((pr) => pr.time).join(" "), /2:03:59|27:43/);
+  assert.doesNotMatch(geay.honors.join(" "), /—|PB/);
+
+  const geayFact = bornQuickFact(geay.born, ageFromBorn(geay.born));
+  assert.equal(geayFact?.label, "Age");
+  assert.match(geayFact?.value ?? "", /^\d+ \(born 1996\)$/);
+
+  const geayMeta = racerSearchMetadata(geay);
+  assert.equal(geayMeta.title, "Gabriel Geay: Marathon PB 2:03:00, Born 1996");
+  assert.match(
+    geayMeta.description,
+    /^Tanzania marathoner Gabriel Geay \(age \d+, born 1996\): Marathon PB 2:03:00\. Personal bests and career highlights\./,
+  );
+  assert.doesNotMatch(`${geayMeta.title} ${geayMeta.description}`, /2:03:59/);
+
+  const sawe = racer("sabastian-sawe");
+  assert.equal(sawe.born, "1995-03-16");
+  assert.equal(sawe.hometown, "Barsombe, Uasin Gishu County, Kenya");
+  assert.deepEqual([...sawe.events], ["Marathon", "Half Marathon", "10K"]);
+  assert.deepEqual(
+    Array.from(sawe.prs, (pr) => `${pr.event} ${pr.time}`),
+    [
+      "Marathon 1:59:30",
+      "Half Marathon 58:05",
+      "10K 26:49",
+      "10,000m 27:09.46",
+      "5000m 13:42.28",
+    ],
+  );
+  assert.deepEqual([...sawe.honors], [
+    "Marathon world record: 1:59:30 (London 2026)",
+    "First man to run a marathon under two hours in a record-eligible race",
+    "London Marathon champion (2025, 2:02:27; 2026, 1:59:30)",
+    "Berlin Marathon champion (2025, 2:02:16)",
+    "Valencia Marathon champion on debut (2024, 2:02:05)",
+    "World Athletics Road Running Championships half marathon champion (Riga 2023, 59:10)",
+  ]);
+  assert.equal(
+    sawe.links?.worldAthletics,
+    "https://worldathletics.org/athletes/kenya/sabastian-kimaru-sawe-14833335",
+  );
+  assert.doesNotMatch(sawe.prs.map((pr) => pr.time).join(" "), /58:02|58:24/);
+  assert.doesNotMatch(sawe.honors.join(" "), /—/);
+
+  const saweFact = bornQuickFact(sawe.born, ageFromBorn(sawe.born));
+  assert.equal(saweFact?.label, "Age");
+  assert.match(saweFact?.value ?? "", /^\d+ \(born 1995\)$/);
+
+  const saweMeta = racerSearchMetadata(sawe);
+  assert.equal(saweMeta.title, "Sabastian Sawe: Marathon PB 1:59:30, Born 1995");
+  assert.match(
+    saweMeta.description,
+    /^Kenya marathoner Sabastian Sawe \(age \d+, born 1995\): Marathon PB 1:59:30\. Personal bests and career highlights\./,
+  );
+
+  const dinki = racer("jirata-dinki");
+  assert.equal(dinki.born, "2002");
+  assert.equal(dinki.hometown, undefined);
+  assert.deepEqual([...dinki.events], ["Marathon", "Half Marathon", "5000m"]);
+  assert.deepEqual(
+    Array.from(dinki.prs, (pr) => `${pr.event} ${pr.time}`),
+    ["Marathon 2:05:26", "Half Marathon 59:57", "5000m 14:21.04"],
+  );
+  assert.deepEqual([...dinki.honors], [
+    "Frankfurt Marathon champion (2026, 2:05:26)",
+  ]);
+  assert.equal(
+    dinki.links?.worldAthletics,
+    "https://worldathletics.org/athletes/ethiopia/jirata-dinki-14843618",
+  );
+  assert.doesNotMatch(dinki.honors.join(" "), /—/);
+
+  const dinkiFact = bornQuickFact(dinki.born, ageFromBorn(dinki.born));
+  assert.equal(dinkiFact?.label, "Age");
+  assert.match(dinkiFact?.value ?? "", /^\d+ \(born 2002\)$/);
+
+  const dinkiMeta = racerSearchMetadata(dinki);
+  assert.equal(dinkiMeta.title, "Jirata Dinki: Marathon PB 2:05:26, Born 2002");
+  assert.match(
+    dinkiMeta.description,
+    /^Ethiopia marathoner Jirata Dinki \(age \d+, born 2002\): Marathon PB 2:05:26\. Personal bests and career highlights\./,
+  );
+});
+
 test("each racer event maps to existing plan routes only", () => {
   const seen = new Set(getAllRacers().flatMap((athlete) => athlete.events));
   assert.deepEqual([...seen].filter((event) => !(event in EXPECTED_LINKS)), []);
