@@ -1,7 +1,13 @@
+import type { FieldEntry, Race } from "@/data/races";
 import type { Racer } from "@/data/racers";
 import { DISTANCE_LABELS, type Distance } from "@/data/types";
 import { getAllPlans } from "@/lib/plans";
-import { ageFromBorn, racesForRacer } from "@/lib/races";
+import {
+  ageFromBorn,
+  getRaceStatus,
+  racesForRacer,
+  type RaceStatus,
+} from "@/lib/races";
 
 /**
  * Search titles are the `%s` in the root layout template `%s · anystride`.
@@ -12,6 +18,15 @@ export const RACER_DESCRIPTION_LIMIT = 155;
 
 export const PLAN_FINDER_HREF = "/#plan-finder";
 export const COACH_DIRECTORY_HREF = "/coaches";
+
+export type RacerFaq = { question: string; answer: string };
+
+export type RacerResult = {
+  race: Race;
+  entry: FieldEntry;
+  year: string;
+  raceLabel: string;
+};
 
 /** Year from "YYYY" or "YYYY-MM-DD". Undefined when the field is missing or not a year. */
 export function birthYearFromBorn(born: string | undefined): string | undefined {
@@ -44,18 +59,115 @@ export function bornHeaderSuffix(born: string | undefined, age: number | undefin
   return ` · ${fact.value}`;
 }
 
+/** Short race label for snippets: drop trailing year and common prefixes. */
+export function shortRaceLabel(race: Pick<Race, "name">): string {
+  return race.name
+    .replace(/\s+20\d{2}\b/g, "")
+    .replace(/^TCS\s+/i, "")
+    .replace(/^World Athletics\s+/i, "")
+    .replace(/\bAthletics\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function ordinalPlace(place: number): string {
+  const mod100 = place % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${place}th`;
+  switch (place % 10) {
+    case 1:
+      return `${place}st`;
+    case 2:
+      return `${place}nd`;
+    case 3:
+      return `${place}rd`;
+    default:
+      return `${place}th`;
+  }
+}
+
+function fieldEntryForRacer(race: Race, slug: string): FieldEntry | undefined {
+  return [...(race.men ?? []), ...(race.women ?? [])].find((entry) => entry.racer === slug);
+}
+
+/** Most recent completed race with published place for this athlete. */
+export function latestVerifiedResult(
+  slug: string,
+  now: Date = new Date(),
+): RacerResult | undefined {
+  for (const race of racesForRacer(slug)) {
+    if (getRaceStatus(race, now) !== "completed") continue;
+    if (race.coverage !== "results") continue;
+    const entry = fieldEntryForRacer(race, slug);
+    if (entry?.place == null) continue;
+    return {
+      race,
+      entry,
+      year: race.date.slice(0, 4),
+      raceLabel: shortRaceLabel(race),
+    };
+  }
+  return undefined;
+}
+
+/** Upcoming or live races where the athlete is listed in the field. */
+export function upcomingRacesForRacer(slug: string, now: Date = new Date()): Race[] {
+  return racesForRacer(slug).filter((race) => {
+    const status: RaceStatus = getRaceStatus(race, now);
+    return status === "upcoming" || status === "live";
+  });
+}
+
+function resultClause(result: RacerResult): string {
+  const { entry, raceLabel, year } = result;
+  const place = entry.place!;
+  const time = entry.time ? ` in ${entry.time}` : "";
+  if (place === 1) return `Won ${raceLabel} ${year}${time}`;
+  return `${ordinalPlace(place)} at ${raceLabel} ${year}${time}`;
+}
+
+/** First honor claim only, with year pulled from the trailing parenthesis when present. */
+export function compactHonor(honor: string): string {
+  const match = /^([^(]+)\(([^)]*)\)/.exec(honor.trim());
+  if (!match) {
+    return honor.split(/[—,]/)[0]?.trim() || honor.trim();
+  }
+  const head = match[1].replace(/\s+and\s+.+$/i, "").trim();
+  const year = /\b(20\d{2})\b/.exec(match[2])?.[1];
+  if (year && !head.includes(year)) return `${head} ${year}`;
+  return head;
+}
+
+function pbPhrase(pr: Racer["prs"][number], style: "pb" | "bare"): string {
+  if (style === "pb") return `${pr.event} PB ${pr.time}`;
+  if (pr.event === "Half Marathon") return `half ${pr.time}`;
+  if (pr.event === "Marathon") return `marathon ${pr.time}`;
+  return `${pr.event} ${pr.time}`;
+}
+
+function multiPbHook(prs: Racer["prs"]): string | undefined {
+  if (prs.length < 2) return undefined;
+  return `${prs[0].event} ${prs[0].time}, ${pbPhrase(prs[1], "bare")}`;
+}
+
 export function racerSearchMetadata(racer: Racer): { title: string; description: string } {
   const year = birthYearFromBorn(racer.born);
   const age = year ? ageFromBorn(racer.born) : undefined;
   const pr = racer.prs[0];
   const event = pr?.event ?? racer.events[0];
-  const raceCount = racesForRacer(racer.slug).length;
+  const result = latestVerifiedResult(racer.slug);
+  const upcoming = upcomingRacesForRacer(racer.slug);
+  const honor = racer.honors[0] ? compactHonor(racer.honors[0]) : undefined;
+  // Long honors crowd out PBs in the 155-char meta; keep them for titles/summary only.
+  const honorForDescription = honor && honor.length <= 48 ? honor : undefined;
 
   return {
-    title: firstWithin(RACER_TITLE_LIMIT, titleCandidates(racer, event, pr?.time, year, age)),
+    title: firstWithin(
+      RACER_TITLE_LIMIT,
+      titleCandidates(racer, event, pr, year, age, result, honor),
+    ),
     description: firstWithin(
       RACER_DESCRIPTION_LIMIT,
-      descriptionCandidates(racer, pr, event, year, age, raceCount),
+      descriptionCandidates(racer, pr, event, year, age, result, upcoming, honorForDescription),
     ),
   };
 }
@@ -63,15 +175,36 @@ export function racerSearchMetadata(racer: Racer): { title: string; description:
 function titleCandidates(
   racer: Racer,
   event: string | undefined,
-  time: string | undefined,
+  pr: Racer["prs"][number] | undefined,
   year: string | undefined,
   age: number | undefined,
+  result: RacerResult | undefined,
+  honor: string | undefined,
 ): string[] {
   const { name, country } = racer;
   const candidates: string[] = [];
-  if (event && time && year) candidates.push(`${name}: ${event} PB ${time}, Born ${year}`);
-  if (event && time && age != null) candidates.push(`${name}: ${event} PB ${time}, Age ${age}`);
-  if (event && time) candidates.push(`${name}: ${event} PB ${time}`);
+  const multi = multiPbHook(racer.prs);
+
+  if (result) {
+    const { entry, raceLabel, year: raceYear } = result;
+    const place = entry.place!;
+    if (place === 1) {
+      candidates.push(`${name}: Won ${raceLabel} ${raceYear}`);
+      if (entry.time) candidates.push(`${name}: ${raceLabel} champ ${entry.time}`);
+      candidates.push(`${name}: ${raceLabel} winner ${raceYear}`);
+    } else {
+      candidates.push(`${name}: ${ordinalPlace(place)} at ${raceLabel} ${raceYear}`);
+      if (entry.time) {
+        candidates.push(`${name}: ${raceLabel} ${ordinalPlace(place)}, ${entry.time}`);
+      }
+    }
+  }
+
+  if (multi) candidates.push(`${name}: ${multi}`);
+  if (honor) candidates.push(`${name}: ${honor}`);
+  if (event && pr?.time && year) candidates.push(`${name}: ${event} PB ${pr.time}, Born ${year}`);
+  if (event && pr?.time && age != null) candidates.push(`${name}: ${event} PB ${pr.time}, Age ${age}`);
+  if (event && pr?.time) candidates.push(`${name}: ${event} PB ${pr.time}`);
   if (event && year) candidates.push(`${name}: ${country} ${roleFor(event)}, Born ${year}`);
   if (event) candidates.push(`${name}: ${country} ${roleFor(event)}`);
   candidates.push(`${name}: ${country} runner`);
@@ -85,29 +218,177 @@ function descriptionCandidates(
   event: string | undefined,
   year: string | undefined,
   age: number | undefined,
-  raceCount: number,
+  result: RacerResult | undefined,
+  upcoming: Race[],
+  honor: string | undefined,
 ): string[] {
-  const role = roleFor(event);
-  const who = `${racer.country} ${role} ${racer.name}`;
-  const facts = pr ? "Personal bests and career highlights." : "Career highlights.";
+  const who = `${racer.name} is ${roleWithArticle(event)} from ${racer.country}.`;
+  const ageBit =
+    year && age != null ? ` Age ${age} (born ${year}).` : year ? ` Born ${year}.` : "";
+  const resultBit = result ? ` ${resultClause(result)}.` : honor ? ` ${honor}.` : "";
+  const pbBit = pbSentence(racer.prs);
+  const pbShort = pr ? ` ${pr.event} PB ${pr.time}.` : "";
+  const upcomingBit =
+    upcoming.length > 0
+      ? ` Upcoming: ${shortRaceLabel(upcoming[0])} ${upcoming[0].date.slice(0, 4)}.`
+      : "";
+  const offer = " Results, PBs, and race history.";
   const also = alsoSentence(racer.events, event);
-  const races = raceCount > 0 ? " Races on anystride are listed too." : "";
-  const clauses = [
-    year && age != null ? ` (age ${age}, born ${year})` : "",
-    year ? ` (born ${year})` : "",
-    "",
-  ].filter((clause, index, all) => all.indexOf(clause) === index);
 
-  const candidates: string[] = [];
-  for (const clause of clauses) {
-    const lead = pr ? `${who}${clause}: ${pr.event} PB ${pr.time}. ` : `${who}${clause}. `;
-    candidates.push(`${lead}${facts}${also}${races}`);
-    if (also) candidates.push(`${lead}${facts}${also}`);
-    if (races) candidates.push(`${lead}${facts}${races}`);
-    candidates.push(`${lead}${facts}`);
+  return [
+    `${who}${resultBit}${pbBit}${ageBit}${upcomingBit}${offer}`,
+    `${who}${resultBit}${pbBit}${ageBit}${offer}`,
+    `${who}${resultBit}${pbShort}${ageBit}${offer}`,
+    `${who}${resultBit}${pbBit}${offer}`,
+    `${who}${resultBit}${pbShort}${offer}`,
+    `${who}${resultBit}${ageBit}${offer}`,
+    `${who}${resultBit}${offer}`,
+    `${who}${pbBit}${ageBit}${also}${offer}`,
+    `${who}${pbBit}${offer}`,
+    `${who}${pbShort}${offer}`,
+    `${racer.country} ${roleFor(event)} ${racer.name}.${pbShort}${offer}`,
+  ];
+}
+
+function pbSentence(prs: Racer["prs"]): string {
+  if (prs.length === 0) return "";
+  if (prs.length === 1) return ` ${prs[0].event} PB ${prs[0].time}.`;
+  const first = `${prs[0].event} PB ${prs[0].time}`;
+  const second = pbPhrase(prs[1], "bare");
+  return ` ${first}; ${second}.`;
+}
+
+/**
+ * Answer-first summary for AI engines and humans: who, nationality, event,
+ * PBs, and the most recent notable result when we have one.
+ */
+export function racerAnswerSummary(racer: Racer, now: Date = new Date()): string {
+  const year = birthYearFromBorn(racer.born);
+  const age = year ? ageFromBorn(racer.born) : undefined;
+  const event = racer.prs[0]?.event ?? racer.events[0];
+  const result = latestVerifiedResult(racer.slug, now);
+  const honor = racer.honors[0] ? compactHonor(racer.honors[0]) : undefined;
+  const upcoming = upcomingRacesForRacer(racer.slug, now);
+
+  const who = `${racer.name} is ${roleWithArticle(event)} from ${racer.country}`;
+  const ageBit =
+    year && age != null ? `, age ${age} (born ${year})` : year ? `, born ${year}` : "";
+  const lead = `${who}${ageBit}.`;
+
+  const notable = result
+    ? ` Most recent result on anystride: ${resultClause(result)}.`
+    : honor
+      ? ` Notable result: ${honor}.`
+      : "";
+  const pbs = pbSentence(racer.prs);
+  const also = alsoSentence(racer.events, event);
+  const next =
+    upcoming.length > 0
+      ? ` Listed for ${shortRaceLabel(upcoming[0])} ${upcoming[0].date.slice(0, 4)}.`
+      : "";
+
+  return firstWithin(320, [`${lead}${notable}${pbs}${also}${next}`, `${lead}${notable}${pbs}`, lead]);
+}
+
+/** FAQ pairs generated only from fields present on the racer / race data. */
+export function racerFaqs(racer: Racer, now: Date = new Date()): RacerFaq[] {
+  const faqs: RacerFaq[] = [];
+  const year = birthYearFromBorn(racer.born);
+  const age = year ? ageFromBorn(racer.born) : undefined;
+  const result = latestVerifiedResult(racer.slug, now);
+  const upcoming = upcomingRacesForRacer(racer.slug, now);
+
+  for (const pr of racer.prs.slice(0, 2)) {
+    faqs.push({
+      question: `What is ${racer.name}'s ${pr.event} PB?`,
+      answer: `${racer.name}'s ${pr.event} personal best is ${pr.time}.`,
+    });
   }
-  candidates.push(`${racer.country} runner ${racer.name}. ${facts}`);
-  return candidates;
+
+  if (year && age != null) {
+    faqs.push({
+      question: `How old is ${racer.name}?`,
+      answer: `${racer.name} is ${age} (born ${year}).`,
+    });
+  } else if (year) {
+    faqs.push({
+      question: `When was ${racer.name} born?`,
+      answer: `${racer.name} was born in ${year}.`,
+    });
+  }
+
+  faqs.push({
+    question: `What country is ${racer.name} from?`,
+    answer: `${racer.name} represents ${racer.country}.`,
+  });
+
+  if (result) {
+    faqs.push({
+      question: `What was ${racer.name}'s most recent race result?`,
+      answer: `${racer.name} ${resultClause(result).replace(/^Won /, "won ").replace(/^(\d)/, "finished $1")}.`,
+    });
+  } else if (racer.honors[0]) {
+    faqs.push({
+      question: `What are ${racer.name}'s career highlights?`,
+      answer: `${racer.name}: ${racer.honors.slice(0, 2).join("; ")}.`,
+    });
+  }
+
+  if (upcoming.length > 0) {
+    const race = upcoming[0];
+    faqs.push({
+      question: `Does ${racer.name} have an upcoming race on anystride?`,
+      answer: `${racer.name} is listed for ${race.name}.`,
+    });
+  }
+
+  return faqs;
+}
+
+/** Single Person JSON-LD block for a racer page (no duplicates). */
+export function racerPersonSchema(racer: Racer, url: string): Record<string, unknown> {
+  const summary = racerAnswerSummary(racer);
+  const sameAs = [racer.links?.worldAthletics, racer.links?.instagram].filter(
+    (value): value is string => Boolean(value),
+  );
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${url}#person`,
+    name: racer.name,
+    url,
+    description: summary,
+    jobTitle: "Professional runner",
+    nationality: {
+      "@type": "Country",
+      name: racer.country,
+    },
+    gender: racer.gender === "F" ? "Female" : "Male",
+    ...(racer.born ? { birthDate: racer.born } : {}),
+    ...(racer.hometown
+      ? { homeLocation: { "@type": "Place", name: racer.hometown } }
+      : {}),
+    ...(racer.height ? { height: racer.height } : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+    sport: "Athletics",
+  };
+}
+
+export function racerFaqPageSchema(faqs: RacerFaq[]): Record<string, unknown> | null {
+  if (faqs.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
 }
 
 function roleFor(event: string | undefined): string {
@@ -116,6 +397,13 @@ function roleFor(event: string | undefined): string {
   if (event === "Mile") return "mile runner";
   if (!event) return "runner";
   return `${event} runner`;
+}
+
+/** "a marathoner" / "an 800m runner" (eight…). Other digit-led roles use "a". */
+function roleWithArticle(event: string | undefined): string {
+  const role = roleFor(event);
+  if (/^8/.test(role) || /^[aeiou]/i.test(role)) return `an ${role}`;
+  return `a ${role}`;
 }
 
 function eventPhrase(event: string): string {
@@ -229,6 +517,21 @@ export function trainGroupsForEvents(events: string[]): TrainGroup[] {
       links: linksFor(distance, plans),
     };
   });
+}
+
+/** Plan links only (`/plans/...`), for a compact conversion strip. */
+export function planLinksForEvents(events: string[]): TrainLink[] {
+  const seen = new Set<string>();
+  const links: TrainLink[] = [];
+  for (const group of trainGroupsForEvents(events)) {
+    for (const link of group.links) {
+      if (!link.href.startsWith("/plans/")) continue;
+      if (seen.has(link.href)) continue;
+      seen.add(link.href);
+      links.push(link);
+    }
+  }
+  return links;
 }
 
 function linksFor(distance: RoadDistance, plans: ReturnType<typeof getAllPlans>): TrainLink[] {

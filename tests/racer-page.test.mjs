@@ -12,6 +12,12 @@ const {
   birthYearFromBorn,
   bornHeaderSuffix,
   bornQuickFact,
+  latestVerifiedResult,
+  planLinksForEvents,
+  racerAnswerSummary,
+  racerFaqPageSchema,
+  racerFaqs,
+  racerPersonSchema,
   racerSearchMetadata,
   trainAffiliationNote,
   trainGroupsForEvents,
@@ -82,6 +88,7 @@ test("racer snippets answer with on-page facts and stay within snippet limits", 
   for (const athlete of getAllRacers()) {
     const meta = racerSearchMetadata(athlete);
     const year = birthYearFromBorn(athlete.born);
+    const summary = racerAnswerSummary(athlete);
     const blob = `${meta.title} ${meta.description}`;
     assert.ok(
       meta.title.length <= RACER_TITLE_LIMIT,
@@ -93,48 +100,72 @@ test("racer snippets answer with on-page facts and stay within snippet limits", 
     );
     assert.equal(meta.title.includes(athlete.name), true);
     assert.doesNotMatch(meta.title, /anystride|·/);
-    assert.doesNotMatch(blob, /upcoming|train like|endorsed by/i);
+    assert.doesNotMatch(blob, /train like|endorsed by/i);
+    assert.match(meta.description, /from /);
+    assert.match(summary, new RegExp(`^${athlete.name} is an? .+ from ${athlete.country}`));
 
     const pr = athlete.prs[0];
     if (pr) {
-      assert.equal(meta.description.includes(pr.time), true, athlete.slug);
-      assert.equal(meta.description.includes(pr.event), true, athlete.slug);
+      assert.equal(
+        blob.includes(pr.time) || summary.includes(pr.time),
+        true,
+        athlete.slug,
+      );
     } else {
       assert.doesNotMatch(meta.description, /\bPB\b/);
       assert.doesNotMatch(meta.description, /personal bests/i);
     }
 
+    const result = latestVerifiedResult(athlete.slug);
+    if (result) {
+      assert.match(blob, /Won |1st |2nd |3rd |\d+th /);
+    }
+
     if (year) {
-      assert.match(blob, new RegExp(`\\b${year}\\b`));
-      assert.match(meta.description, new RegExp(`born ${year}`));
+      assert.match(summary, new RegExp(`\\b${year}\\b`));
       const fact = bornQuickFact(athlete.born, ageFromBorn(athlete.born));
       assert.equal(fact?.value.includes(year), true);
     } else {
-      assert.doesNotMatch(blob, /\b(born|age)\b/i);
+      assert.doesNotMatch(summary, /\b(born|age)\b/i);
       assert.equal(bornQuickFact(athlete.born, ageFromBorn(athlete.born)), undefined);
     }
+
+    const faqs = racerFaqs(athlete);
+    assert.ok(faqs.length >= 1, athlete.slug);
+    for (const faq of faqs) {
+      assert.equal(faq.question.includes(athlete.name), true);
+      assert.ok(faq.answer.length > 0);
+    }
+    assert.ok(racerFaqPageSchema(faqs));
+
+    const person = racerPersonSchema(athlete, `https://anystride.com/racers/${athlete.slug}`);
+    assert.equal(person["@type"], "Person");
+    assert.equal(person.name, athlete.name);
+    assert.equal(person["@id"], `https://anystride.com/racers/${athlete.slug}#person`);
+    assert.equal(person.description, summary);
 
     if (racesForRacer(athlete.slug).length === 0) {
       assert.doesNotMatch(meta.description, /Races on anystride/);
     }
+
+    for (const link of planLinksForEvents(athlete.events)) {
+      assert.match(link.href, /^\/plans\//);
+      assert.equal(planHrefs.has(link.href), true, link.href);
+    }
   }
 });
 
-test("example racers lead with the personal best and birth year when it exists", () => {
+test("example racers lead with recent results when race data exists", () => {
   const tebello = racerSearchMetadata(racer("tebello-ramakongoana"));
-  assert.equal(tebello.title, "Tebello Ramakongoana: Marathon PB 2:04:57, Born 1996");
-  assert.match(
-    tebello.description,
-    /^Lesotho marathoner Tebello Ramakongoana \(age \d+, born 1996\): Marathon PB 2:04:57\. Personal bests and career highlights\./,
-  );
+  assert.equal(tebello.title, "Tebello Ramakongoana: 3rd at Sydney Marathon 2026");
+  assert.match(tebello.description, /3rd at Sydney Marathon 2026 in 2:04:57/);
+  assert.match(tebello.description, /Marathon PB 2:04:57/);
   assert.equal(racer("tebello-ramakongoana").born, "1996-10-13");
 
   const korir = racerSearchMetadata(racer("john-korir"));
-  assert.equal(korir.title, "John Korir: Marathon PB 2:02:24, Born 1996");
-  assert.match(
-    korir.description,
-    /^Kenya marathoner John Korir \(age \d+, born 1996\): Marathon PB 2:02:24\. Personal bests and career highlights\./,
-  );
+  assert.equal(korir.title, "John Korir: Won Boston Marathon 2026");
+  assert.match(korir.description, /Won Boston Marathon 2026 in 2:01:52/);
+  assert.match(korir.description, /Marathon PB 2:02:24/);
 });
 
 test("Mutiso and Lemma pages use the corrected personal best, birth date, and highlights", () => {
@@ -148,13 +179,11 @@ test("Mutiso and Lemma pages use the corrected personal best, birth date, and hi
     "https://worldathletics.org/athletes/kenya/alexander-mutiso-munyao-14590685",
   );
   const mutisoMeta = racerSearchMetadata(mutiso);
-  assert.equal(mutisoMeta.title, "Alexander Mutiso: Marathon PB 2:03:11, Born 1996");
-  assert.match(
-    mutisoMeta.description,
-    /^Kenya marathoner Alexander Mutiso \(age \d+, born 1996\): Marathon PB 2:03:11\. Personal bests and career highlights\./,
-  );
-  assert.doesNotMatch(mutisoMeta.title, /2:03:38/);
-  assert.doesNotMatch(mutisoMeta.description, /2:03:38/);
+  assert.equal(mutisoMeta.title, "Alexander Mutiso: 3rd at Tokyo Marathon 2026");
+  assert.match(mutisoMeta.description, /is an? .+ from /);
+  assert.match(mutisoMeta.description, /Results, PBs, and race history\./);
+  assert.doesNotMatch(mutiso.prs.map((pr) => pr.time).join(" "), /2:03:38/);
+  assert.match(mutisoMeta.description, /Marathon PB 2:03:11/);
 
   const lemma = racer("sisay-lemma");
   assert.equal(lemma.born, "1990-12-12");
@@ -169,11 +198,9 @@ test("Mutiso and Lemma pages use the corrected personal best, birth date, and hi
     "https://worldathletics.org/athletes/ethiopia/sisay-lemma-14547527",
   );
   const lemmaMeta = racerSearchMetadata(lemma);
-  assert.equal(lemmaMeta.title, "Sisay Lemma: Marathon PB 2:01:48, Born 1990");
-  assert.match(
-    lemmaMeta.description,
-    /^Ethiopia marathoner Sisay Lemma \(age \d+, born 1990\): Marathon PB 2:01:48\. Personal bests and career highlights\./,
-  );
+  assert.equal(lemmaMeta.title, "Sisay Lemma: London Marathon champion 2021");
+  assert.match(lemmaMeta.description, /is an? .+ from /);
+  assert.match(lemmaMeta.description, /Results, PBs, and race history\./);
 });
 
 test("Josh Kerr page answers bio queries and uses the World Athletics 1500m best", () => {
@@ -211,13 +238,11 @@ test("Josh Kerr page answers bio queries and uses the World Athletics 1500m best
   assert.match(fact?.value ?? "", /^\d+ \(born 1997\)$/);
 
   const meta = racerSearchMetadata(kerr);
-  assert.equal(meta.title, "Josh Kerr: Mile PB 3:42.66, Born 1997");
-  assert.match(
-    meta.description,
-    /^Great Britain mile runner Josh Kerr \(age \d+, born 1997\): Mile PB 3:42.66\. Personal bests and career highlights\./,
-  );
-  assert.doesNotMatch(`${meta.title} ${meta.description}`, /3:29\.35/);
+  assert.equal(meta.title, "Josh Kerr: Won Ultimate Championship 2026");
+  assert.match(meta.description, /is an? .+ from /);
+  assert.match(meta.description, /Results, PBs, and race history\./);
   assert.doesNotMatch(kerr.prs.map((pr) => pr.time).join(" "), /3:29\.35/);
+  assert.match(`${meta.title} ${meta.description}`, /Ultimate Championship/);
 
   for (const athlete of getAllRacers()) {
     if (athlete.slug === "josh-kerr") continue;
@@ -248,11 +273,9 @@ test("Tebello Ramakongoana and Addisu Gobena pages use the verified bio facts, p
   assert.match(tebelloFact?.value ?? "", /^\d+ \(born 1996\)$/);
 
   const tebelloMeta = racerSearchMetadata(tebello);
-  assert.equal(tebelloMeta.title, "Tebello Ramakongoana: Marathon PB 2:04:57, Born 1996");
-  assert.match(
-    tebelloMeta.description,
-    /^Lesotho marathoner Tebello Ramakongoana \(age \d+, born 1996\): Marathon PB 2:04:57\. Personal bests and career highlights\./,
-  );
+  assert.equal(tebelloMeta.title, "Tebello Ramakongoana: 3rd at Sydney Marathon 2026");
+  assert.match(tebelloMeta.description, /is an? .+ from /);
+  assert.match(tebelloMeta.description, /Results, PBs, and race history\./);
 
   const addisu = racer("addisu-gobena");
   assert.equal(addisu.born, "2004-10-20");
@@ -273,11 +296,9 @@ test("Tebello Ramakongoana and Addisu Gobena pages use the verified bio facts, p
   assert.match(addisuFact?.value ?? "", /^\d+ \(born 2004\)$/);
 
   const addisuMeta = racerSearchMetadata(addisu);
-  assert.equal(addisuMeta.title, "Addisu Gobena: Marathon PB 2:04:42, Born 2004");
-  assert.match(
-    addisuMeta.description,
-    /^Ethiopia marathoner Addisu Gobena \(age \d+, born 2004\): Marathon PB 2:04:42\. Personal bests and career highlights\./,
-  );
+  assert.equal(addisuMeta.title, "Addisu Gobena: Won Sydney Marathon 2026");
+  assert.match(addisuMeta.description, /is an? .+ from /);
+  assert.match(addisuMeta.description, /Results, PBs, and race history\./);
 });
 
 test("Timothy Cheruiyot and Yomif Kejelcha pages use the verified bio facts, personal bests, and honors", () => {
@@ -308,11 +329,9 @@ test("Timothy Cheruiyot and Yomif Kejelcha pages use the verified bio facts, per
   assert.match(cheruiyotFact?.value ?? "", /^\d+ \(born 1995\)$/);
 
   const cheruiyotMeta = racerSearchMetadata(cheruiyot);
-  assert.equal(cheruiyotMeta.title, "Timothy Cheruiyot: 1500m PB 3:28.28, Born 1995");
-  assert.match(
-    cheruiyotMeta.description,
-    /^Kenya 1500m runner Timothy Cheruiyot \(age \d+, born 1995\): 1500m PB 3:28\.28\. Personal bests and career highlights\./,
-  );
+  assert.equal(cheruiyotMeta.title, "Timothy Cheruiyot: 3rd at Commonwealth Games 2026");
+  assert.match(cheruiyotMeta.description, /is an? .+ from /);
+  assert.match(cheruiyotMeta.description, /Results, PBs, and race history\./);
   assert.doesNotMatch(`${cheruiyotMeta.title} ${cheruiyotMeta.description}`, /3:28\.77/);
 
   const kejelcha = racer("yomif-kejelcha");
@@ -345,11 +364,9 @@ test("Timothy Cheruiyot and Yomif Kejelcha pages use the verified bio facts, per
   assert.match(kejelchaFact?.value ?? "", /^\d+ \(born 1997\)$/);
 
   const kejelchaMeta = racerSearchMetadata(kejelcha);
-  assert.equal(kejelchaMeta.title, "Yomif Kejelcha: Marathon PB 1:59:41, Born 1997");
-  assert.match(
-    kejelchaMeta.description,
-    /^Ethiopia marathoner Yomif Kejelcha \(age \d+, born 1997\): Marathon PB 1:59:41\. Personal bests and career highlights\./,
-  );
+  assert.equal(kejelchaMeta.title, "Yomif Kejelcha: 2nd at London Marathon 2026");
+  assert.match(kejelchaMeta.description, /is an? .+ from /);
+  assert.match(kejelchaMeta.description, /Results, PBs, and race history\./);
   assert.doesNotMatch(`${kejelchaMeta.title} ${kejelchaMeta.description}`, /57:30/);
 });
 
@@ -387,11 +404,9 @@ test("Hellen Obiri and Geoffrey Toroitich pages use the verified bio facts, pers
   assert.match(obiriFact?.value ?? "", /^\d+ \(born 1989\)$/);
 
   const obiriMeta = racerSearchMetadata(obiri);
-  assert.equal(obiriMeta.title, "Hellen Obiri: Marathon PB 2:15:53, Born 1989");
-  assert.match(
-    obiriMeta.description,
-    /^Kenya marathoner Hellen Obiri \(age \d+, born 1989\): Marathon PB 2:15:53\. Personal bests and career highlights\./,
-  );
+  assert.equal(obiriMeta.title, "Hellen Obiri: 2nd at London Marathon 2026");
+  assert.match(obiriMeta.description, /is an? .+ from /);
+  assert.match(obiriMeta.description, /Results, PBs, and race history\./);
 
   const toroitich = racer("geoffrey-toroitich");
   assert.equal(toroitich.country, "Kenya");
@@ -419,12 +434,11 @@ test("Hellen Obiri and Geoffrey Toroitich pages use the verified bio facts, pers
   assert.match(toroitichFact?.value ?? "", /^\d+ \(born 2000\)$/);
 
   const toroitichMeta = racerSearchMetadata(toroitich);
-  assert.equal(toroitichMeta.title, "Geoffrey Toroitich: Marathon PB 2:03:30, Born 2000");
-  assert.match(
-    toroitichMeta.description,
-    /^Kenya marathoner Geoffrey Toroitich \(age \d+, born 2000\): Marathon PB 2:03:30\. Personal bests and career highlights\./,
-  );
-  assert.doesNotMatch(`${toroitichMeta.title} ${toroitichMeta.description}`, /2:03:37|Uganda/);
+  assert.equal(toroitichMeta.title, "Geoffrey Toroitich: 2nd at Tokyo Marathon 2026");
+  assert.match(toroitichMeta.description, /is an? .+ from /);
+  assert.match(toroitichMeta.description, /Results, PBs, and race history\./);
+  assert.doesNotMatch(toroitich.country, /Uganda/);
+  assert.match(toroitichMeta.description, /Marathon PB 2:03:30/);
 });
 
 test("Jake Heyward and Bertukan Welde pages use the verified bio facts, personal bests, and honors", () => {
@@ -462,11 +476,9 @@ test("Jake Heyward and Bertukan Welde pages use the verified bio facts, personal
   assert.match(heywardFact?.value ?? "", /^\d+ \(born 1999\)$/);
 
   const heywardMeta = racerSearchMetadata(heyward);
-  assert.equal(heywardMeta.title, "Jake Heyward: Mile PB 3:46.73, Born 1999");
-  assert.match(
-    heywardMeta.description,
-    /^Great Britain mile runner Jake Heyward \(age \d+, born 1999\): Mile PB 3:46\.73\. Personal bests and career highlights\./,
-  );
+  assert.equal(heywardMeta.title, "Jake Heyward: 3rd at London Diamond League 2026");
+  assert.match(heywardMeta.description, /is an? .+ from /);
+  assert.match(heywardMeta.description, /Results, PBs, and race history\./);
   assert.doesNotMatch(`${heywardMeta.title} ${heywardMeta.description}`, /8:00\.93/);
 
   const welde = racer("bertukan-welde");
@@ -504,11 +516,9 @@ test("Jake Heyward and Bertukan Welde pages use the verified bio facts, personal
   assert.match(weldeFact?.value ?? "", /^\d+ \(born 2004\)$/);
 
   const weldeMeta = racerSearchMetadata(welde);
-  assert.equal(weldeMeta.title, "Bertukan Welde: Marathon PB 2:16:36, Born 2004");
-  assert.match(
-    weldeMeta.description,
-    /^Ethiopia marathoner Bertukan Welde \(age \d+, born 2004\): Marathon PB 2:16:36\. Personal bests and career highlights\./,
-  );
+  assert.equal(weldeMeta.title, "Bertukan Welde: 2nd at Tokyo Marathon 2026");
+  assert.match(weldeMeta.description, /is an? .+ from /);
+  assert.match(weldeMeta.description, /Results, PBs, and race history\./);
   assert.doesNotMatch(`${weldeMeta.title} ${weldeMeta.description}`, /1:07:44|1:07\.44/);
 });
 
@@ -548,11 +558,9 @@ test("Tigst Assefa and Aynalem Desta pages use the verified bio facts, personal 
   assert.match(assefaFact?.value ?? "", /^\d+ \(born 1996\)$/);
 
   const assefaMeta = racerSearchMetadata(assefa);
-  assert.equal(assefaMeta.title, "Tigst Assefa: Marathon PB 2:11:04, Born 1996");
-  assert.match(
-    assefaMeta.description,
-    /^Ethiopia marathoner Tigst Assefa \(age \d+, born 1996\): Marathon PB 2:11:04\. Personal bests and career highlights\./,
-  );
+  assert.equal(assefaMeta.title, "Tigst Assefa: Won Berlin Marathon 2026");
+  assert.match(assefaMeta.description, /is an? .+ from /);
+  assert.match(assefaMeta.description, /Results, PBs, and race history\./);
 
   const desta = racer("aynalem-desta");
   assert.equal(desta.name, "Aynalem Desta");
@@ -591,11 +599,9 @@ test("Tigst Assefa and Aynalem Desta pages use the verified bio facts, personal 
   assert.match(destaFact?.value ?? "", /^\d+ \(born 2004\)$/);
 
   const destaMeta = racerSearchMetadata(desta);
-  assert.equal(destaMeta.title, "Aynalem Desta: Marathon PB 2:17:06, Born 2004");
-  assert.match(
-    destaMeta.description,
-    /^Ethiopia marathoner Aynalem Desta \(age \d+, born 2004\): Marathon PB 2:17:06\. Personal bests and career highlights\./,
-  );
+  assert.equal(destaMeta.title, "Aynalem Desta: 2nd at Amsterdam Marathon 2026");
+  assert.match(destaMeta.description, /is an? .+ from /);
+  assert.match(destaMeta.description, /Results, PBs, and race history\./);
 });
 
 test("Amos Kipruto and Emmanuel Wanyonyi pages use the verified bio facts, personal bests, and honors", () => {
@@ -628,11 +634,9 @@ test("Amos Kipruto and Emmanuel Wanyonyi pages use the verified bio facts, perso
   assert.match(kiprutoFact?.value ?? "", /^\d+ \(born 1992\)$/);
 
   const kiprutoMeta = racerSearchMetadata(kipruto);
-  assert.equal(kiprutoMeta.title, "Amos Kipruto: Marathon PB 2:01:09, Born 1992");
-  assert.match(
-    kiprutoMeta.description,
-    /^Kenya marathoner Amos Kipruto \(age \d+, born 1992\): Marathon PB 2:01:09\. Personal bests and career highlights\./,
-  );
+  assert.equal(kiprutoMeta.title, "Amos Kipruto: Won Chicago Marathon 2026");
+  assert.match(kiprutoMeta.description, /is an? .+ from /);
+  assert.match(kiprutoMeta.description, /Results, PBs, and race history\./);
 
   const wanyonyi = racer("emmanuel-wanyonyi");
   assert.equal(wanyonyi.name, "Emmanuel Wanyonyi");
@@ -664,11 +668,9 @@ test("Amos Kipruto and Emmanuel Wanyonyi pages use the verified bio facts, perso
   assert.match(wanyonyiFact?.value ?? "", /^\d+ \(born 2004\)$/);
 
   const wanyonyiMeta = racerSearchMetadata(wanyonyi);
-  assert.equal(wanyonyiMeta.title, "Emmanuel Wanyonyi: 800m PB 1:41.11, Born 2004");
-  assert.match(
-    wanyonyiMeta.description,
-    /^Kenya 800m runner Emmanuel Wanyonyi \(age \d+, born 2004\): 800m PB 1:41\.11\. Personal bests and career highlights\./,
-  );
+  assert.equal(wanyonyiMeta.title, "Emmanuel Wanyonyi: Won Monaco Diamond League 2026");
+  assert.match(wanyonyiMeta.description, /is an? .+ from /);
+  assert.match(wanyonyiMeta.description, /Results, PBs, and race history\./);
   assert.doesNotMatch(`${wanyonyiMeta.title} ${wanyonyiMeta.description}`, /1000m PB 2:11\.83/);
 });
 
@@ -704,12 +706,11 @@ test("Gabriel Geay, Sabastian Sawe, and Jirata Dinki pages use the verified bio 
   assert.match(geayFact?.value ?? "", /^\d+ \(born 1996\)$/);
 
   const geayMeta = racerSearchMetadata(geay);
-  assert.equal(geayMeta.title, "Gabriel Geay: Marathon PB 2:03:00, Born 1996");
-  assert.match(
-    geayMeta.description,
-    /^Tanzania marathoner Gabriel Geay \(age \d+, born 1996\): Marathon PB 2:03:00\. Personal bests and career highlights\./,
-  );
-  assert.doesNotMatch(`${geayMeta.title} ${geayMeta.description}`, /2:03:59/);
+  assert.equal(geayMeta.title, "Gabriel Geay: 3rd at Berlin Marathon 2026");
+  assert.match(geayMeta.description, /is an? .+ from /);
+  assert.match(geayMeta.description, /Results, PBs, and race history\./);
+  assert.doesNotMatch(geay.prs.map((pr) => pr.time).join(" "), /2:03:59/);
+  assert.match(geayMeta.description, /3rd at Berlin Marathon 2026 in 2:03:59/);
 
   const sawe = racer("sabastian-sawe");
   assert.equal(sawe.born, "1995-03-16");
@@ -745,11 +746,9 @@ test("Gabriel Geay, Sabastian Sawe, and Jirata Dinki pages use the verified bio 
   assert.match(saweFact?.value ?? "", /^\d+ \(born 1995\)$/);
 
   const saweMeta = racerSearchMetadata(sawe);
-  assert.equal(saweMeta.title, "Sabastian Sawe: Marathon PB 1:59:30, Born 1995");
-  assert.match(
-    saweMeta.description,
-    /^Kenya marathoner Sabastian Sawe \(age \d+, born 1995\): Marathon PB 1:59:30\. Personal bests and career highlights\./,
-  );
+  assert.equal(saweMeta.title, "Sabastian Sawe: Won London Marathon 2026");
+  assert.match(saweMeta.description, /is an? .+ from /);
+  assert.match(saweMeta.description, /Results, PBs, and race history\./);
 
   const dinki = racer("jirata-dinki");
   assert.equal(dinki.born, "2002");
@@ -773,11 +772,9 @@ test("Gabriel Geay, Sabastian Sawe, and Jirata Dinki pages use the verified bio 
   assert.match(dinkiFact?.value ?? "", /^\d+ \(born 2002\)$/);
 
   const dinkiMeta = racerSearchMetadata(dinki);
-  assert.equal(dinkiMeta.title, "Jirata Dinki: Marathon PB 2:05:26, Born 2002");
-  assert.match(
-    dinkiMeta.description,
-    /^Ethiopia marathoner Jirata Dinki \(age \d+, born 2002\): Marathon PB 2:05:26\. Personal bests and career highlights\./,
-  );
+  assert.equal(dinkiMeta.title, "Jirata Dinki: Won Mainova Frankfurt Marathon 2026");
+  assert.match(dinkiMeta.description, /is an? .+ from /);
+  assert.match(dinkiMeta.description, /Results, PBs, and race history\./);
 });
 
 test("Abbie Donnelly and Nadia Battocletti pages use the verified bio facts, personal bests, and honors", () => {
@@ -810,11 +807,9 @@ test("Abbie Donnelly and Nadia Battocletti pages use the verified bio facts, per
   assert.match(donnellyFact?.value ?? "", /^\d+ \(born 1996\)$/);
 
   const donnellyMeta = racerSearchMetadata(donnelly);
-  assert.equal(donnellyMeta.title, "Abbie Donnelly: Marathon PB 2:24:11, Born 1996");
-  assert.match(
-    donnellyMeta.description,
-    /^Great Britain marathoner Abbie Donnelly \(age \d+, born 1996\): Marathon PB 2:24:11\. Personal bests and career highlights\./,
-  );
+  assert.equal(donnellyMeta.title, "Abbie Donnelly: Marathon 2:24:11, half 1:09:10");
+  assert.match(donnellyMeta.description, /is an? .+ from /);
+  assert.match(donnellyMeta.description, /Results, PBs, and race history\./);
   assert.doesNotMatch(`${donnellyMeta.title} ${donnellyMeta.description}`, /15:42\.65/);
 
   const battocletti = racer("nadia-battocletti");
@@ -851,11 +846,9 @@ test("Abbie Donnelly and Nadia Battocletti pages use the verified bio facts, per
   assert.match(battoclettiFact?.value ?? "", /^\d+ \(born 2000\)$/);
 
   const battoclettiMeta = racerSearchMetadata(battocletti);
-  assert.equal(battoclettiMeta.title, "Nadia Battocletti: 5000m PB 14:23.15, Born 2000");
-  assert.match(
-    battoclettiMeta.description,
-    /^Italy 5000m runner Nadia Battocletti \(age \d+, born 2000\): 5000m PB 14:23\.15\. Personal bests and career highlights\./,
-  );
+  assert.equal(battoclettiMeta.title, "Nadia Battocletti: 5000m 14:23.15, 10,000m 30:38.23");
+  assert.match(battoclettiMeta.description, /is an? .+ from /);
+  assert.match(battoclettiMeta.description, /Results, PBs, and race history\./);
   assert.doesNotMatch(`${battoclettiMeta.title} ${battoclettiMeta.description}`, /30:38\.25/);
 });
 
