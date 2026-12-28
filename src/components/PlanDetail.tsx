@@ -16,7 +16,7 @@ import {
   type TextPart,
 } from "@/lib/plan-page-intent";
 import { planPageMetadata } from "@/lib/plan-page-metadata";
-import { PLAN_START_BOOT_SCRIPT, planExperimentAlternatives, planExperimentEnabled } from "@/lib/plan-experiment";
+import { planExperimentAlternatives, planExperimentEnabled } from "@/lib/plan-experiment";
 import { planStartCardEnabled } from "@/lib/plan-cta";
 
 export async function PlanDetail({ params, basePath = "/plans" }: { params: Promise<{ slug: string }>; basePath?: string }) {
@@ -80,19 +80,16 @@ export async function PlanDetail({ params, basePath = "/plans" }: { params: Prom
       ) : null}
       <PlanComparisonLink slug={plan.slug} />
       {planExperimentEnabled(plan.slug) ? (
-        <>
-          <script dangerouslySetInnerHTML={{ __html: PLAN_START_BOOT_SCRIPT }} />
-          <div className="plan-start-slot mt-6" data-plan-start-slot="">
-            <PlanStartExperiment
-              slug={plan.slug}
-              name={plan.name}
-              durationWeeks={plan.durationWeeks}
-              kind={plan.kind}
-              alternatives={planExperimentAlternatives(plan.slug)}
-              showAccountCta={basePath === "/plans"}
-            />
-          </div>
-        </>
+        <div className="plan-start-slot mt-6" data-plan-start-slot="">
+          <PlanStartExperiment
+            slug={plan.slug}
+            name={plan.name}
+            durationWeeks={plan.durationWeeks}
+            kind={plan.kind}
+            alternatives={planExperimentAlternatives(plan.slug)}
+            showAccountCta={basePath === "/plans"}
+          />
+        </div>
       ) : null}
 
       <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 rounded-xl border border-border p-5 text-sm sm:grid-cols-4">

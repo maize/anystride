@@ -79,53 +79,56 @@ GA4 enhanced measurement may also record its own `scroll` event at 90 percent. U
 
 ## Free plan activation
 
-Full schedules already start from the date form on the plan page (`plan_activated`). The same form is on `/account/free-plans/[slug]`. These events measure that form. Parameters are the public plan slug and, when this browser already has a `plan_start_cta` assignment, the experiment id and variant. The start date, distance units’ selected value, mileage, names, email and Strava fields are dropped.
+Full schedules already start from the date form on the plan page (`plan_activated`). The same form is on `/account/free-plans/[slug]`. These events measure that form. Parameters are the public plan slug and, when this browser already has a leftover `plan_start_cta` assignment, the experiment id and variant. The start date, distance units’ selected value, mileage, names, email and Strava fields are dropped.
+
+`plan_start_cta` ended after the 27 Nov–27 Dec 2026 read. The treatment start module is now shown to every visitor on `/plans/pfitzinger-18-55`. That page does not assign a variant. `plan_experiment_exposure` is no longer sent.
 
 | Event | When it fires | Params |
 | --- | --- | --- |
-| `plan_experiment_exposure` | An enrolled plan page assigned a variant. Once per browser tab session | `plan_slug`, `experiment`, `variant` |
-| `plan_activation_view` | Any part of the start module entered the viewport. Once per tab session | `plan_slug`, plus `experiment` and `variant` when this browser has a plan assignment |
-| `plan_activation_start` | The visitor first focuses the date or the distance-unit control, before a successful start | `plan_slug`, `step_name` = `start_date`, `step_number` = `1`, `last_field`, plus `experiment` and `variant` when assigned |
-| `plan_activation_abandon` | That form was started and left before a successful start | `plan_slug`, `step_name`, `step_number`, `last_field`, plus `experiment` and `variant` when assigned |
-| `plan_activated` | A valid start date was submitted | `plan_slug`, plus `experiment` and `variant` when this browser has a plan assignment |
-| `plan_calendar_download` | Calendar download requested after a start | `plan_slug`, plus `experiment` and `variant` when this browser has a plan assignment |
-| `plan_start_cta_click` | The above-the-fold “Start this plan” button is clicked on a public plan page that is not in the `plan_start_cta` experiment | `plan_slug`, `cta_location` = `above_fold` |
+| `plan_activation_view` | Any part of the start module entered the viewport. Once per tab session | `plan_slug`, plus `experiment` and `variant` when this browser has a leftover plan assignment |
+| `plan_activation_start` | The visitor first focuses the date or the distance-unit control, before a successful start | `plan_slug`, `step_name` = `start_date`, `step_number` = `1`, `last_field`, plus `experiment` and `variant` when a leftover assignment is present |
+| `plan_activation_abandon` | That form was started and left before a successful start | `plan_slug`, `step_name`, `step_number`, `last_field`, plus `experiment` and `variant` when a leftover assignment is present |
+| `plan_activated` | A valid start date was submitted | `plan_slug`, plus `experiment` and `variant` when this browser has a leftover plan assignment |
+| `plan_calendar_download` | Calendar download requested after a start | `plan_slug`, plus `experiment` and `variant` when this browser has a leftover plan assignment |
+| `plan_start_cta_click` | The above-the-fold “Start this plan” button is clicked on a public plan page that does not show the rolled-out start module | `plan_slug`, `cta_location` = `above_fold` |
 | `plan_account_cta_click` | “Save it with a free account” is clicked, either on the above-the-fold card or after a plan is activated | `plan_slug`, `cta_location` = `above_fold` or `post_activation` |
 
-`last_field` is `start_date` or `distance_unit`. It is the control name, not the date or the unit the visitor picked. `experiment` is `plan_start_cta`. `variant` is `control` or `treatment`. A variant is kept only when the experiment id is present. If this browser has no plan assignment, those two parameters are left off the hit. They are not sent as empty strings.
+`last_field` is `start_date` or `distance_unit`. It is the control name, not the date or the unit the visitor picked. When a leftover assignment is present, `experiment` is `plan_start_cta` and `variant` is `control` or `treatment`. A variant is kept only when the experiment id is present. If this browser has no leftover plan assignment, those two parameters are left off the hit. They are not sent as empty strings. New visitors are not assigned.
 
-`cta_location` is `above_fold` or `post_activation`. These click events do not carry `experiment` or `variant`. `/plans/pfitzinger-18-55` keeps its experiment start path and does not show the above-the-fold card. After activation, every public plan page, including Pfitzinger, can send `plan_account_cta_click` with `cta_location` = `post_activation`. The start date, email, names and Strava fields are dropped.
+`cta_location` is `above_fold` or `post_activation`. These click events do not carry `experiment` or `variant`. `/plans/pfitzinger-18-55` shows the rolled-out start module and does not show the above-the-fold card. After activation, every public plan page, including Pfitzinger, can send `plan_account_cta_click` with `cta_location` = `post_activation`. The start date, email, names and Strava fields are dropped.
 
-The assignment is read when the event is sent. Local storage (`anystride:experiment:plan_start_cta`) wins, then the `anystride_xv` cookie (`plan_start_cta.control`, `plan_start_cta.treatment`, or a legacy bare `control` or `treatment`). A `homepage_cta` token in that cookie is ignored. This read does not draw or write a variant, so opening another plan does not enroll the visitor.
+A leftover assignment is read when the event is sent. Local storage (`anystride:experiment:plan_start_cta`) wins, then the `anystride_xv` cookie (`plan_start_cta.control`, `plan_start_cta.treatment`, or a legacy bare `control` or `treatment`). A `homepage_cta` token in that cookie is ignored. This read does not draw or write a variant, so opening another plan does not enroll the visitor. The plan page no longer writes that local storage key.
 
-That is what keeps a later start in the test. The enrolled page stores the variant. Starting on a different plan page, after a reload, or after the sign-in redirect to `/account/free-plans/[slug]` still sends it. The workspace does not load the Google tag, because the header shows the signed-in email. Those hits use the same `/g/collect` beacon as `purchase`, with the parameters on the query string, and the same production host, Do Not Track and Global Privacy Control checks. If the tag queue is missing on a public page, the plan funnel uses that beacon too, because `sendGAEvent` drops a hit when `dataLayer` does not exist yet.
+That read keeps a start attributable for a browser that was assigned while the test was running. Starting on a different plan page, after a reload, or after the sign-in redirect to `/account/free-plans/[slug]` still sends the leftover variant. The workspace does not load the Google tag, because the header shows the signed-in email. Those hits use the same `/g/collect` beacon as `purchase`, with the parameters on the query string, and the same production host, Do Not Track and Global Privacy Control checks. If the tag queue is missing on a public page, the plan funnel uses that beacon too, because `sendGAEvent` drops a hit when `dataLayer` does not exist yet.
 
-Enrolled pages are listed in `PLAN_START_EXPERIMENT_SLUGS`. Today that is `/plans/pfitzinger-18-55`. Other plan slugs can be added there. The assignment is a 50/50 draw stored in the `anystride_xv` cookie and in local storage under `anystride:experiment:plan_start_cta`. The cookie can also hold the homepage experiment’s own token; this experiment only reads and writes `plan_start_cta`. Nothing personal is stored. The same browser keeps the same variant. Control is the current page. Treatment adds an above-the-fold start path; on an explainer page that path saves a start date and downloads week markers only, not the book’s daily workouts.
+The rolled-out module is listed in `PLAN_START_EXPERIMENT_SLUGS`. Today that is `/plans/pfitzinger-18-55`. The module is server-rendered after the h1 and the summary paragraph. On this explainer page it saves a start date and downloads week markers only, not the book’s daily workouts. There is no control rendering.
 
-`plan_experiment_exposure` is the denominator for a landing-session comparison. It is one hit per tab session on the enrolled page, which is close to a landing session and is not GA4’s own session count. `plan_activation_view` does not fire for control on an explainer page, because that page has no start module.
+`plan_experiment_exposure` was one hit per tab session while the test was running. It was close to a landing session and was not GA4’s own session count. It is no longer sent. Do not use it as a denominator for traffic after the rollout. `plan_activation_view` now fires for every visitor who sees the module.
 
-Read the Pfitzinger result in Explore → Free form:
+Historical comparison, for hits from the test window, in Explore → Free form:
 
 1. Register event-scoped custom dimensions for `experiment`, `variant` and `plan_slug` if they are not already dimensions.
 2. Rows: `variant`. Columns or a filter breakdown: Event name.
 3. Filter `experiment` exactly `plan_start_cta` and `plan_slug` exactly `pfitzinger-18-55`.
 4. Values: Event count.
-5. Keep `plan_experiment_exposure`, `plan_activation_view`, `plan_activation_start`, `plan_activation_abandon`, `plan_activated` and `plan_calendar_download`.
+5. For that historical window, keep `plan_experiment_exposure`, `plan_activation_view`, `plan_activation_start`, `plan_activation_abandon`, `plan_activated` and `plan_calendar_download`.
 
-Primary metric: `plan_activated` event count ÷ `plan_experiment_exposure` event count, compared by `variant`. Keep the `plan_slug` filter. A start on another plan can carry the same variant, and that start is not part of this ratio.
+Primary metric for that closed test: `plan_activated` event count ÷ `plan_experiment_exposure` event count, compared by `variant`. Keep the `plan_slug` filter. A start on another plan can carry the same variant, and that start is not part of this ratio.
 
-Secondary metrics, same filters:
+Secondary metrics for that same historical filter:
 
-- `plan_activation_view` ÷ `plan_experiment_exposure` (module reach; control on this explainer stays at zero views)
+- `plan_activation_view` ÷ `plan_experiment_exposure` (module reach; control on this explainer stayed at zero views)
 - `plan_activation_start` ÷ `plan_experiment_exposure`
 - `plan_activation_abandon` ÷ `plan_activation_start`
 - `plan_calendar_download` ÷ `plan_activated`
 
-Do not mark the abandon, view or exposure events as key events.
+After the rollout, read activation with `plan_slug` exactly `pfitzinger-18-55`. Do not require `experiment` or `plan_experiment_exposure`. Most new hits omit `experiment` and `variant`.
+
+Do not mark the abandon or view events as key events.
 
 ## Homepage hero CTA
 
-`/` runs a separate 50/50 test, `homepage_cta`. It does not enroll any other page, and it does not change the Pfitzinger plan test. Control is the current hero button, “Find a training plan”, linking to `#plan-finder`. Treatment uses the same destination with a full-size primary button labeled “Find your free plan”, a “Your next step” label, and the line “A few questions on this page. No account needed.” The static HTML is control. The boot script sets the variant before paint and reserves the treatment block so the links under it do not move. The page title, meta description and h1 stay the same.
+`/` runs a separate 50/50 test, `homepage_cta`. It does not enroll any other page, and it does not change the Pfitzinger plan page. Control is the current hero button, “Find a training plan”, linking to `#plan-finder`. Treatment uses the same destination with a full-size primary button labeled “Find your free plan”, a “Your next step” label, and the line “A few questions on this page. No account needed.” The static HTML is control. The boot script sets the variant before paint and reserves the treatment block so the links under it do not move. The page title, meta description and h1 stay the same.
 
 Assignment is stored in local storage under `anystride:experiment:homepage_cta` and in the shared `anystride_xv` cookie as `homepage_cta.control` or `homepage_cta.treatment`. A `plan_start_cta` token in that cookie is left in place. Local storage wins when both are present. Nothing else is stored. The same browser keeps the same variant. A bare `control` or `treatment` cookie is the original plan experiment value and is not reused as the homepage variant.
 

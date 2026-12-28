@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { load } from "./support/load-module.mjs";
 
 const detail = readFileSync(new URL("../src/components/PlanDetail.tsx", import.meta.url), "utf8");
@@ -50,14 +52,24 @@ test("plan pages render the start card after the h1 and lede, without adding hea
   assert.match(readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8"), /\.plan-start-card/);
 });
 
-test("pfitzinger keeps the experiment start path and still offers an account link after activation", () => {
+test("pfitzinger renders the rolled-out start module after the h1 and lede", () => {
+  const h1 = detail.indexOf("<h1");
+  const lede = detail.indexOf("{copy.lede}");
+  const moduleStart = detail.indexOf("<PlanStartExperiment");
+  const affiliation = detail.indexOf("<PlanCopy parts={copy.affiliation} />");
+  assert.ok(h1 >= 0 && lede > h1 && affiliation > lede && moduleStart > affiliation);
+  assert.equal(detail.slice(h1, lede).includes("PlanStartExperiment"), false);
   assert.match(detail, /planExperimentEnabled\(plan\.slug\)/);
-  assert.match(detail, /<PlanStartExperiment/);
-  assert.match(experiment, /PLAN_START_EXPERIMENT_ID/);
-  assert.match(experiment, /plan_experiment_exposure/);
-  assert.match(experiment, /if \(variant !== "treatment"\) return null/);
+  assert.match(detail, /data-plan-start-slot/);
+  assert.equal(detail.includes("PLAN_START_BOOT_SCRIPT"), false);
+  assert.equal(detail.includes("dangerouslySetInnerHTML"), false);
+  assert.equal(detail.includes("anystride:experiment:plan_start_cta"), false);
+  assert.equal(experiment.includes("plan_experiment_exposure"), false);
+  assert.equal(experiment.includes("usePlanExperiment"), false);
+  assert.equal(experiment.includes('variant !== "treatment"'), false);
   assert.match(experiment, /Saved only in this browser/);
   assert.match(experiment, /<PlanAccountCta slug=\{slug\} \/>/);
+  assert.equal(/<h[1-3]\b/.test(experiment), false);
   assert.equal(experiment.includes("PlanStartCard"), false);
   assert.match(experience, /Saved only in this browser/);
   assert.match(experience, /<PlanAccountCta slug=\{plan\.slug\} \/>/);
@@ -66,6 +78,33 @@ test("pfitzinger keeps the experiment start path and still offers an account lin
   assert.match(accountCta, /planActivatedSignUpHref/);
   assert.match(accountCta, /post_activation/);
   assert.equal(/<h[1-3]\b/.test(accountCta), false);
+  const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  assert.match(css, /\.plan-start-slot \{\n {2}min-height: 518px;/);
+  assert.equal(css.includes('html[data-plan-start="control"]'), false);
+});
+
+test("the rolled-out start module is in the server HTML without heading tags", () => {
+  const { PlanStartExperiment } = load("src/components/PlanStartExperiment.tsx", {
+    "next/link": {
+      default: ({ href, children, className }) => createElement("a", { href, className }, children),
+    },
+  });
+  const html = renderToStaticMarkup(createElement(PlanStartExperiment, {
+    slug: "pfitzinger-18-55",
+    name: "Pfitzinger 18/55",
+    durationWeeks: 18,
+    kind: "explainer",
+    alternatives: [{ href: "/plans/higdon-marathon-novice-1", label: "Hal Higdon Marathon Novice 1" }],
+    showAccountCta: true,
+  }));
+  assert.match(html, /id="plan-setup"/);
+  assert.match(html, /id="plan-start-date"/);
+  assert.match(html, /Start this plan/);
+  assert.match(html, /week markers/);
+  assert.match(html, /Hal Higdon Marathon Novice 1/);
+  assert.equal(/<h[1-3]\b/.test(html), false);
+  assert.equal(html.includes("plan_experiment_exposure"), false);
+  assert.equal(html.includes("<script"), false);
 });
 
 test("plan CTA analytics keep slug and location and drop personal fields", () => {

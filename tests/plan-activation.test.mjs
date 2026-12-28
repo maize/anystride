@@ -1,28 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { runInNewContext } from "node:vm";
 import { load } from "./support/load-module.mjs";
-
-function memoryStorage(initial = {}) {
-  const values = { local: null, cookie: null, ...initial };
-  return {
-    getLocal: () => values.local,
-    setLocal: (value) => {
-      values.local = value;
-    },
-    getCookie: () => values.cookie,
-    setCookie: (value) => {
-      values.cookie = value;
-    },
-    values,
-  };
-}
 
 test("plan activation parameters keep the variant and drop dates, contact and training fields", () => {
   const { productEventParameters, PRODUCT_EVENTS } = load("src/lib/product-events.ts");
-  for (const event of ["plan_experiment_exposure", "plan_activation_view", "plan_activation_start", "plan_activation_abandon"]) {
+  for (const event of ["plan_activation_view", "plan_activation_start", "plan_activation_abandon", "plan_activated", "plan_calendar_download"]) {
     assert.ok(PRODUCT_EVENTS.includes(event));
   }
+  assert.equal(PRODUCT_EVENTS.includes("plan_experiment_exposure"), false);
   const safe = productEventParameters({
     plan_slug: "pfitzinger-18-55",
     experiment: "plan_start_cta",
@@ -344,101 +329,26 @@ test("plan activation beacons a stored variant when the tag is not loaded", () =
   });
 });
 
-test("experiment assignment is stable, anonymous and limited to enrolled plans", () => {
-  const {
-    assignPlanExperimentVariant,
-    parsePlanExperimentVariant,
-    planExperimentAlternatives,
-    planExperimentEnabled,
-    planStartModuleCopy,
-    resolvePlanExperimentVariant,
-  } = load("src/lib/plan-experiment.ts");
-  assert.equal(assignPlanExperimentVariant(0), "control");
-  assert.equal(assignPlanExperimentVariant(0.49), "control");
-  assert.equal(assignPlanExperimentVariant(0.5), "treatment");
-  assert.equal(assignPlanExperimentVariant(0.999), "treatment");
-  assert.equal(assignPlanExperimentVariant(Number.NaN), "control");
-  assert.equal(assignPlanExperimentVariant(1), "control");
-  assert.equal(parsePlanExperimentVariant("plan_start_cta.treatment"), "treatment");
-  assert.equal(parsePlanExperimentVariant("runner@example.com"), null);
-  assert.equal(parsePlanExperimentVariant("2026-04-12"), null);
-  assert.equal(planExperimentEnabled("pfitzinger-18-55"), true);
-  assert.equal(planExperimentEnabled("bridge-to-10k"), false);
-  assert.equal(planStartModuleCopy("explainer", 18).includes("week markers"), true);
-  assert.equal(planStartModuleCopy("explainer", 18).includes("example.com"), false);
-  assert.deepEqual(JSON.parse(JSON.stringify(planExperimentAlternatives("pfitzinger-18-55").map((item) => item.href))), [
+test("the rolled-out plan module does not assign a variant", () => {
+  const plan = load("src/lib/plan-experiment.ts");
+  assert.equal(plan.planExperimentEnabled("pfitzinger-18-55"), true);
+  assert.equal(plan.planExperimentEnabled("bridge-to-10k"), false);
+  assert.equal(plan.planStartModuleCopy("explainer", 18).includes("week markers"), true);
+  assert.equal(plan.planStartModuleCopy("explainer", 18).includes("example.com"), false);
+  assert.deepEqual(JSON.parse(JSON.stringify(plan.planExperimentAlternatives("pfitzinger-18-55").map((item) => item.href))), [
     "/plans/higdon-marathon-novice-1",
     "/plans/hansons-marathon-method",
     "/coaching/focus/marathon",
   ]);
-
-  const first = memoryStorage();
-  assert.equal(resolvePlanExperimentVariant(first, 0.2), "control");
-  assert.deepEqual(first.values, { local: "control", cookie: "plan_start_cta.control" });
-  assert.equal(resolvePlanExperimentVariant(first, 0.9), "control");
-  assert.equal(JSON.stringify(first.values).includes("@"), false);
-  assert.equal(JSON.stringify(first.values).includes("2026"), false);
-
-  const preferLocal = memoryStorage({ local: "treatment", cookie: "plan_start_cta.control" });
-  assert.equal(resolvePlanExperimentVariant(preferLocal, 0.1), "treatment");
-  assert.equal(preferLocal.values.cookie, "plan_start_cta.treatment");
-
-  const fromCookie = memoryStorage({ cookie: "plan_start_cta.treatment" });
-  assert.equal(resolvePlanExperimentVariant(fromCookie, 0.1), "treatment");
-  assert.equal(fromCookie.values.local, "treatment");
-
-  const garbage = memoryStorage({ local: "runner@example.com", cookie: "2026-04-12" });
-  const assigned = resolvePlanExperimentVariant(garbage, 0.8);
-  assert.equal(assigned, "treatment");
-  assert.equal(garbage.values.local, "treatment");
-  assert.equal(garbage.values.cookie, "plan_start_cta.treatment");
-});
-
-test("the boot script assigns a variant before paint and stores no visitor data", () => {
-  const { PLAN_START_BOOT_SCRIPT } = load("src/lib/plan-experiment.ts");
-  assert.equal(PLAN_START_BOOT_SCRIPT.includes("Start this plan"), false);
-  assert.equal(PLAN_START_BOOT_SCRIPT.includes("week marker"), false);
-  assert.equal(PLAN_START_BOOT_SCRIPT.includes("@"), false);
-  assert.equal(PLAN_START_BOOT_SCRIPT.includes("anystride:experiment:plan_start_cta"), true);
-
-  function execute(local, cookie, randomUnit) {
-    const store = { value: local };
-    let jar = cookie;
-    const html = { dataset: {} };
-    runInNewContext(PLAN_START_BOOT_SCRIPT, {
-      localStorage: {
-        getItem: () => store.value,
-        setItem: (_key, value) => { store.value = value; },
-      },
-      document: {
-        get cookie() { return jar; },
-        set cookie(value) { jar = value; },
-        documentElement: html,
-      },
-      location: { protocol: "https:" },
-      crypto: { getRandomValues: (buffer) => { buffer[0] = Math.floor(randomUnit * 4294967296); } },
-      decodeURIComponent,
-      Uint32Array,
-    });
-    return { stored: store.value, cookie: jar, variant: html.dataset.planStart };
-  }
-  assert.deepEqual(execute(null, "", 0.1), { stored: "control", cookie: "anystride_xv=plan_start_cta.control; Path=/; Max-Age=15552000; SameSite=Lax; Secure", variant: "control" });
-  assert.deepEqual(execute(null, "", 0.8), { stored: "treatment", cookie: "anystride_xv=plan_start_cta.treatment; Path=/; Max-Age=15552000; SameSite=Lax; Secure", variant: "treatment" });
-  assert.equal(execute("treatment", "anystride_xv=plan_start_cta.control", 0.1).variant, "treatment");
-  assert.equal(execute("runner@example.com", "anystride_xv=plan_start_cta.treatment", 0.1).stored, "treatment");
-  assert.equal(execute("2026-04-12", "", 0.2).stored, "control");
-  assert.equal(execute(null, "anystride_xv=control", 0.9).variant, "control");
-  const preserved = execute(null, "anystride_xv=homepage_cta.treatment~plan_start_cta.control", 0.9);
-  assert.equal(preserved.variant, "control");
-  assert.equal(preserved.stored, "control");
-  assert.equal(preserved.cookie.includes("homepage_cta.treatment"), true);
-  assert.equal(preserved.cookie.includes("plan_start_cta.control"), true);
-  const added = execute("treatment", "anystride_xv=homepage_cta.control", 0.1);
-  assert.equal(added.variant, "treatment");
-  assert.equal(added.cookie.includes("homepage_cta.control~plan_start_cta.treatment"), true);
-  const replaced = JSON.stringify(execute("runner@example.com", "anystride_xv=2026-04-12", 0.9));
-  assert.equal(replaced.includes("example.com"), false);
-  assert.equal(replaced.includes("2026"), false);
+  assert.equal(plan.parsePlanExperimentVariant("plan_start_cta.treatment"), "treatment");
+  assert.equal(plan.parsePlanExperimentVariant("runner@example.com"), null);
+  assert.equal(plan.parsePlanExperimentVariant("2026-04-12"), null);
+  assert.equal(plan.PLAN_START_BOOT_SCRIPT, undefined);
+  assert.equal(plan.assignPlanExperimentVariant, undefined);
+  assert.equal(plan.resolvePlanExperimentVariant, undefined);
+  assert.equal(plan.isPlanFunnelEvent("plan_experiment_exposure"), false);
+  assert.equal(plan.isPlanFunnelEvent("plan_activation_view"), true);
+  assert.equal(JSON.stringify(plan.planActivationParameters("pfitzinger-18-55")).includes("@"), false);
 });
 
 test("explainer week-marker calendars omit daily workouts and personal fields", () => {

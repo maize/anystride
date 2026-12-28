@@ -20,7 +20,6 @@ import {
 } from "@/lib/plan-progress";
 import { getProgressStore } from "@/lib/plan-progress-store";
 import { usePlanActivationFunnel, usePlanActivationView } from "@/lib/use-plan-activation";
-import { usePlanExperiment } from "@/lib/use-plan-experiment";
 
 interface PlanExperienceProps {
   plan: {
@@ -68,10 +67,9 @@ export function PlanExperience({ plan, scheduleHeading, scheduleIntro, showAccou
   );
   const resumeWeek = phase.week;
   const planIsActive = progress.active && phase.kind !== "not-started";
-  const variant = usePlanExperiment(plan.slug);
   const activationRef = useRef<HTMLElement>(null);
-  const activation = usePlanActivationFunnel(plan.slug, variant, planIsActive);
-  usePlanActivationView(activationRef, plan.slug, variant);
+  const activation = usePlanActivationFunnel(plan.slug, null, planIsActive);
+  usePlanActivationView(activationRef, plan.slug, null);
   const calendarHref = planIsActive
     ? `data:text/calendar;charset=utf-8,${encodeURIComponent(
         buildPlanCalendar(plan, progress.startDate, progress.unit),
@@ -100,7 +98,7 @@ export function PlanExperience({ plan, scheduleHeading, scheduleIntro, showAccou
     setFormError("");
     updateProgress({ active: true, startDate });
     activation.markActivated();
-    trackProductEvent("plan_activated", planActivationParameters(plan.slug, variant));
+    trackProductEvent("plan_activated", planActivationParameters(plan.slug));
   }
 
   function toggleWorkout(id: string, checked: boolean) {
@@ -251,7 +249,7 @@ export function PlanExperience({ plan, scheduleHeading, scheduleIntro, showAccou
             </a>
             <a
               href={calendarHref}
-              onClick={() => trackProductEvent("plan_calendar_download", planActivationParameters(plan.slug, variant))}
+              onClick={() => trackProductEvent("plan_calendar_download", planActivationParameters(plan.slug))}
               download={`${plan.slug}-training-plan.ics`}
               className="rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold transition-all duration-300 ease-stride hover:border-foreground active:scale-[0.98]"
             >

@@ -147,7 +147,7 @@ body::before {
   .plan-start-card { min-height: 188px; }
 }
 
-/* Reserved before paint on enrolled plan pages. Heights match the idle start card, plus 8px, so it can mount without moving the stats. */
+/* Server-rendered start module. Floors match the idle module, plus 8px, so the stats below stay put. */
 .plan-start-slot {
   min-height: 518px;
 }
@@ -168,12 +168,6 @@ body::before {
 }
 @media (min-width: 1024px) {
   .plan-start-slot { min-height: 310px; }
-}
-html[data-plan-start="control"] .plan-start-slot {
-  height: 0;
-  min-height: 0;
-  margin-top: 0;
-  overflow: hidden;
 }
 
 /* Homepage CTA experiment. Default and control keep the current button row. Treatment is in the HTML but hidden until the boot script sets the variant, so the first paint already has its height. Floors are the measured treatment block plus 8px: 192px below 358px, where the button wraps, and 112px from there. */
