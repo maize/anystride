@@ -780,6 +780,85 @@ test("Gabriel Geay, Sabastian Sawe, and Jirata Dinki pages use the verified bio 
   );
 });
 
+test("Abbie Donnelly and Nadia Battocletti pages use the verified bio facts, personal bests, and honors", () => {
+  const donnelly = racer("abbie-donnelly");
+  assert.equal(donnelly.name, "Abbie Donnelly");
+  assert.equal(donnelly.country, "Great Britain");
+  assert.equal(donnelly.born, "1996-09-02");
+  assert.equal(donnelly.hometown, "Lincolnshire");
+  assert.deepEqual([...donnelly.events], ["Marathon", "Half Marathon", "10,000m", "5000m"]);
+  assert.deepEqual(
+    Array.from(donnelly.prs, (pr) => `${pr.event} ${pr.time}`),
+    ["Marathon 2:24:11", "Half Marathon 1:09:10", "10,000m 31:45.37", "5000m 15:31.02"],
+  );
+  assert.deepEqual([...donnelly.honors], [
+    "European Athletics Championships marathon bronze medalist (Birmingham 2026, 2:27:33)",
+    "First British woman to win an individual European Championship marathon medal (Birmingham 2026)",
+    "European Athletics Championships marathon team gold (Birmingham 2026)",
+    "European Cross Country Championships individual bronze medalist (Brussels 2023)",
+    "European Athletics Championships half marathon team gold (Rome 2024)",
+  ]);
+  assert.equal(
+    donnelly.links?.worldAthletics,
+    "https://worldathletics.org/athletes/great-britain-ni/abbie-donnelly-14473973",
+  );
+  assert.doesNotMatch(donnelly.prs.map((pr) => pr.time).join(" "), /15:42\.65/);
+  assert.doesNotMatch(donnelly.honors.join(" "), /—/);
+
+  const donnellyFact = bornQuickFact(donnelly.born, ageFromBorn(donnelly.born));
+  assert.equal(donnellyFact?.label, "Age");
+  assert.match(donnellyFact?.value ?? "", /^\d+ \(born 1996\)$/);
+
+  const donnellyMeta = racerSearchMetadata(donnelly);
+  assert.equal(donnellyMeta.title, "Abbie Donnelly: Marathon PB 2:24:11, Born 1996");
+  assert.match(
+    donnellyMeta.description,
+    /^Great Britain marathoner Abbie Donnelly \(age \d+, born 1996\): Marathon PB 2:24:11\. Personal bests and career highlights\./,
+  );
+  assert.doesNotMatch(`${donnellyMeta.title} ${donnellyMeta.description}`, /15:42\.65/);
+
+  const battocletti = racer("nadia-battocletti");
+  assert.equal(battocletti.name, "Nadia Battocletti");
+  assert.equal(battocletti.country, "Italy");
+  assert.equal(battocletti.born, "2000-04-12");
+  assert.equal(battocletti.hometown, "Cles, Trentino, Italy");
+  assert.deepEqual(
+    [...battocletti.events],
+    ["5000m", "10,000m", "1500m", "10K road", "Cross country"],
+  );
+  assert.deepEqual(
+    Array.from(battocletti.prs, (pr) => `${pr.event} ${pr.time}`),
+    ["5000m 14:23.15", "10,000m 30:38.23", "1500m 3:57.54", "10K road 30:08"],
+  );
+  assert.deepEqual([...battocletti.honors], [
+    "Olympic 10,000m silver medalist (Paris 2024)",
+    "World Championships 10,000m silver medalist and 5000m bronze medalist (Tokyo 2025)",
+    "World Indoor 3000m champion (Toruń 2026)",
+    "European Athletics Championships 5000m and 10,000m champion (Rome 2024, Birmingham 2026)",
+    "European Cross Country Championships senior champion (Antalya 2024, Lagoa 2025, Belgrade 2026)",
+  ]);
+  assert.equal(
+    battocletti.links?.worldAthletics,
+    "https://worldathletics.org/athletes/italy/nadia-battocletti-14700830",
+  );
+  assert.doesNotMatch(battocletti.prs.map((pr) => pr.time).join(" "), /30:38\.25/);
+  assert.doesNotMatch(battocletti.honors.join(" "), /—/);
+  assert.equal(battocletti.prs[0].event, "5000m");
+  assert.equal(battocletti.prs[0].time, "14:23.15");
+
+  const battoclettiFact = bornQuickFact(battocletti.born, ageFromBorn(battocletti.born));
+  assert.equal(battoclettiFact?.label, "Age");
+  assert.match(battoclettiFact?.value ?? "", /^\d+ \(born 2000\)$/);
+
+  const battoclettiMeta = racerSearchMetadata(battocletti);
+  assert.equal(battoclettiMeta.title, "Nadia Battocletti: 5000m PB 14:23.15, Born 2000");
+  assert.match(
+    battoclettiMeta.description,
+    /^Italy 5000m runner Nadia Battocletti \(age \d+, born 2000\): 5000m PB 14:23\.15\. Personal bests and career highlights\./,
+  );
+  assert.doesNotMatch(`${battoclettiMeta.title} ${battoclettiMeta.description}`, /30:38\.25/);
+});
+
 test("each racer event maps to existing plan routes only", () => {
   const seen = new Set(getAllRacers().flatMap((athlete) => athlete.events));
   assert.deepEqual([...seen].filter((event) => !(event in EXPECTED_LINKS)), []);
