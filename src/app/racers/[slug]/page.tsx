@@ -12,6 +12,11 @@ import {
   PLAN_FINDER_HREF,
   bornHeaderSuffix,
   bornQuickFact,
+  planLinksForEvents,
+  racerAnswerSummary,
+  racerFaqPageSchema,
+  racerFaqs,
+  racerPersonSchema,
   racerSearchMetadata,
   trainAffiliationNote,
   trainGroupsForEvents,
@@ -48,23 +53,16 @@ export default async function RacerPage({ params }: PageProps<"/racers/[slug]">)
   const born = bornQuickFact(racer.born, age);
   const races = racesForRacer(racer.slug);
   const trainGroups = trainGroupsForEvents(racer.events);
+  const planLinks = planLinksForEvents(racer.events).slice(0, 4);
+  const summary = racerAnswerSummary(racer);
+  const faqs = racerFaqs(racer);
+  const faqSchema = racerFaqPageSchema(faqs);
   const url = `https://anystride.com/racers/${racer.slug}`;
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-12">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: racer.name,
-          nationality: racer.country,
-          ...(racer.born ? { birthDate: racer.born } : {}),
-          ...(racer.hometown ? { homeLocation: racer.hometown } : {}),
-          ...(racer.height ? { height: racer.height } : {}),
-          jobTitle: "Professional runner",
-          url,
-        }}
-      />
+      <JsonLd data={racerPersonSchema(racer, url)} />
+      {faqSchema ? <JsonLd data={faqSchema} /> : null}
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -116,6 +114,9 @@ export default async function RacerPage({ params }: PageProps<"/racers/[slug]">)
         </div>
       </div>
 
+      {/* Answer-first summary for AI engines and searchers */}
+      <p className="mt-6 text-base leading-relaxed text-foreground">{summary}</p>
+
       {/* Quick facts */}
       <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 rounded-xl border border-border p-5 text-sm sm:grid-cols-3">
         <div>
@@ -155,40 +156,44 @@ export default async function RacerPage({ params }: PageProps<"/racers/[slug]">)
       </dl>
 
       {/* Personal bests */}
-      <section className="mt-8">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          Personal bests
-        </h2>
-        <div className="mt-3 overflow-hidden rounded-xl border border-border">
-          <table className="w-full text-sm">
-            <tbody>
-              {racer.prs.map((pr) => (
-                <tr key={pr.event} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3 text-muted-foreground">{pr.event}</td>
-                  <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums">
-                    {pr.time}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      {racer.prs.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            Personal bests
+          </h2>
+          <div className="mt-3 overflow-hidden rounded-xl border border-border">
+            <table className="w-full text-sm">
+              <tbody>
+                {racer.prs.map((pr) => (
+                  <tr key={pr.event} className="border-b border-border last:border-0">
+                    <td className="px-4 py-3 text-muted-foreground">{pr.event}</td>
+                    <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums">
+                      {pr.time}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* Honors */}
-      <section className="mt-8">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          Career highlights
-        </h2>
-        <ul className="mt-3 space-y-2">
-          {racer.honors.map((h) => (
-            <li key={h} className="flex gap-2 text-sm">
-              <span className="text-brand">🏅</span>
-              <span>{h}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {racer.honors.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            Career highlights
+          </h2>
+          <ul className="mt-3 space-y-2">
+            {racer.honors.map((h) => (
+              <li key={h} className="flex gap-2 text-sm">
+                <span className="text-brand">🏅</span>
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Races */}
       {races.length > 0 && (
@@ -204,6 +209,53 @@ export default async function RacerPage({ params }: PageProps<"/racers/[slug]">)
                 className="block rounded-xl border border-border p-4 text-sm transition-all duration-300 ease-stride hover:-translate-y-0.5 hover:border-brand"
               >
                 <span className="font-medium">{race.name}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {faqs.length > 0 && (
+        <section className="mt-10" aria-labelledby="racer-faq">
+          <h2
+            id="racer-faq"
+            className="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+          >
+            Frequently asked questions
+          </h2>
+          <div className="mt-3 divide-y divide-border border-y border-border">
+            {faqs.map((faq) => (
+              <div key={faq.question} className="py-4">
+                <h3 className="text-base font-semibold">{faq.question}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {planLinks.length > 0 && (
+        <section className="mt-10" aria-labelledby="related-plans">
+          <h2
+            id="related-plans"
+            className="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+          >
+            Related training plans
+          </h2>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Free plans for your own race at a similar distance — not affiliated with{" "}
+            {racer.name}.
+          </p>
+          <div className="mt-3 space-y-2">
+            {planLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="block rounded-xl border border-border px-4 py-3 text-sm font-medium transition-all duration-300 ease-stride hover:-translate-y-0.5 hover:border-brand"
+              >
+                {link.label}
               </Link>
             ))}
           </div>
