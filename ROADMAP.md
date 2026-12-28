@@ -54,10 +54,11 @@ Publication gate: do not auto-publish unverified articles, copy full stories, or
 
 The GA weekly endpoint now returns `productEvents` with `eventCount` and `totalUsers`, including zero-count rows. A seven-day report covers seven complete days ending yesterday in the GA property’s time zone. These are observed event/user counts, **not** a deduplicated multi-step conversion funnel or a retention cohort.
 
+`plan_experiment_exposure` stopped when `plan_start_cta` rolled out to every visitor on `/plans/pfitzinger-18-55`. It is not in the weekly product-event list. Historical hits remain in GA4.
+
 | Event | Meaning |
 | --- | --- |
 | `plan_finder_complete` | Valid finder submission; excludes answers |
-| `plan_experiment_exposure` | Enrolled plan page assigned `control` or `treatment`; once per tab session |
 | `homepage_cta_exposure` | Homepage hero CTA slot entered the viewport; once per tab session, with `experiment` and `variant` |
 | `homepage_cta_click` | Homepage primary hero button clicked; once per tab session, with `experiment` and `variant` |
 | `plan_activation_view` | Start module entered the viewport |

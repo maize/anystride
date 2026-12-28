@@ -3,18 +3,15 @@
 import Link from "next/link";
 import { type FormEvent, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { PlanAccountCta } from "@/components/PlanAccountCta";
-import { trackProductEvent, trackProductEventOnce } from "@/lib/analytics";
+import { trackProductEvent } from "@/lib/analytics";
 import {
-  PLAN_START_EXPERIMENT_ID,
   planActivationParameters,
   planStartModuleCopy,
   type PlanAlternative,
-  type PlanExperimentVariant,
 } from "@/lib/plan-experiment";
 import { buildWeekMarkerCalendar, getPlanPhase, parseLocalDate, type SavedPlanProgress } from "@/lib/plan-progress";
 import { getProgressStore } from "@/lib/plan-progress-store";
 import { usePlanActivationFunnel, usePlanActivationView } from "@/lib/use-plan-activation";
-import { usePlanExperiment } from "@/lib/use-plan-experiment";
 
 interface PlanStartExperimentProps {
   slug: string;
@@ -94,10 +91,9 @@ function ExplainerStart({
   slug,
   name,
   durationWeeks,
-  variant,
   alternatives,
   showAccountCta = false,
-}: PlanStartExperimentProps & { variant: PlanExperimentVariant }) {
+}: PlanStartExperimentProps) {
   const store = useMemo(() => getProgressStore(slug), [slug]);
   const progress = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
   const [formError, setFormError] = useState("");
@@ -105,8 +101,8 @@ function ExplainerStart({
   const formRef = useRef<HTMLFormElement>(null);
   const phase = getPlanPhase(progress.startDate, durationWeeks);
   const planIsActive = progress.active && phase.kind !== "not-started";
-  const activation = usePlanActivationFunnel(slug, variant, planIsActive);
-  usePlanActivationView(sectionRef, slug, variant);
+  const activation = usePlanActivationFunnel(slug, null, planIsActive);
+  usePlanActivationView(sectionRef, slug, null);
   const [inView, setInView] = useState(false);
   const calendar = planIsActive ? buildWeekMarkerCalendar({ slug, name, durationWeeks }, progress.startDate) : null;
   const calendarHref = calendar ? `data:text/calendar;charset=utf-8,${encodeURIComponent(calendar)}` : "";
@@ -140,7 +136,7 @@ function ExplainerStart({
     setFormError("");
     updateProgress({ active: true, startDate });
     activation.markActivated();
-    trackProductEvent("plan_activated", planActivationParameters(slug, variant));
+    trackProductEvent("plan_activated", planActivationParameters(slug));
   }
 
   let statusHeading = "Start this plan";
@@ -214,7 +210,7 @@ function ExplainerStart({
             <a
               href={calendarHref}
               download={`${slug}-week-markers.ics`}
-              onClick={() => trackProductEvent("plan_calendar_download", planActivationParameters(slug, variant))}
+              onClick={() => trackProductEvent("plan_calendar_download", planActivationParameters(slug))}
               className="action-primary"
             >
               Download calendar
@@ -260,17 +256,6 @@ function FullPlanPrompt({ durationWeeks, alternatives }: { durationWeeks: number
 }
 
 export function PlanStartExperiment(props: PlanStartExperimentProps) {
-  const variant = usePlanExperiment(props.slug);
-  useEffect(() => {
-    if (!variant) return;
-    trackProductEventOnce(
-      `plan-exposure:${PLAN_START_EXPERIMENT_ID}:${props.slug}`,
-      "plan_experiment_exposure",
-      planActivationParameters(props.slug, variant),
-    );
-  }, [props.slug, variant]);
-
-  if (variant !== "treatment") return null;
-  if (props.kind === "explainer") return <ExplainerStart {...props} variant={variant} />;
+  if (props.kind === "explainer") return <ExplainerStart {...props} />;
   return <FullPlanPrompt durationWeeks={props.durationWeeks} alternatives={props.alternatives} />;
 }

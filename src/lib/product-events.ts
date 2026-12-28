@@ -3,7 +3,6 @@ export const PRODUCT_EVENTS = [
   "plan_finder_complete",
   "homepage_cta_exposure",
   "homepage_cta_click",
-  "plan_experiment_exposure",
   "plan_activation_view",
   "plan_activation_start",
   "plan_activation_abandon",

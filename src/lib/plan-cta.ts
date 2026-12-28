@@ -9,7 +9,7 @@ export function isPlanSlug(value: string) {
   return PLAN_SLUG.test(value) && value.length <= 100;
 }
 
-/** Public plan pages that are not enrolled in the plan_start_cta experiment. */
+/** Public plan pages that do not show the rolled-out above-the-fold start module. */
 export function planStartCardEnabled(slug: string, basePath = "/plans") {
   return basePath === "/plans" && isPlanSlug(slug) && !planExperimentEnabled(slug);
 }

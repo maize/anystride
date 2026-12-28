@@ -222,19 +222,19 @@ test("homepage CTA events keep the variant and drop visitor fields", () => {
   assert.equal(blocked.length, 0);
 });
 
-test("plan assignment still sticks and keeps a homepage token in the shared cookie", () => {
-  const { resolvePlanExperimentVariant, parsePlanExperimentVariant } = load("src/lib/plan-experiment.ts");
-  assert.equal(parsePlanExperimentVariant("plan_start_cta.treatment"), "treatment");
-  assert.equal(parsePlanExperimentVariant("control"), "control");
-  assert.equal(parsePlanExperimentVariant("homepage_cta.treatment"), null);
-  assert.equal(parsePlanExperimentVariant("homepage_cta.control~plan_start_cta.treatment"), "treatment");
+test("the ended plan experiment does not assign, and homepage still keeps a plan token", () => {
+  const plan = load("src/lib/plan-experiment.ts");
+  assert.equal(plan.parsePlanExperimentVariant("plan_start_cta.treatment"), "treatment");
+  assert.equal(plan.parsePlanExperimentVariant("control"), "control");
+  assert.equal(plan.parsePlanExperimentVariant("homepage_cta.treatment"), null);
+  assert.equal(plan.parsePlanExperimentVariant("homepage_cta.control~plan_start_cta.treatment"), "treatment");
+  assert.equal(plan.resolvePlanExperimentVariant, undefined);
+  assert.equal(plan.PLAN_START_BOOT_SCRIPT, undefined);
+  assert.equal(plan.assignPlanExperimentVariant, undefined);
 
-  const shared = memoryStorage({ cookie: "homepage_cta.treatment~plan_start_cta.control" });
-  assert.equal(resolvePlanExperimentVariant(shared, 0.9), "control");
-  assert.equal(shared.values.local, "control");
+  const { resolveHomepageCtaVariant } = load("src/lib/homepage-cta.ts");
+  const shared = memoryStorage({ local: "treatment", cookie: "homepage_cta.treatment~plan_start_cta.control" });
+  assert.equal(resolveHomepageCtaVariant(shared, 0.1), "treatment");
+  assert.equal(shared.values.local, "treatment");
   assert.equal(shared.values.cookie, "homepage_cta.treatment~plan_start_cta.control");
-
-  const bare = memoryStorage({ cookie: "treatment" });
-  assert.equal(resolvePlanExperimentVariant(bare, 0.1), "treatment");
-  assert.equal(bare.values.cookie, "plan_start_cta.treatment");
 });
