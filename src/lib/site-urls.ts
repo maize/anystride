@@ -28,6 +28,7 @@ function sitePaths(coachSlugs: string[], coachCities: string[]): string[] {
   const staticPaths = [
     "/",
     "/for-coaches",
+    "/for-creators",
     "/for-coaches/switching",
     "/alternatives",
     "/alternatives/final-surge",
@@ -96,6 +97,7 @@ export function getSiteRevisions(): Map<string, string> {
   const revisions = new Map<string, string>([["/editorial", "2026-09-12"]]);
   for (const guide of getAllGuides()) revisions.set(`/guides/${guide.slug}`, guide.updated);
   revisions.set("/alternatives", "2026-11-05");
+  revisions.set("/for-creators", "2026-12-28");
   revisions.set("/for-coaches/switching", "2026-11-05");
   for (const path of ["/alternatives/final-surge", "/alternatives/vdot-coach", "/compare/vdot-vs-final-surge"]) revisions.set(path, comparisonChecked);
   revisions.set("/compare/pfitz-18-55-vs-hansons", "2026-11-22");

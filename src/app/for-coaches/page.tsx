@@ -84,6 +84,7 @@ export default function ForCoachesPage() {
         <p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">Anystride’s running coach software lets approved coaches invite athletes, build 1 to 24 week plans, assign workouts and review results. You can sell coaching services through a storefront. Anystride takes a commission, and coach approval is required. Apply for review, then manage training and prepare a public profile for your coaching services.</p>
         <a href="/coaching/apply" className={`${action} mt-8`}>Start my coach application <span aria-hidden="true" className="ml-2">→</span></a>
         <p className="mt-4"><Link href="/#account-preview" className="action-link">Preview the runner & coach workspace →</Link></p>
+        <p className="mt-2 text-sm text-muted-foreground">Have a running audience? <Link href="/for-creators" className="font-medium underline underline-offset-4">Explore the creator storefront pilot.</Link></p>
         <p className="mt-4 max-w-md text-sm text-muted-foreground">Free to create an account. Coach and service approval required. A commission applies to storefront sales.</p>
         <a href="/account/coach" className="mt-6 inline-block text-sm font-semibold underline underline-offset-4 hover:text-brand-text focus-visible:outline-2 focus-visible:outline-brand">Already a coach? Sign in</a>
       </div>

@@ -12,12 +12,17 @@ export default function PartnersPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-12">
       <h1 className="text-hero-gradient text-3xl font-bold tracking-tight sm:text-4xl">Help runners find their next step.</h1>
-      <p className="mt-4 text-lg text-muted-foreground">We are exploring partnerships with running coaches, race organisers and brands. Start a conversation about a small pilot—not an off-the-shelf advertising package.</p>
+      <p className="mt-4 text-lg text-muted-foreground">We are exploring partnerships with running creators, coaches, race organisers and brands. Start a conversation about a small pilot—not an off-the-shelf advertising package.</p>
       <div className="my-8 divide-y divide-border border-y border-border">
         <section className="py-6">
           <h2 className="text-xl font-semibold">For coaches</h2>
           <p className="mt-2 text-muted-foreground">Discuss a pilot for relevant coaching enquiries. Availability, fit and a runner’s permission come before an introduction. Fees would be agreed before any paid pilot.</p>
           <Link href="/coaching/apply" className="mt-3 inline-block text-sm font-medium text-brand hover:underline">Just want a free directory listing? Apply here →</Link>
+        </section>
+        <section className="py-6">
+          <h2 className="text-xl font-semibold">For running creators</h2>
+          <p className="mt-2 text-muted-foreground">Bring an original training program or coaching offer to your audience through a shareable storefront. Start by discussing the creator pilot.</p>
+          <Link href="/for-creators" className="mt-3 inline-block text-sm font-medium text-brand hover:underline">Explore Anystride for creators →</Link>
         </section>
         <section className="py-6">
           <h2 className="text-xl font-semibold">For race organisers</h2>

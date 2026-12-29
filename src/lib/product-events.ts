@@ -25,6 +25,7 @@ export const PRODUCT_EVENTS = [
   "coach_contact_click",
   "partnership_enquiry",
   "race_hub_enquiry",
+  "creator_storefront_enquiry",
   "sign_up_start",
   "sign_up",
   "login",
@@ -67,6 +68,7 @@ const PUBLIC_PATH = /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/;
 export function enquiryProductEvent(kind: string, interest: unknown): ProductEvent {
   if (kind === "coach_match") return "coach_match_request";
   if (interest === "race_hub") return "race_hub_enquiry";
+  if (interest === "creator_storefront") return "creator_storefront_enquiry";
   return "partnership_enquiry";
 }
 
