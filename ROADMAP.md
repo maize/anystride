@@ -71,6 +71,8 @@ The GA weekly endpoint now returns `productEvents` with `eventCount` and `totalU
 | `plan_print` | Print dialog requested; not proof of printing |
 | `race_source_click` | Official event, verification or results link clicked |
 | `guide_plan_click` | A related plan opened from a guide |
+| `guide_cta_view` | A guide plan CTA was at least half visible; once per module per tab session |
+| `guide_cta_click` | A guide plan CTA primary or account link was clicked |
 
 Product events run only in production on `anystride.com` / `www.anystride.com`, respect DNT/GPC, and use a restricted parameter allowlist. No user-entered fitness values, dates, notes or contact details are added. Existing pageview/third-party analytics are unchanged. Production delivery still needs validation after deployment; local tests must not send real events.
 

@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { getAllGuides, getGuideBySlug } from "@/lib/guides";
 import { markdownAlternate } from "@/lib/markdown-alternate";
 import { getPlanBySlug } from "@/lib/plans";
+import { guidePlanCta } from "@/lib/guide-cta";
 import { PlanCard } from "@/components/PlanCard";
+import { GuidePlanCta } from "@/components/GuidePlanCta";
 import { JsonLd } from "@/components/JsonLd";
 
 /** Internal markdown links `[label](/path)` and `**bold**`. Plain text is returned unchanged. */
@@ -86,8 +88,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
     .filter((p) => p !== undefined);
 
   const url = `https://anystride.com/guides/${guide.slug}`;
-  const isPlanSelectionGuide = guide.slug === "how-to-choose-a-training-plan";
-  const isCadenceGuide = guide.slug === "running-cadence";
+  const planCta = guidePlanCta(guide.slug);
 
   return (
     <article className="mx-auto max-w-3xl px-5 py-12">
@@ -167,6 +168,8 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           <p key={i}>{renderGuideText(p)}</p>
         ))}
       </div>
+
+      {planCta ? <GuidePlanCta cta={planCta} position="top" /> : null}
 
       {guide.sections.map((section) => (
         <section key={section.heading} className="mt-10">
@@ -263,36 +266,6 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
         </section>
       )}
 
-      {/* Next step */}
-      <div className="mt-10 flex flex-col gap-3 rounded-xl border border-border bg-muted p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="font-semibold">
-            {isPlanSelectionGuide
-              ? "Compare the plans on your shortlist"
-              : isCadenceGuide
-                ? "Build a week that fits your running"
-                : "Get your personal numbers"}
-          </p>
-          <p className="mt-0.5 text-sm text-muted-foreground">
-            {isPlanSelectionGuide
-              ? "Compare weekly time, running days and what each plan expects before you start."
-              : isCadenceGuide
-                ? "Browse plans by distance and starting point, then use cadence only if it helps answer a specific form question."
-                : "Training paces, predicted times, and the plans that fit you."}
-          </p>
-        </div>
-        <Link
-          href={isPlanSelectionGuide ? "/compare" : isCadenceGuide ? "/plans" : "/calculator"}
-          className="shrink-0 rounded-full bg-brand px-5 py-2 text-sm font-medium text-brand-foreground hover:opacity-90"
-        >
-          {isPlanSelectionGuide
-            ? "Compare training plans →"
-            : isCadenceGuide
-              ? "Explore training plans →"
-              : "Open the calculator →"}
-        </Link>
-      </div>
-
       {/* FAQ */}
       <section className="mt-10">
         <h2 className="text-xl font-semibold tracking-tight">
@@ -321,6 +294,8 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           </div>
         </section>
       )}
+
+      {planCta ? <GuidePlanCta cta={planCta} position="bottom" /> : null}
     </article>
   );
 }
