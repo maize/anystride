@@ -35,6 +35,18 @@ function renderGuideText(text: string): ReactNode {
             {label}
           </Link>,
         );
+      } else if (href.startsWith("https://")) {
+        nodes.push(
+          <a
+            key={`a${part}`}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-brand underline underline-offset-4"
+          >
+            {label}
+          </a>,
+        );
       } else {
         nodes.push(<Fragment key={`r${part}`}>{match[0]}</Fragment>);
       }

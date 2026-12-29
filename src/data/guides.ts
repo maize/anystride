@@ -1218,7 +1218,7 @@ export const GUIDES: Guide[] = [
     description:
       "Treadmill vs outdoor running compared: effort at each pace, the 1% incline study, stride differences, and when each one fits your training plan.",
     targetQuery: "treadmill vs outdoor running / is treadmill running the same as outside",
-    updated: "2026-11-26",
+    updated: "2026-12-29",
     tldr:
       "Neither is better for every run. Pick the treadmill when you need a set pace, a safe place to run in the dark or on icy days, or a hill you don't have. Pick outdoor running when you are training for a road race, because only the road gives you its wind, turns and surfaces. Most runners in a plan do best with both.",
     intro: [
@@ -1243,8 +1243,16 @@ export const GUIDES: Guide[] = [
       {
         heading: "Is it easier to run outside or on a treadmill?",
         body: [
-          "At easy paces, about the same. At faster paces, the treadmill is a little easier unless you add incline. In Jones and Doust's 1996 study, nine trained male runners ran 6-minute bouts. At 2.92 and 3.33 m/s (about 9:11 and 8:03 per mile), road running cost the same oxygen as the treadmill at 0% or 1%. At 3.75 m/s (about 7:09 per mile) only 1% matched the road. At the two faster speeds, 1% or 2% matched, and at 5.0 m/s (about 5:22 per mile) the road fell between 1% and 2%.",
-          "That is a small study of short bouts in one group of runners. Room heat, airflow and belt calibration can change how a pace feels, so check your effort as well as the display.",
+          "At easy paces, about the same. At faster paces, the treadmill is a little easier unless you add incline. The next section covers the commonly cited 1% finding and the limits of that study.",
+          "Room heat, airflow and belt calibration can change how a pace feels, so check your effort as well as the display.",
+        ],
+      },
+      {
+        heading: "What treadmill incline is equivalent to running outside?",
+        body: [
+          "A 1% treadmill incline is the commonly cited match for running outside. [Jones and Doust, 1996](https://doi.org/10.1080/02640419608727717) reported that a 1% grade most accurately reflected the energetic cost of outdoor running (Journal of Sports Sciences 14(4):321-327).",
+          "The study has limits. Nine trained male runners ran 6-minute bouts at speeds from 2.92 to 5.0 m/s. At the two lowest speeds, 0% and 1% both did not differ significantly from road running.",
+          "At 3.75 m/s, only 1% matched the road. At 4.17 and 4.58 m/s, 1% or 2% matched. At 5.0 m/s, road running fell between 1% and 2%. Use 1% as a starting point, then check effort, heat and belt calibration.",
         ],
       },
       {
@@ -1253,7 +1261,7 @@ export const GUIDES: Guide[] = [
           "A treadmill pace and a road pace are not a promise of the same effort. Three things cause most of the gap:",
         ],
         bullets: [
-          "**Incline.** For easy running, 0% to 1% is close to the road in the study above. For tempo and faster work, 1% gets you nearer.",
+          "**Incline.** For easy running, 0% to 1% is close to the road in the 1996 study. For tempo and faster work, 1% gets you nearer.",
           "**Calibration.** Belts vary. If your watch and the display disagree, run by feel and heart rate rather than either number.",
           "**Heat.** Indoors there is less moving air to cool you. A fan and fluids help the same pace feel like the road.",
         ],
@@ -1283,7 +1291,7 @@ export const GUIDES: Guide[] = [
         bullets: [
           "Building toward a road race, where you need practice with turns, camber, wind and hills.",
           "Learning to hold a pace without a belt setting it for you.",
-          "Long runs for a marathon plan such as [Hal Higdon's Novice 1 marathon plan](/plans/higdon-marathon-novice-1) or the race-pace work in [Pfitz 18/55](/plans/pfitzinger-18-55), when conditions allow.",
+          "Long runs for a marathon plan such as [Hal Higdon's Novice 1 marathon plan](/plans/higdon-marathon-novice-1) or the race-pace work in [Pfitz 18/55](/plans/pfitzinger-18-55), when conditions allow. Compare [free marathon training plans](/training-plans/marathon) if you still need to pick a program.",
         ],
         closing: [
           "Drawback: weather, traffic and light decide when you can run, and stop-and-go routes make exact paces hard.",
@@ -1308,6 +1316,10 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
+      {
+        q: "What treadmill incline is equivalent to running outside?",
+        a: "A 1% treadmill incline is the commonly cited match for running outside. [Jones and Doust, 1996](https://doi.org/10.1080/02640419608727717), Journal of Sports Sciences 14(4):321-327, found that a 1% grade most accurately reflected the energetic cost of outdoor running. The study used nine trained male runners, 6-minute bouts, and speeds from 2.92 to 5.0 m/s. At the two lowest speeds, 0% and 1% both did not differ significantly from road running.",
+      },
       {
         q: "Is it easier to run outside or on a treadmill?",
         a: "At easy paces they cost about the same energy. At about 7:10 per mile and faster, a treadmill at 0% is slightly easier because there is no air resistance; about 1% incline brings it closer to the road.",
@@ -1334,8 +1346,8 @@ export const GUIDES: Guide[] = [
     sources: [
       {
         label:
-          "Jones and Doust (1996), A 1% treadmill grade most accurately reflects the energetic cost of outdoor running",
-        url: "https://pubmed.ncbi.nlm.nih.gov/8887211/",
+          "Jones and Doust (1996), A 1% treadmill grade most accurately reflects the energetic cost of outdoor running, Journal of Sports Sciences 14(4):321-327",
+        url: "https://doi.org/10.1080/02640419608727717",
       },
       {
         label:
