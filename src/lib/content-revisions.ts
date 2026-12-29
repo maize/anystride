@@ -9,3 +9,4 @@ export const homeContentRevision = "2026-11-05";
 export const forCoachesContentRevision = "2026-11-25";
 export const planAnswersRevision = "2026-11-23";
 export const pfitzHansonsRevision = "2026-11-22";
+export const marathonHubRevision = "2026-12-29";

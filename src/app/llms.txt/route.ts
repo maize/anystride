@@ -114,6 +114,8 @@ Not for: runners who need direct Garmin or COROS workout delivery today; coaches
 
 ## Training resources
 - [Free training plans](https://anystride.com/plans): schedules for 5K through marathon.
+- [Free marathon training plans and programs](https://anystride.com/training-plans/marathon): method overviews of Hal Higdon Marathon Novice 1, Hansons Marathon Method and Pfitzinger 18/55, with links to official sources. Full marathon schedules are not hosted here.
+- [Free half marathon training plans](https://anystride.com/training-plans/half-marathon): Hal Higdon Half Marathon Novice 1 and Intermediate 1 method overviews, with links to official sources. Full half-marathon schedules are not hosted here.
 - [Running guides](https://anystride.com/guides): general training information and sources.
 - [Editorial standards](https://anystride.com/editorial): responsibility, sourcing and corrections.
 - [Privacy](https://anystride.com/privacy): account and activity data handling.

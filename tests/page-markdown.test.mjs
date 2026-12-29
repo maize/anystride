@@ -49,6 +49,10 @@ test("llms.txt lists every guide, markdown mirrors, and the published limit", ()
     assert.match(text, new RegExp(`markdown: https://anystride\\.com${path === "/" ? "/index" : path}\\.md`));
   }
   assert.equal(getAllSitePaths().some((path) => path.endsWith(".md")), false);
+  assert.match(text, /https:\/\/anystride\.com\/training-plans\/marathon/);
+  assert.match(text, /https:\/\/anystride\.com\/training-plans\/half-marathon/);
+  assert.match(text, /Full marathon schedules are not hosted here/);
+  assert.doesNotMatch(llmsFullText(), /# Free marathon training plans and programs/);
 });
 
 test("city titles stay within 60 characters and answers use the directory count", () => {
