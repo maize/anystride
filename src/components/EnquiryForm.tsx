@@ -11,17 +11,18 @@ const subscribe = () => () => {};
 const hydrated = () => true;
 const server = () => false;
 
-export function EnquiryForm({ kind, pilot }: { kind: EnquiryKind; pilot?: "race_hub" }) {
+export function EnquiryForm({ kind, pilot }: { kind: EnquiryKind; pilot?: "race_hub" | "creator_storefront" }) {
   const ready = useSyncExternalStore(subscribe, hydrated, server);
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
   const [error, setError] = useState("");
   const [format, setFormat] = useState("online");
-  const [interest, setInterest] = useState<PartnerInterest | "">(pilot === "race_hub" ? "race_hub" : "");
+  const [interest, setInterest] = useState<PartnerInterest | "">(pilot ?? "");
   const feedback = useRef<HTMLDivElement>(null);
   const inFlight = useRef(false);
   const attempt = useRef<{ payload: string; id: string } | null>(null);
   const runner = kind === "coach_match";
   const raceHub = !runner && interest === "race_hub";
+  const creator = !runner && interest === "creator_storefront";
 
   useEffect(() => {
     if (status === "error" || status === "done") feedback.current?.focus();
@@ -63,10 +64,12 @@ export function EnquiryForm({ kind, pilot }: { kind: EnquiryKind; pilot?: "race_
           ? "It is with Anystride for review. We have not shared your details with a coach. A match is not guaranteed, and this is not a booking."
           : raceHub
               ? "Your race hub request is with Anystride for review. No hub has been commissioned. Scope, timing and price would be agreed separately before work begins."
-              : "It is with Anystride for review. No payment, placement or campaign has been booked. Any scope and price will be agreed separately."}
+              : creator
+                ? "Your creator pilot application is with Anystride for review. No storefront has been published and no payment has been taken. We can discuss your offer, qualifications and next steps before you start selling."
+                : "It is with Anystride for review. No payment, placement or campaign has been booked. Any scope and price will be agreed separately."}
       </p>
-      <Link href={runner ? "/coaching" : "/"} className="mt-5 inline-block text-sm font-medium text-brand hover:underline">
-        {runner ? "Browse coaches while you wait →" : "Back to Anystride →"}
+      <Link href={runner ? "/coaching" : creator ? "/for-creators/example" : "/"} className="mt-5 inline-block text-sm font-medium text-brand hover:underline">
+        {runner ? "Browse coaches while you wait →" : creator ? "Explore the example storefront →" : "Back to Anystride →"}
       </Link>
     </div>
   );
@@ -75,7 +78,7 @@ export function EnquiryForm({ kind, pilot }: { kind: EnquiryKind; pilot?: "race_
     <form onSubmit={submit} action="/api/enquiries" method="post" className="rounded-xl border border-border p-6" aria-busy={status === "submitting"}>
       <noscript><p className="mb-4">This form needs JavaScript. Email <a href="mailto:hello@anystride.com" className="underline">hello@anystride.com</a> instead.</p></noscript>
       <fieldset disabled={status === "submitting"} className="grid gap-5 sm:grid-cols-2">
-        <legend className="sr-only">{runner ? "Coach matching enquiry" : raceHub ? "Race hub enquiry" : "Partnership enquiry"}</legend>
+        <legend className="sr-only">{runner ? "Coach matching enquiry" : raceHub ? "Race hub enquiry" : creator ? "Creator pilot application" : "Partnership enquiry"}</legend>
         <label className="text-sm font-medium">Name
           <input name="name" required maxLength={120} autoComplete="name" className={field} />
         </label>
@@ -98,18 +101,18 @@ export function EnquiryForm({ kind, pilot }: { kind: EnquiryKind; pilot?: "race_
             <input name="location" required={format === "local"} maxLength={120} autoComplete="address-level2" className={field} />
           </label>
         </> : <>
-          {pilot === "race_hub" ? <input type="hidden" name="interest" value="race_hub" /> : <label className="text-sm font-medium sm:col-span-2">Partnership interest
+          {pilot ? <input type="hidden" name="interest" value={pilot} /> : <label className="text-sm font-medium sm:col-span-2">Partnership interest
             <select name="interest" required value={interest} onChange={(event) => setInterest(event.target.value as PartnerInterest)} className={field}>
               <option value="" disabled>Choose an option</option>
               {Object.entries(PARTNER_TYPES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>}
-          <label className="text-sm font-medium sm:col-span-2">{raceHub ? "Race or organisation name" : "Organisation or coaching business"}
+          <label className="text-sm font-medium sm:col-span-2">{raceHub ? "Race or organisation name" : creator ? "Creator or running brand name" : "Organisation or coaching business"}
             <input name="organisation" required maxLength={160} autoComplete="organization" className={field} />
           </label>
-          <label className="text-sm font-medium sm:col-span-2">{raceHub ? "Tell us about your race and what runners need" : "What would you like to discuss?"}
+          <label className="text-sm font-medium sm:col-span-2">{raceHub ? "Tell us about your race and what runners need" : creator ? "Tell us about your audience and what you want to sell" : "What would you like to discuss?"}
             <textarea name="message" required maxLength={1000} rows={4} className={field} aria-describedby="enquiry-message-help" />
-            <span id="enquiry-message-help" className="mt-2 block text-xs font-normal text-muted-foreground">{raceHub ? "Include your event website, distance and planned date if known. " : "Include your event or business website if useful. "}No sensitive personal information, please. Up to 1,000 characters.</span>
+            <span id="enquiry-message-help" className="mt-2 block text-xs font-normal text-muted-foreground">{raceHub ? "Include your event website, distance and planned date if known. " : creator ? "Include a public social profile or website, your audience size, the original plan or service you would offer, and your coaching experience or coach partner. " : "Include your event or business website if useful. "}No sensitive personal information, please. Up to 1,000 characters.</span>
           </label>
         </>}
         <div hidden aria-hidden="true">
@@ -123,7 +126,7 @@ export function EnquiryForm({ kind, pilot }: { kind: EnquiryKind; pilot?: "race_
       <p className="mt-4 text-xs text-muted-foreground">Read our <Link href="/privacy" className="underline underline-offset-4">privacy policy</Link>. You can request removal by emailing hello@anystride.com.</p>
       {status === "error" && <div ref={feedback} role="alert" tabIndex={-1} className="mt-5 rounded-lg border border-border bg-muted p-4 text-sm">{error} <a href="mailto:hello@anystride.com" className="underline">Email Anystride</a></div>}
       <button disabled={!ready || status === "submitting"} type="submit" className="mt-6 rounded-full bg-brand px-6 py-2 text-base font-semibold text-brand-foreground transition-colors duration-300 ease-stride hover:bg-brand/90 disabled:cursor-wait disabled:opacity-60">
-        {status === "submitting" ? "Sending…" : runner ? "Request a conversation" : raceHub ? "Discuss a race hub" : "Send partnership enquiry"}
+        {status === "submitting" ? "Sending…" : runner ? "Request a conversation" : raceHub ? "Discuss a race hub" : creator ? "Apply to the creator pilot" : "Send partnership enquiry"}
       </button>
       <p className="mt-3 text-xs text-muted-foreground">Prefer email? <a href="mailto:hello@anystride.com" className="underline underline-offset-4">hello@anystride.com</a></p>
     </form>

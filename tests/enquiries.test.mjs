@@ -110,12 +110,15 @@ test("new pages are canonical and commercial analytics omit lead details", () =>
   assert.ok(getAllSitePaths().includes("/partners"));
   assert.ok(!getAllSitePaths().includes("/clinics"));
   assert.ok(getAllSitePaths().includes("/partners/race-hubs"));
+  assert.ok(getAllSitePaths().includes("/for-creators"));
+  assert.ok(!getAllSitePaths().includes("/for-creators/example"));
   const { productEventParameters } = load("src/lib/product-events.ts");
   const safe = productEventParameters({ ...sample, coach_slug: "test-coach", message: "private message" });
   assert.deepEqual(JSON.parse(JSON.stringify(safe)), { coach_slug: "test-coach" });
 });
 
 const hub = { ...partner, interest: "race_hub" };
+const creator = { ...partner, interest: "creator_storefront", organisation: "Example Running Creator", message: "I have an original half marathon plan and a coaching partner." };
 
 test("retired clinic interests are rejected and race hubs need an organisation and message", () => {
   const { parseEnquiry } = load("src/lib/enquiries.ts");
@@ -133,7 +136,7 @@ test("retired clinic interests are rejected and race hubs need an organisation a
 });
 
 test("pilot requests pass only validated fields to the existing private store", async () => {
-  for (const body of [hub]) {
+  for (const body of [hub, creator]) {
     let saved;
     const { POST } = route({ save: async (enquiry) => { saved = enquiry; return "created"; } });
     const response = await POST(request({ ...body, payment: "never store", participantList: "never store" }));
@@ -147,11 +150,33 @@ test("pilot requests pass only validated fields to the existing private store", 
   }
 });
 
+test("creator enquiries require consent, a creator name and a bounded message", () => {
+  const { parseEnquiry } = load("src/lib/enquiries.ts");
+  const accepted = parseEnquiry({ ...creator, followerEmails: ["private@example.test"], unapprovedProduct: true }).enquiry;
+  assert.deepEqual(JSON.parse(JSON.stringify(accepted.details)), { organisation: creator.organisation, interest: "creator_storefront", message: creator.message });
+  for (const body of [{ ...creator, consent: false }, { ...creator, organisation: "" }, { ...creator, message: "" }, { ...creator, message: "x".repeat(1001) }]) {
+    assert.ok(parseEnquiry(body).error);
+  }
+});
+
+test("the fictional creator catalog cannot be used as a checkout offer", () => {
+  const { creatorExample } = load("src/lib/creator-example.ts");
+  const { storefrontId } = load("src/lib/storefront-input.ts", { "server-only": {} });
+  assert.equal(creatorExample.profile.published, false);
+  assert.equal(creatorExample.offers.length, 3);
+  for (const offer of creatorExample.offers) {
+    assert.equal(offer.available, false);
+    assert.equal(offer.status, "pending");
+    assert.throws(() => storefrontId(offer.id), (error) => error.status === 400);
+  }
+});
+
 test("pilot analytics classify outcomes without passing any form answers", () => {
   const { enquiryProductEvent, PRODUCT_EVENTS, productEventParameters } = load("src/lib/product-events.ts");
   for (const [kind, interest, expected] of [
     ["coach_match", undefined, "coach_match_request"],
     ["partnership", "race_hub", "race_hub_enquiry"],
+    ["partnership", "creator_storefront", "creator_storefront_enquiry"],
     ["partnership", "race", "partnership_enquiry"],
   ]) {
     assert.equal(enquiryProductEvent(kind, interest), expected);

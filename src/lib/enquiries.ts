@@ -7,6 +7,7 @@ export const COACH_FORMATS = { online: "Online", local: "In person", either: "Ei
 export const PARTNER_TYPES = {
   coach: "Coaching enquiries", race: "Race promotion", brand: "Editorial sponsorship",
   race_hub: "Race preparation hub",
+  creator_storefront: "Running creator storefront",
 } as const;
 export type PartnerInterest = keyof typeof PARTNER_TYPES;
 export type EnquiryKind = "coach_match" | "partnership";
