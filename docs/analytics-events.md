@@ -160,7 +160,7 @@ Do not mark `homepage_cta_exposure` or `homepage_cta_click` as key events.
 
 ## Guide plan CTA
 
-Every `/guides/[slug]` page shows the same compact module after the intro and again at the end of the article. The primary link is a clean plan URL such as `/plans/bridge-to-10k`, or `/#plan-finder` when the guide has no single plan fit. Those hrefs have no query string or UTM parameters. The secondary link is `/account/sign-up?next=/plans/<slug>` when a plan is mapped, otherwise `/account/sign-up`. Attribution uses the events below, not campaign parameters.
+Every `/guides/[slug]` page shows the same compact module after the intro and again at the end of the article. The default primary link is `/#plan-finder`. Only a guide that is literally about a full plan maps to that plan: `/guides/couch-to-5k-guide` to `/plans/couch-to-5k`, and `/guides/base-building-for-runners` to `/plans/base-building-4-week`. A guide missing from that map uses the finder. Those hrefs have no query string or UTM parameters. The secondary link is `/account/sign-up?next=/plans/<slug>` when a plan is mapped, otherwise `/account/sign-up`. The bottom module also keeps the old next-step text link (`/calculator`, or `/compare` and `/plans` on the two guides that used those destinations). That extra link is not tracked. Attribution uses the events below, not campaign parameters.
 
 | Event | When it fires | Params |
 | --- | --- | --- |

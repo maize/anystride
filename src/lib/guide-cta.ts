@@ -16,34 +16,12 @@ export {
 const GUIDE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**
- * Obvious plan fits only. Guides that cover several distances, general form,
- * weather or recovery without a single next plan use the homepage plan finder.
- * `null` means the finder.
+ * Only guides that are literally about a full Anystride plan.
+ * Every other guide, including guides added later, uses the plan finder.
  */
-export const GUIDE_PLAN_CTA_MAP: Record<string, string | null> = {
-  "how-long-to-train-for-a-race": null,
-  "training-paces-explained": null,
-  "how-to-choose-a-training-plan": null,
+export const GUIDE_PLAN_CTA_MAP: Record<string, string> = {
   "couch-to-5k-guide": "couch-to-5k",
-  "fueling-for-long-runs": "higdon-marathon-novice-1",
-  "marathon-taper": "higdon-marathon-novice-1",
-  "hitting-the-wall-marathon": "higdon-marathon-novice-1",
-  "running-in-heat": null,
-  "strength-training-for-runners": null,
-  "running-cadence": null,
-  "run-walk-method": "couch-to-5k",
-  "negative-splits": null,
-  "what-is-a-tempo-run": "bridge-to-10k",
-  "rest-days-for-runners": null,
-  "treadmill-vs-outdoor-running": null,
   "base-building-for-runners": "base-building-4-week",
-  "hill-training-for-runners": null,
-  "injury-prevention-for-runners": null,
-  "interval-training-for-runners": "higdon-10k-intermediate",
-  "running-in-cold-weather": null,
-  "post-marathon-recovery": "base-building-4-week",
-  "heart-rate-training-for-runners": null,
-  "how-to-breathe-while-running": null,
 };
 
 export function isGuideSlug(value: string) {
@@ -54,47 +32,57 @@ export function isCleanPublicHref(href: string) {
   return href.startsWith("/") && !href.startsWith("//") && !href.includes("?") && !href.includes("utm_");
 }
 
-function mappedPlanSlug(guideSlug: string) {
-  if (!Object.hasOwn(GUIDE_PLAN_CTA_MAP, guideSlug)) return undefined;
-  return GUIDE_PLAN_CTA_MAP[guideSlug];
+/** Internal links the old guide “Next step” block used. Shown on the bottom CTA only. */
+export function guideCtaExtraLink(guideSlug: string) {
+  if (guideSlug === "how-to-choose-a-training-plan") {
+    return { href: "/compare", label: "Compare training plans" };
+  }
+  if (guideSlug === "running-cadence") {
+    return { href: "/plans", label: "Browse training plans" };
+  }
+  return { href: "/calculator", label: "Open the pace calculator" };
+}
+
+function finderCta(guideSlug: string, extra: { href: string; label: string }): GuidePlanCtaCopy | null {
+  if (!isCleanPublicHref(PLAN_FINDER_HREF) || !isCleanPublicHref(extra.href)) return null;
+  return {
+    guideSlug,
+    primaryTarget: "finder",
+    primaryHref: PLAN_FINDER_HREF,
+    primaryLabel: "Find my plan",
+    title: "Find a free training plan that fits you",
+    body: "Answer a few questions about your running.",
+    accountHref: "/account/sign-up",
+    accountLabel: "Create a free account",
+    extraHref: extra.href,
+    extraLabel: extra.label,
+  };
 }
 
 /** Server-ready copy for the shared guide CTA. Unknown guides return null. */
 export function guidePlanCta(guideSlug: string): GuidePlanCtaCopy | null {
   if (!isGuideSlug(guideSlug) || !getGuideBySlug(guideSlug)) return null;
-  const planSlug = mappedPlanSlug(guideSlug);
-  if (planSlug === undefined) return null;
+  const extra = guideCtaExtraLink(guideSlug);
+  const planSlug = Object.hasOwn(GUIDE_PLAN_CTA_MAP, guideSlug) ? GUIDE_PLAN_CTA_MAP[guideSlug] : null;
 
   if (planSlug) {
     const plan = getPlanBySlug(planSlug);
     const href = planPagePath(planSlug);
-    if (!plan || !href || !isCleanPublicHref(href)) return null;
-    const explainer = plan.kind === "explainer";
-    return {
-      guideSlug,
-      primaryTarget: "plan",
-      primaryHref: href,
-      primaryLabel: "Start this plan",
-      eyebrow: "Free training plan",
-      title: `Start ${plan.name}`,
-      body: explainer
-        ? "Set a start date on the plan page and download week markers. Daily workouts from the book are not included."
-        : "Set a start date on the plan page. Progress stays in this browser. No account is required.",
-      accountHref: planSignUpHref(href),
-      accountLabel: "Save it with a free account",
-    };
+    if (plan?.kind === "full" && href && isCleanPublicHref(href) && isCleanPublicHref(extra.href)) {
+      return {
+        guideSlug,
+        primaryTarget: "plan",
+        primaryHref: href,
+        primaryLabel: "Start this plan",
+        title: `Start ${plan.name} free`,
+        body: "A free schedule you can start today.",
+        accountHref: planSignUpHref(href),
+        accountLabel: "Save it with a free account",
+        extraHref: extra.href,
+        extraLabel: extra.label,
+      };
+    }
   }
 
-  if (!isCleanPublicHref(PLAN_FINDER_HREF)) return null;
-  return {
-    guideSlug,
-    primaryTarget: "finder",
-    primaryHref: PLAN_FINDER_HREF,
-    primaryLabel: "Find a training plan",
-    eyebrow: "Free training plans",
-    title: "Find a free plan",
-    body: "A few questions on the homepage match a plan to your distance, mileage and running days. No account needed.",
-    accountHref: "/account/sign-up",
-    accountLabel: "Create a free account",
-  };
+  return finderCta(guideSlug, extra);
 }

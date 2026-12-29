@@ -11,51 +11,63 @@ const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "ut
 const homepage = readFileSync(new URL("../src/lib/homepage-cta.ts", import.meta.url), "utf8");
 const markdown = readFileSync(new URL("../src/lib/page-markdown.ts", import.meta.url), "utf8");
 
-test("every guide maps to a clean plan or finder CTA and reuses plan sign-up next paths", () => {
+test("guides default to the finder, and only full-plan guides map to a plan", () => {
   const { getAllGuides } = load("src/lib/guides.ts");
   const { getPlanBySlug } = load("src/lib/plans.ts");
   const {
     GUIDE_PLAN_CTA_MAP,
     guidePlanCta,
+    guideCtaExtraLink,
     isCleanPublicHref,
   } = load("src/lib/guide-cta.ts");
-  const guides = getAllGuides();
-  assert.equal(guides.length, Object.keys(GUIDE_PLAN_CTA_MAP).length);
-  for (const guide of guides) {
-    assert.equal(Object.hasOwn(GUIDE_PLAN_CTA_MAP, guide.slug), true, guide.slug);
+  assert.deepEqual(JSON.parse(JSON.stringify(GUIDE_PLAN_CTA_MAP)), {
+    "couch-to-5k-guide": "couch-to-5k",
+    "base-building-for-runners": "base-building-4-week",
+  });
+  for (const [guideSlug, planSlug] of Object.entries(GUIDE_PLAN_CTA_MAP)) {
+    assert.equal(getPlanBySlug(planSlug).kind, "full", `${guideSlug} -> ${planSlug}`);
+  }
+  for (const guide of getAllGuides()) {
     const cta = guidePlanCta(guide.slug);
     assert.ok(cta, guide.slug);
     assert.equal(cta.guideSlug, guide.slug);
     assert.equal(isCleanPublicHref(cta.primaryHref), true, cta.primaryHref);
     assert.equal(cta.primaryHref.includes("?"), false);
     assert.equal(cta.primaryHref.includes("utm_"), false);
+    assert.equal(cta.body.includes("Set a start date"), false);
+    assert.equal(cta.body.includes("Progress stays in this browser"), false);
+    assert.equal(cta.body.includes("."), true);
+    assert.equal(cta.body.split(".").filter(Boolean).length, 1);
+    const extra = guideCtaExtraLink(guide.slug);
+    assert.equal(cta.extraHref, extra.href);
+    assert.equal(isCleanPublicHref(cta.extraHref), true);
     if (cta.primaryTarget === "plan") {
-      const planSlug = GUIDE_PLAN_CTA_MAP[guide.slug];
-      const plan = getPlanBySlug(planSlug);
-      assert.ok(plan, planSlug);
+      const plan = getPlanBySlug(GUIDE_PLAN_CTA_MAP[guide.slug]);
+      assert.equal(plan.kind, "full");
       assert.equal(cta.primaryHref, `/plans/${plan.slug}`);
       assert.equal(cta.accountHref, `/account/sign-up?next=${encodeURIComponent(`/plans/${plan.slug}`)}`);
       assert.equal(cta.primaryLabel, "Start this plan");
-      if (plan.kind === "explainer") {
-        assert.match(cta.body, /week markers/);
-        assert.match(cta.body, /Daily workouts from the book are not included/);
-      } else {
-        assert.match(cta.body, /No account is required/);
-        assert.equal(cta.body.includes("week markers"), false);
-      }
+      assert.equal(cta.title, `Start ${plan.name} free`);
+      assert.equal(cta.body, "A free schedule you can start today.");
     } else {
       assert.equal(cta.primaryTarget, "finder");
       assert.equal(cta.primaryHref, "/#plan-finder");
       assert.equal(cta.accountHref, "/account/sign-up");
-      assert.equal(cta.primaryLabel, "Find a training plan");
+      assert.equal(cta.primaryLabel, "Find my plan");
+      assert.equal(cta.title, "Find a free training plan that fits you");
+      assert.equal(cta.body, "Answer a few questions about your running.");
     }
   }
-  assert.equal(guidePlanCta("what-is-a-tempo-run").primaryHref, "/plans/bridge-to-10k");
-  assert.equal(guidePlanCta("fueling-for-long-runs").primaryHref, "/plans/higdon-marathon-novice-1");
-  assert.equal(guidePlanCta("how-to-choose-a-training-plan").primaryHref, "/#plan-finder");
-  assert.equal(guidePlanCta("post-marathon-recovery").primaryHref, "/plans/base-building-4-week");
+  assert.equal(guidePlanCta("what-is-a-tempo-run").primaryHref, "/#plan-finder");
+  assert.equal(guidePlanCta("fueling-for-long-runs").primaryHref, "/#plan-finder");
+  assert.equal(guidePlanCta("marathon-taper").primaryHref, "/#plan-finder");
+  assert.equal(guidePlanCta("couch-to-5k-guide").primaryHref, "/plans/couch-to-5k");
+  assert.equal(guidePlanCta("base-building-for-runners").primaryHref, "/plans/base-building-4-week");
+  assert.equal(guideCtaExtraLink("what-is-a-tempo-run").href, "/calculator");
+  assert.equal(guideCtaExtraLink("how-to-choose-a-training-plan").href, "/compare");
+  assert.equal(guideCtaExtraLink("running-cadence").href, "/plans");
   assert.equal(guidePlanCta("missing-guide"), null);
-  assert.equal(isCleanPublicHref("/plans/bridge-to-10k?utm_source=guide"), false);
+  assert.equal(isCleanPublicHref("/plans/couch-to-5k?utm_source=guide"), false);
 });
 
 test("guide pages place the shared CTA after the intro and at the end, outside FAQ and structured data", () => {
@@ -72,9 +84,6 @@ test("guide pages place the shared CTA after the intro and at the end, outside F
   assert.ok(faq > sections && related > faq && bottom > related);
   assert.equal(page.slice(faq, related).includes("GuidePlanCta"), false);
   assert.ok(jsonLd < h1);
-  assert.equal(page.includes("Get your personal numbers"), false);
-  assert.equal(page.includes("Open the calculator"), false);
-  assert.equal(page.includes("Compare training plans"), false);
   assert.equal((page.match(/<GuidePlanCta /g) ?? []).length, 2);
   assert.equal(page.match(/<h1\b/g).length, 1);
   assert.equal(/<h[1-3]\b/.test(moduleSource), false);
@@ -83,7 +92,12 @@ test("guide pages place the shared CTA after the intro and at the end, outside F
   assert.match(moduleSource, /threshold: 0\.5/);
   assert.match(moduleSource, /guide_cta_view/);
   assert.match(moduleSource, /guide_cta_click/);
-  assert.match(css, /\.guide-plan-cta \{\n {2}min-height: 248px;/);
+  assert.match(moduleSource, /compact \? null/);
+  assert.match(moduleSource, /guide-plan-cta-top px-3 py-3/);
+  assert.match(css, /\.guide-plan-cta-top \{\n {2}min-height: 168px;/);
+  assert.match(css, /\.guide-plan-cta-bottom \{\n {2}min-height: 248px;/);
+  assert.match(css, /\.guide-plan-cta-top \{ min-height: 130px; \}/);
+  assert.match(css, /\.guide-plan-cta-bottom \{ min-height: 210px; \}/);
   assert.equal(homepage.includes("guide_cta"), false);
   assert.equal(markdown.includes("GuidePlanCta"), false);
   assert.equal(markdown.includes("guide-plan-cta"), false);
@@ -97,31 +111,45 @@ test("the guide CTA renders as an aside without heading tags or tracked query st
     },
     "@/lib/analytics": { trackProductEvent: () => {}, trackProductEventOnce: () => {} },
   });
-  const tempo = renderToStaticMarkup(createElement(GuidePlanCta, {
+  const tempoTop = renderToStaticMarkup(createElement(GuidePlanCta, {
     cta: guidePlanCta("what-is-a-tempo-run"),
     position: "top",
   }));
-  assert.match(tempo, /<aside\b/);
-  assert.match(tempo, /data-guide-cta="top"/);
-  assert.match(tempo, /href="\/plans\/bridge-to-10k"/);
-  assert.match(tempo, /href="\/account\/sign-up\?next=%2Fplans%2Fbridge-to-10k"/);
-  assert.match(tempo, /Start this plan/);
-  assert.match(tempo, /Save it with a free account/);
-  assert.equal(/<h[1-3]\b/.test(tempo), false);
-  assert.equal(tempo.includes("utm_"), false);
+  assert.match(tempoTop, /<aside\b/);
+  assert.match(tempoTop, /data-guide-cta="top"/);
+  assert.match(tempoTop, /Find a free training plan that fits you/);
+  assert.match(tempoTop, /href="\/#plan-finder"/);
+  assert.match(tempoTop, /Find my plan/);
+  assert.match(tempoTop, /href="\/account\/sign-up"/);
+  assert.equal(tempoTop.includes("/calculator"), false);
+  assert.equal(/<h[1-3]\b/.test(tempoTop), false);
+  assert.equal(tempoTop.includes("utm_"), false);
+  const tempoBottom = renderToStaticMarkup(createElement(GuidePlanCta, {
+    cta: guidePlanCta("what-is-a-tempo-run"),
+    position: "bottom",
+  }));
+  assert.match(tempoBottom, /href="\/calculator"/);
+  assert.match(tempoBottom, /Open the pace calculator/);
   const chooser = renderToStaticMarkup(createElement(GuidePlanCta, {
     cta: guidePlanCta("how-to-choose-a-training-plan"),
     position: "bottom",
   }));
   assert.match(chooser, /href="\/#plan-finder"/);
-  assert.match(chooser, /href="\/account\/sign-up"/);
+  assert.match(chooser, /href="\/compare"/);
   assert.equal(chooser.includes("/#plan-finder?"), false);
-  const fueling = renderToStaticMarkup(createElement(GuidePlanCta, {
-    cta: guidePlanCta("fueling-for-long-runs"),
+  const cadence = renderToStaticMarkup(createElement(GuidePlanCta, {
+    cta: guidePlanCta("running-cadence"),
+    position: "bottom",
+  }));
+  assert.match(cadence, /href="\/plans"/);
+  const couch = renderToStaticMarkup(createElement(GuidePlanCta, {
+    cta: guidePlanCta("couch-to-5k-guide"),
     position: "top",
   }));
-  assert.match(fueling, /week markers/);
-  assert.match(fueling, /Daily workouts from the book are not included/);
+  assert.match(couch, /Start Couch to 5K free/);
+  assert.match(couch, /href="\/plans\/couch-to-5k"/);
+  assert.match(couch, /href="\/account\/sign-up\?next=%2Fplans%2Fcouch-to-5k"/);
+  assert.equal(couch.includes("week markers"), false);
 });
 
 test("guide CTA analytics keep slug, position and target and drop personal fields", () => {
@@ -129,10 +157,10 @@ test("guide CTA analytics keep slug, position and target and drop personal field
   const { guideCtaParameters } = load("src/lib/guide-cta-params.ts");
   assert.ok(PRODUCT_EVENTS.includes("guide_cta_view"));
   assert.ok(PRODUCT_EVENTS.includes("guide_cta_click"));
-  assert.deepEqual(JSON.parse(JSON.stringify(guideCtaParameters("what-is-a-tempo-run", "top", "plan"))), {
+  assert.deepEqual(JSON.parse(JSON.stringify(guideCtaParameters("what-is-a-tempo-run", "top", "finder"))), {
     guide_slug: "what-is-a-tempo-run",
     cta_position: "top",
-    cta_target: "plan",
+    cta_target: "finder",
   });
   const safe = productEventParameters({
     guide_slug: "what-is-a-tempo-run",

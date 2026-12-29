@@ -9,11 +9,12 @@ export interface GuidePlanCtaCopy {
   primaryTarget: Exclude<GuideCtaTarget, "account">;
   primaryHref: string;
   primaryLabel: string;
-  eyebrow: string;
   title: string;
   body: string;
   accountHref: string;
   accountLabel: string;
+  extraHref: string;
+  extraLabel: string;
 }
 
 export function guideCtaParameters(guideSlug: string, position: GuideCtaPosition, target: GuideCtaTarget) {

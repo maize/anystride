@@ -140,11 +140,15 @@ body::before {
 }
 
 /* Server-rendered guide plan CTA. Min-height matches the idle module so hydration cannot shift the article. */
-.guide-plan-cta {
+.guide-plan-cta-top {
+  min-height: 168px;
+}
+.guide-plan-cta-bottom {
   min-height: 248px;
 }
 @media (min-width: 640px) {
-  .guide-plan-cta { min-height: 196px; }
+  .guide-plan-cta-top { min-height: 130px; }
+  .guide-plan-cta-bottom { min-height: 210px; }
 }
 
 /* Server-rendered plan start card. Min-height matches the idle card so hydration cannot shift the intro. */

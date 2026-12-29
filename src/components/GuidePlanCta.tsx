@@ -25,6 +25,7 @@ export function GuidePlanCta({
   position: GuideCtaPosition;
 }) {
   const root = useRef<HTMLElement>(null);
+  const compact = position === "top";
 
   useEffect(() => {
     const node = root.current;
@@ -49,18 +50,17 @@ export function GuidePlanCta({
   return (
     <aside
       ref={root}
-      className="guide-plan-cta mt-8 rounded-xl border border-border bg-muted p-5 print:hidden sm:p-6"
+      className={`guide-plan-cta mt-6 rounded-xl border border-border bg-muted print:hidden ${compact ? "guide-plan-cta-top px-3 py-3" : "guide-plan-cta-bottom p-4 sm:p-5"}`}
       aria-label="Free training plan"
       data-guide-cta={position}
       data-guide-cta-target={cta.primaryTarget}
     >
-      <div className="text-sm font-medium text-muted-foreground">{cta.eyebrow}</div>
-      <div className="mt-1 text-xl font-semibold tracking-tight">{cta.title}</div>
-      <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{cta.body}</p>
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="text-lg font-semibold tracking-tight">{cta.title}</div>
+      <p className="mt-1 max-w-xl text-sm leading-snug text-muted-foreground">{cta.body}</p>
+      <div className={`flex flex-col sm:flex-row sm:flex-wrap sm:items-center ${compact ? "mt-2 gap-1.5" : "mt-3 gap-2.5"}`}>
         <Link
           href={cta.primaryHref}
-          className="action-primary w-full sm:w-auto"
+          className={`action-primary w-full sm:w-auto ${compact ? "min-h-11 px-5 py-2.5 text-sm" : ""}`}
           data-guide-cta-action={cta.primaryTarget}
           onClick={() => trackClick(cta.primaryTarget)}
         >
@@ -68,13 +68,20 @@ export function GuidePlanCta({
         </Link>
         <Link
           href={cta.accountHref}
-          className="action-link justify-center sm:justify-start"
+          className={`action-link justify-center sm:justify-start ${compact ? "py-1.5" : "py-2"}`}
           data-guide-cta-action="account"
           onClick={() => trackClick("account")}
         >
           {cta.accountLabel}
         </Link>
       </div>
+      {compact ? null : (
+        <p className="mt-3 text-sm">
+          <Link href={cta.extraHref} className="inline-flex min-h-11 items-center text-muted-foreground underline underline-offset-4 hover:text-brand">
+            {cta.extraLabel}
+          </Link>
+        </p>
+      )}
     </aside>
   );
 }
