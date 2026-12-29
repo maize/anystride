@@ -19,7 +19,7 @@ Requesting a link sets a one-day HttpOnly cookie, `anystride_as`, with no email 
 | `sign_up` | Callback classified a new confirmed account | `method` = `email`, `entry` |
 | `login` | Callback classified a returning confirmed account | `method` = `email`, `entry` |
 
-`entry` is the validated return path: `coach` for `/account/services` or `/account/coach`, `checkout` for a service checkout, `invite` for `/account/athletes`, otherwise `runner`.
+`entry` is the validated return path: `coach` for `/account/services` or `/account/coach`, `checkout` for a service checkout, `invite` for `/account/athletes`, otherwise `runner`. Guide CTAs that send a visitor to `/account/sign-up?next=/plans/<slug>` keep `entry` = `runner`. A `guide` entry is not added: `entry` is classified from the return path after sign-in, and the auth cookie only accepts the four values above.
 
 ## Coach storefront
 
@@ -158,6 +158,19 @@ Secondary metrics:
 
 Do not mark `homepage_cta_exposure` or `homepage_cta_click` as key events.
 
+## Guide plan CTA
+
+Every `/guides/[slug]` page shows the same compact module after the intro and again at the end of the article. The primary link is a clean plan URL such as `/plans/bridge-to-10k`, or `/#plan-finder` when the guide has no single plan fit. Those hrefs have no query string or UTM parameters. The secondary link is `/account/sign-up?next=/plans/<slug>` when a plan is mapped, otherwise `/account/sign-up`. Attribution uses the events below, not campaign parameters.
+
+| Event | When it fires | Params |
+| --- | --- | --- |
+| `guide_cta_view` | At least half of a guide CTA is visible. Once per module per tab session, so the top and bottom modules can each fire once | `guide_slug`, `cta_position`, `cta_target` |
+| `guide_cta_click` | The primary plan or finder link, or the free-account link, is clicked | `guide_slug`, `cta_position`, `cta_target` |
+
+`cta_position` is `top` or `bottom`. On a view, `cta_target` is the primary destination: `plan` or `finder`. On a click, `cta_target` is `plan`, `finder` or `account`. Names, emails, plan start dates and Strava fields are dropped.
+
+Do not mark `guide_cta_view` or `guide_cta_click` as key events.
+
 ## Events already on the site
 
 These were already sent from public pages. Their parameters stay limited to public slugs and the enumerated preview values.
@@ -174,6 +187,8 @@ These were already sent from public pages. Their parameters stay limited to publ
 | `plan_print` | A plan is printed | `plan_slug` |
 | `race_source_click` | A race source link is clicked | `race_slug`, `link_kind` |
 | `guide_plan_click` | A plan link inside a guide is clicked | `guide_slug`, `plan_slug` |
+| `guide_cta_view` | A guide plan CTA is at least half visible | `guide_slug`, `cta_position`, `cta_target` |
+| `guide_cta_click` | A guide plan CTA link is clicked | `guide_slug`, `cta_position`, `cta_target` |
 | `coach_application_open` | A link to `/coaching/apply`, or to coach sign-up, is clicked | none |
 | `coaching_preview_interact` | The coaching preview changes role, screen, workout or calendar | `preview_role`, `preview_action` |
 | `coaching_preview_signup` | The preview’s account link is clicked | `preview_role` |

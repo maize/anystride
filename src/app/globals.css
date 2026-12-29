@@ -139,6 +139,14 @@ body::before {
   }
 }
 
+/* Server-rendered guide plan CTA. Min-height matches the idle module so hydration cannot shift the article. */
+.guide-plan-cta {
+  min-height: 248px;
+}
+@media (min-width: 640px) {
+  .guide-plan-cta { min-height: 196px; }
+}
+
 /* Server-rendered plan start card. Min-height matches the idle card so hydration cannot shift the intro. */
 .plan-start-card {
   min-height: 220px;
@@ -186,7 +194,7 @@ html[data-homepage-cta="treatment"] .homepage-cta-treatment {
 }
 
 @media print {
-  body::before, body > header, body > footer, .plan-start-slot, .plan-start-card { display: none; }
+  body::before, body > header, body > footer, .plan-start-slot, .plan-start-card, .guide-plan-cta { display: none; }
   .reveal.is-pending { opacity: 1; transform: none; }
 }
 
