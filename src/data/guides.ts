@@ -1624,14 +1624,14 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "interval-training-for-runners",
-    title: "Interval Training for Runners: Workouts and Pace",
+    title: "Interval Training for Runners: VO2 Max Intervals",
     description:
-      "Interval training for runners: how hard to run reps, how long to jog between them, and sample 400 m, 800 m and 1000 m sessions. One a week suits most.",
-    targetQuery: "interval training for runners / interval running workout / interval training program running",
-    updated: "2026-11-30",
+      "Interval training for runners, including VO2 max intervals: how hard to run reps, how long to jog between them, and sample 400 m, 800 m and 1000 m sessions.",
+    targetQuery: "interval training for runners / vo2 max intervals / interval running workout / interval training program running",
+    updated: "2026-12-30",
     intro: [
-      "**TL;DR:** Interval training for runners means repeating hard efforts of 1 to 5 minutes, with easy jogging between them. Run each rep hard but controlled, jog for about as long as the rep took, and keep it to one session a week for most plans. Cap the hard running in one session at the lesser of 8% of your weekly mileage and 10K.",
-      "Intervals raise your aerobic ceiling, called VO2max, and that carries over to races from the 5K to the marathon. Done on tired legs or too often, they are a fast route to fatigue and injury. Below: how to set the pace, sample workouts, a four-week beginner example and when to skip a session. If you would rather have someone set the sessions for you, you can [find a running coach](/coaches).",
+      "**TL;DR:** Interval training for runners means repeating hard efforts of 1 to 5 minutes, with easy jogging between them. Those hard repeats are VO2 max intervals. Run each rep hard but controlled, jog for about as long as the rep took, and keep it to one session a week for most plans. Cap the hard running in one session at the lesser of 8% of your weekly mileage and 10K.",
+      "Intervals raise your aerobic ceiling, called VO2max, and that carries over to races from the 5K to the marathon. Done on tired legs or too often, they are a fast route to fatigue and injury. Below: what VO2 max intervals are, how to set the pace, sample workouts, a four-week beginner example and when to skip a session. If you would rather have someone set the sessions for you, you can [find a running coach](/coaches).",
     ],
     sections: [
       {
@@ -1639,6 +1639,14 @@ export const GUIDES: Guide[] = [
         body: [
           "Intervals target VO2max, the maximum rate at which your body can deliver and use oxygen during exercise. It is the ceiling on how fast you can run aerobically, and it is highly trainable. By repeatedly pushing your body close to that ceiling in short bursts, then recovering before going again, you stimulate the adaptations that raise it.",
           "Those adaptations include a stronger heart that pumps more blood per beat, more efficient oxygen delivery to muscles, and a greater density of mitochondria in muscle cells. The cumulative result is a higher aerobic ceiling that makes every other pace feel easier.",
+        ],
+      },
+      {
+        heading: "What are VO2 max intervals, and how do you run them?",
+        body: [
+          "VO2 max intervals are hard repeats near the effort that elicits VO2max, with easy recovery between them. [Jack Daniels](https://vdoto2.com/learn-more/training-definitions) says that effort is hard, but no harder than a race of about 10 to 12 minutes.",
+          "Run the work bouts for 1 to 5 minutes, then take active recovery equal to, or slightly shorter than, the rep. Daniels gives the example of a 3-minute interval followed by 2 minutes of rest. Keep total running at interval pace under the lesser of 8% of weekly mileage and 10K. The sample sessions below already cover this, including 6 to 8 x 800 m at VO2max (I) pace.",
+          "[Billat, 2001](https://pubmed.ncbi.nlm.nih.gov/11219499/) defines interval training as repeated short to long bouts of rather high intensity exercise, equal to or above maximal lactate steady-state velocity, with light exercise or rest between them. [Buchheit and Laursen, 2013](https://pubmed.ncbi.nlm.nih.gov/23539308/) describe an optimal high-intensity stimulus as spending at least several minutes per session reaching at least 90% of VO2max.",
         ],
       },
       {
@@ -1654,7 +1662,7 @@ export const GUIDES: Guide[] = [
           "Published sessions differ a little. Where a count is a range, start at the low end. Sources and the date checked are in the last column.",
         ],
         table: {
-          columns: ["Workout", "Effort", "Recovery (easy jog)", "Source (checked 2026-11-30)"],
+          columns: ["Workout", "Effort", "Recovery (easy jog)", "Source (checked 2026-12-30)"],
           rows: [
             ["6 x 400 m", "current 5K to 10K effort", "200 m easy jog or walk", "Triathlon Loop"],
             ["5 x 1 km", "about current 10K effort", "2 to 3 minutes easy", "Triathlon Loop"],
@@ -1664,6 +1672,7 @@ export const GUIDES: Guide[] = [
         },
         closing: [
           "Daniels' definition is the common thread: reps of 1 to 5 minutes, with recovery equal to or slightly shorter than the rep. If your last rep is much slower than your first, lengthen the recovery or cut a rep next time.",
+          "The 800 m and 1000 m rows are the VO2 max interval sessions in this table. Check weekly mileage in the next section before you copy a 6 x 800 m set.",
         ],
       },
       {
@@ -1676,7 +1685,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Recovery: how long and what kind",
         body: [
-          "Daniels recommends active recovery equal to, or slightly shorter than, the rep before it. A 3-minute rep gets about 2 minutes of easy jogging. Triathlon Loop's 6 x 400 m session uses 200 m of easy jogging or walking between reps (checked 2026-11-30).",
+          "Daniels recommends active recovery equal to, or slightly shorter than, the rep before it. A 3-minute rep gets about 2 minutes of easy jogging. Triathlon Loop's 6 x 400 m session uses 200 m of easy jogging or walking between reps (checked 2026-12-30).",
           "Always jog during recovery rather than stopping completely. Standing still delays lactate clearance and stiffens the legs. If your heart rate is still high when the recovery period ends, take another minute before starting the next rep.",
         ],
       },
@@ -1706,7 +1715,7 @@ export const GUIDES: Guide[] = [
           ],
         },
         closing: [
-          "Source: the beginner plan on Triathlon Loop, checked 2026-11-30. Warm up for 10 to 15 minutes and cool down for at least 5 to 10 minutes of easy movement. If a week felt too hard, repeat it or cut reps before adding more.",
+          "Source: the beginner plan on Triathlon Loop, checked 2026-12-30. Warm up for 10 to 15 minutes and cool down for at least 5 to 10 minutes of easy movement. If a week felt too hard, repeat it or cut reps before adding more.",
         ],
       },
       {
@@ -1726,8 +1735,12 @@ export const GUIDES: Guide[] = [
     ],
     faq: [
       {
+        q: "What are VO2 max intervals?",
+        a: "VO2 max intervals are hard repeats near the effort that elicits VO2max, with easy recovery between them. [Jack Daniels](https://vdoto2.com/learn-more/training-definitions) says that effort is hard, but no harder than a race of about 10 to 12 minutes. Work bouts last 1 to 5 minutes, with active recovery equal to, or slightly shorter than, the rep.",
+      },
+      {
         q: "How fast should I run intervals?",
-        a: "Hard but controlled: about the effort you could race for 10 to 12 minutes, which sits near 3K to 5K race effort for many runners (Daniels' interval definition, V.O2, checked 2026-11-30). Enter a recent race into the [pace calculator](/calculator) to get your interval pace.",
+        a: "Hard but controlled: about the effort you could race for 10 to 12 minutes, which sits near 3K to 5K race effort for many runners (Daniels' interval definition, V.O2, checked 2026-12-30). Enter a recent race into the [pace calculator](/calculator) to get your interval pace.",
       },
       {
         q: "How long should I rest between interval reps?",
@@ -1735,11 +1748,11 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "What is a good interval running workout?",
-        a: "A published starter is 6 x 1 minute at a controlled 6 to 7 out of 10, with 90 seconds of easy walking or jogging, after a 10 to 15 minute warm-up (Triathlon Loop, checked 2026-11-30). Their track introduction is 6 x 400 m at current 5K to 10K effort, with 200 m of easy jogging or walking.",
+        a: "A published starter is 6 x 1 minute at a controlled 6 to 7 out of 10, with 90 seconds of easy walking or jogging, after a 10 to 15 minute warm-up (Triathlon Loop, checked 2026-12-30). Their track introduction is 6 x 400 m at current 5K to 10K effort, with 200 m of easy jogging or walking.",
       },
       {
         q: "How many intervals should I do in one session?",
-        a: "Keep total running at interval pace under the lesser of 8% of your weekly mileage and 10K (Daniels, V.O2, checked 2026-11-30). At 20 miles a week that is 1.6 miles, about six 400 m reps.",
+        a: "Keep total running at interval pace under the lesser of 8% of your weekly mileage and 10K (Daniels, V.O2, checked 2026-12-30). At 20 miles a week that is 1.6 miles, about six 400 m reps.",
       },
       {
         q: "Can beginners do interval training?",
@@ -1747,22 +1760,30 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "What is the difference between intervals and a tempo run?",
-        a: "Intervals are 1 to 5 minute hard reps with jogging between them. A [tempo run](/guides/what-is-a-tempo-run) is a steady effort of about 20 minutes at threshold pace, roughly what you could race for an hour, with no rest in the middle (Daniels, V.O2, checked 2026-11-30). Most plans use both.",
+        a: "Intervals are 1 to 5 minute hard reps with jogging between them. A [tempo run](/guides/what-is-a-tempo-run) is a steady effort of about 20 minutes at threshold pace, roughly what you could race for an hour, with no rest in the middle (Daniels, V.O2, checked 2026-12-30). Most plans use both.",
       },
     ],
     relatedPlans: ["higdon-5k-intermediate", "higdon-10k-intermediate", "pfitzinger-18-55"],
     sources: [
       {
-        label: "Jack Daniels, V.O2: running intensities (easy, threshold, interval, repetition), checked 2026-11-30",
+        label: "Jack Daniels, V.O2: running intensities (easy, threshold, interval, repetition), checked 2026-12-30",
         url: "https://vdoto2.com/learn-more/training-definitions",
       },
       {
-        label: "Triathlon Loop: running interval training, workouts and a beginner plan, checked 2026-11-30",
+        label: "Triathlon Loop: running interval training, workouts and a beginner plan, checked 2026-12-30",
         url: "https://triathlonloop.com/blogs/running/running-interval-training",
       },
       {
-        label: "TheRun: interval running workouts from 400 m to 2 km, checked 2026-11-30",
+        label: "TheRun: interval running workouts from 400 m to 2 km, checked 2026-12-30",
         url: "https://therun.run/interval-running-workouts/",
+      },
+      {
+        label: "Billat, 2001. Interval training for performance: a scientific and empirical practice. Part I: aerobic interval training. Sports Medicine 31(1):13-31",
+        url: "https://pubmed.ncbi.nlm.nih.gov/11219499/",
+      },
+      {
+        label: "Buchheit and Laursen, 2013. High-intensity interval training, solutions to the programming puzzle: Part I. Sports Medicine 43:313-338",
+        url: "https://pubmed.ncbi.nlm.nih.gov/23539308/",
       },
     ],
   },
