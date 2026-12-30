@@ -26,6 +26,11 @@ export function isDbConfigured(): boolean {
   return CONNECTION_STRING.length > 0;
 }
 
+/** Same connection string `getPool()` uses. Never log or return this value. */
+export function databaseConnectionString(): string {
+  return CONNECTION_STRING;
+}
+
 /**
  * Lightweight query to keep the (Supabase free-tier) database from auto-pausing
  * after ~7 days of inactivity. Run on a schedule. Returns true on success.

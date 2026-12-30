@@ -22,12 +22,23 @@ activate affiliate tracking, send email, or launch paid campaigns.
 - Links from the plan-finder result, coaching directory and footer; existing
   outbound coach links continue to work and now have content-only click tracking.
 - `/api/enquiries`: validated same-origin JSON POST, 8 KB body limit, honeypot,
-  durable UUID retry deduplication, and Postgres limits of 3 requests/email/hour
-  and 100 total/hour. These are pilot safeguards, not comprehensive bot protection.
+  a server-signed form token with a 3-second minimum fill time, a first-party
+  automated-browser check on the request User-Agent, durable UUID
+  retry deduplication, and Postgres limits of 3 requests/email/hour, 8 total per
+  5 minutes, and 40 total/hour. Tokens are issued by uncached
+  `GET /api/enquiries/token` and signed with a domain-separated HMAC key derived
+  from the same `POSTGRES_URL` / `DATABASE_URL` connection string used by
+  `isDbConfigured()` / `getPool()`. Rotating that connection string invalidates
+  open form tokens. `ADMIN_EXPORT_TOKEN` is used only for the private export.
+  These are pilot safeguards, not comprehensive bot protection. A client that
+  copies a normal browser User-Agent can still pass the automation check.
 - Success means the request was saved. Missing/unavailable storage returns an
   error with an email alternative; personal details are never logged as a fallback.
-- Bearer-protected GET exports the newest 100 enquiries, with no-store headers.
-  Uses existing `ADMIN_EXPORT_TOKEN`; query-string tokens are not accepted.
+- Bearer-protected GET exports enquiries in pages of up to 100, with no-store
+  headers and an optional `cursor` for the next page. Uses existing
+  `ADMIN_EXPORT_TOKEN` when that variable is set; query-string tokens are not
+  accepted. If `ADMIN_EXPORT_TOKEN` is unset, export stays off and form tokens
+  still work whenever the database connection string is present.
 
 ## Storage and operation
 
@@ -54,8 +65,9 @@ Before public launch:
 5. Review existing database transport settings and dependency security alerts as
    separate pre-launch checks. No claim of security certification is made here.
 
-The inbox currently returns the latest 100 records, not a complete paginated CRM.
-Add status, follow-up notes, pagination, retention and alerting before higher volume.
+The inbox returns pages of up to 100 records. Follow `nextCursor` until it is
+null to read older rows. Status, follow-up notes, retention and alerting are
+still needed before higher volume.
 
 ## First commercial experiments (not active offers)
 

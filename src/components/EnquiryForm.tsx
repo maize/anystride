@@ -20,6 +20,7 @@ export function EnquiryForm({ kind, pilot }: { kind: EnquiryKind; pilot?: "race_
   const feedback = useRef<HTMLDivElement>(null);
   const inFlight = useRef(false);
   const attempt = useRef<{ payload: string; id: string } | null>(null);
+  const formToken = useRef<{ token: string; issuedAt: number; expiresAt: number; minFillMs: number } | null>(null);
   const runner = kind === "coach_match";
   const raceHub = !runner && interest === "race_hub";
   const creator = !runner && interest === "creator_storefront";
@@ -28,23 +29,71 @@ export function EnquiryForm({ kind, pilot }: { kind: EnquiryKind; pilot?: "race_
     if (status === "error" || status === "done") feedback.current?.focus();
   }, [status]);
 
+  async function refreshFormToken() {
+    const response = await fetch("/api/enquiries/token", { cache: "no-store", signal: AbortSignal.timeout(10_000) });
+    const result = await response.json();
+    if (!response.ok || typeof result.token !== "string" || typeof result.expiresAt !== "number") {
+      throw new Error(result.error ?? "We could not prepare the form. Retry or email hello@anystride.com.");
+    }
+    formToken.current = {
+      token: result.token,
+      issuedAt: Date.now(),
+      expiresAt: result.expiresAt,
+      minFillMs: typeof result.minFillMs === "number" ? result.minFillMs : 3000,
+    };
+    return formToken.current;
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+    async function keepFresh() {
+      try {
+        const current = formToken.current;
+        if (current && current.expiresAt - Date.now() > 5 * 60 * 1000) return;
+        const next = await refreshFormToken();
+        if (!cancelled) formToken.current = next;
+      } catch {
+        // Submit will retry the token request and show a recoverable error if it still fails.
+      }
+    }
+    void keepFresh();
+    const timer = window.setInterval(() => { void keepFresh(); }, 60_000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, []);
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (inFlight.current) return;
-    const values = Object.fromEntries(new FormData(event.currentTarget));
+    const form = event.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
     const payload = JSON.stringify({ ...values, kind, consent: values.consent === "on" });
     if (attempt.current?.payload !== payload) attempt.current = { payload, id: crypto.randomUUID() };
     inFlight.current = true;
     setStatus("submitting");
     setError("");
     try {
-      const response = await fetch("/api/enquiries", {
+      let issued = formToken.current;
+      if (!issued || issued.expiresAt - Date.now() < 15_000) issued = await refreshFormToken();
+      const wait = issued.issuedAt + issued.minFillMs - Date.now();
+      if (wait > 0) await new Promise((resolve) => window.setTimeout(resolve, wait));
+      const post = async (token: string) => fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...JSON.parse(payload), id: attempt.current.id }),
+        body: JSON.stringify({ ...JSON.parse(payload), id: attempt.current!.id, formToken: token }),
         signal: AbortSignal.timeout(15_000),
       });
-      const result = await response.json();
+      let response = await post(issued.token);
+      let result = await response.json();
+      if (result.code === "token_expired" || result.code === "token_missing" || result.code === "token_tampered" || result.code === "token_too_fast") {
+        issued = await refreshFormToken();
+        const refill = issued.issuedAt + issued.minFillMs - Date.now();
+        if (refill > 0) await new Promise((resolve) => window.setTimeout(resolve, refill));
+        response = await post(issued.token);
+        result = await response.json();
+      }
       if (!response.ok || result.ok !== true) throw new Error(result.error ?? "We could not save your enquiry.");
       if (result.created) trackProductEvent(enquiryProductEvent(kind, values.interest));
       setStatus("done");
