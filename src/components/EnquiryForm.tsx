@@ -87,7 +87,7 @@ export function EnquiryForm({ kind, pilot }: { kind: EnquiryKind; pilot?: "race_
       });
       let response = await post(issued.token);
       let result = await response.json();
-      if (response.status === 400 && typeof result.error === "string" && /expired|still on this page|still here/i.test(result.error)) {
+      if (result.code === "token_expired" || result.code === "token_missing" || result.code === "token_tampered" || result.code === "token_too_fast") {
         issued = await refreshFormToken();
         const refill = issued.issuedAt + issued.minFillMs - Date.now();
         if (refill > 0) await new Promise((resolve) => window.setTimeout(resolve, refill));

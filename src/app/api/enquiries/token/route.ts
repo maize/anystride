@@ -11,7 +11,7 @@ export async function GET() {
   const issued = issueEnquiryFormToken();
   if ("error" in issued) {
     return NextResponse.json(
-      { error: "Online enquiries are unavailable. Email hello@anystride.com instead." },
+      { error: "Online enquiries are unavailable. Email hello@anystride.com instead.", code: "token_unconfigured" },
       { status: 503, headers },
     );
   }

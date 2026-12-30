@@ -9,7 +9,9 @@ const sample = {
 };
 const partner = { ...sample, kind: "partnership", organisation: "Test Running Club", interest: "race", message: "Discuss our community race." };
 const TEST_EXPORT_TOKEN = "test-only-enquiry-secret";
-const tokenEnv = { process: { env: { ADMIN_EXPORT_TOKEN: TEST_EXPORT_TOKEN } } };
+const TEST_DB_URL = "postgresql://localhost/enquiry-fixture";
+const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const tokenEnv = { process: { env: { POSTGRES_URL: TEST_DB_URL } } };
 function agedFormToken(now = Date.now()) {
   const { issueEnquiryFormToken } = load("src/lib/enquiry-form-token.ts", {}, tokenEnv);
   const issued = issueEnquiryFormToken(now - 4_000);
@@ -17,7 +19,7 @@ function agedFormToken(now = Date.now()) {
   return issued.token;
 }
 const request = (body = sample, headers = {}) => new Request("http://localhost/api/enquiries", {
-  method: "POST", headers: { "Content-Type": "application/json", Origin: "http://localhost", ...headers },
+  method: "POST", headers: { "Content-Type": "application/json", Origin: "http://localhost", "User-Agent": BROWSER_UA, ...headers },
   body: typeof body === "string" ? body : JSON.stringify(body && typeof body === "object" && !Array.isArray(body) && body.formToken === undefined ? { ...body, formToken: agedFormToken() } : body),
 });
 
@@ -35,7 +37,8 @@ test("enquiry parser validates permission and stores only the intended fields", 
   }
 });
 
-function route({ configured = true, save = async () => "created", list = async () => [], token = TEST_EXPORT_TOKEN } = {}) {
+function route({ configured = true, save = async () => "created", list = async () => [], token = TEST_EXPORT_TOKEN, dbUrl = TEST_DB_URL } = {}) {
+  const formEnv = { process: { env: dbUrl ? { POSTGRES_URL: dbUrl } : {} } };
   return load("src/app/api/enquiries/route.ts", {
     "@/lib/interest-store": { isDbConfigured: () => configured },
     "@/lib/enquiry-store": {
@@ -52,7 +55,7 @@ function route({ configured = true, save = async () => "created", list = async (
         } catch { return null; }
       },
     },
-    "@/lib/enquiry-form-token": load("src/lib/enquiry-form-token.ts", {}, { process: { env: token ? { ADMIN_EXPORT_TOKEN: token } : {} } }),
+    "@/lib/enquiry-form-token": load("src/lib/enquiry-form-token.ts", {}, formEnv),
   }, { process: { env: token ? { ADMIN_EXPORT_TOKEN: token } : {} } });
 }
 

@@ -1,4 +1,5 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { databaseConnectionString } from "./interest-store";
 
 /** Minimum time a real visitor is expected to spend on the form. */
 export const ENQUIRY_FORM_MIN_FILL_MS = 3_000;
@@ -9,6 +10,12 @@ const DOMAIN = "anystride:enquiry-form-token:v1";
 const NONCE = /^[A-Za-z0-9_-]{16,64}$/;
 
 export type EnquiryFormTokenFailure = "missing" | "tampered" | "expired" | "too_fast" | "unconfigured";
+export type EnquiryFormTokenCode =
+  | "token_missing"
+  | "token_tampered"
+  | "token_expired"
+  | "token_too_fast"
+  | "token_unconfigured";
 
 export interface EnquiryFormTokenClaims {
   nonce: string;
@@ -16,14 +23,14 @@ export interface EnquiryFormTokenClaims {
   expiresAt: number;
 }
 
-function exportSecret(): string | null {
-  const secret = process.env.ADMIN_EXPORT_TOKEN?.trim() ?? "";
+function formSecret(): string | null {
+  const secret = databaseConnectionString();
   return secret.length > 0 ? secret : null;
 }
 
-/** Domain-separated HMAC key derived from the existing export secret. */
+/** Domain-separated HMAC key derived from the database connection string. */
 export function enquiryFormSigningKey(): Buffer | null {
-  const secret = exportSecret();
+  const secret = formSecret();
   if (!secret) return null;
   return createHmac("sha256", secret).update(DOMAIN).digest();
 }
@@ -91,15 +98,18 @@ export function verifyEnquiryFormToken(token: unknown, now = Date.now()): { clai
   return { claims };
 }
 
-export function enquiryFormTokenError(failure: EnquiryFormTokenFailure): { error: string; status: number } {
+export function enquiryFormTokenError(failure: EnquiryFormTokenFailure): { error: string; code: EnquiryFormTokenCode; status: number } {
   if (failure === "unconfigured") {
-    return { error: "Online enquiries are unavailable. Email hello@anystride.com instead.", status: 503 };
+    return { error: "Online enquiries are unavailable. Email hello@anystride.com instead.", code: "token_unconfigured", status: 503 };
   }
   if (failure === "too_fast") {
-    return { error: "Please wait a few seconds and submit again. Your answers are still on this page.", status: 400 };
+    return { error: "Please wait a few seconds and submit again. Your answers are still on this page.", code: "token_too_fast", status: 400 };
   }
   if (failure === "expired") {
-    return { error: "This form session expired. Your answers are still here. Please submit again.", status: 400 };
+    return { error: "This form session expired. Your answers are still here. Please submit again.", code: "token_expired", status: 400 };
   }
-  return { error: "Please wait a moment, then submit again. Your answers are still on this page.", status: 400 };
+  if (failure === "missing") {
+    return { error: "Please wait a moment, then submit again. Your answers are still on this page.", code: "token_missing", status: 400 };
+  }
+  return { error: "Please wait a moment, then submit again. Your answers are still on this page.", code: "token_tampered", status: 400 };
 }

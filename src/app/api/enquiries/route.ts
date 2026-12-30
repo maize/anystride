@@ -9,6 +9,7 @@ import {
 } from "@/lib/enquiry-store";
 import { parseEnquiry } from "@/lib/enquiries";
 import { enquiryFormTokenError, verifyEnquiryFormToken } from "@/lib/enquiry-form-token";
+import { AUTOMATED_BROWSER_ERROR, enquiryLooksAutomated } from "@/lib/enquiry-automation";
 
 export const runtime = "nodejs";
 const privateHeaders = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
@@ -19,6 +20,9 @@ function reply(body: object, status = 200, headers = {}) {
 export async function POST(request: NextRequest) {
   if (request.headers.get("origin") !== new URL(request.url).origin) return reply({ error: "Submit this form from Anystride." }, 403);
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return reply({ error: "Expected a JSON enquiry." }, 415);
+  if (enquiryLooksAutomated(request.headers)) {
+    return reply({ error: AUTOMATED_BROWSER_ERROR, code: "automated_browser" }, 403);
+  }
   let body: unknown;
   try {
     const reader = request.body?.getReader();
@@ -43,7 +47,7 @@ export async function POST(request: NextRequest) {
   const verified = verifyEnquiryFormToken(formToken);
   if ("error" in verified) {
     const failure = enquiryFormTokenError(verified.error);
-    return reply({ error: failure.error }, failure.status);
+    return reply({ error: failure.error, code: failure.code }, failure.status);
   }
   const parsed = parseEnquiry(body);
   if ("error" in parsed) return reply(parsed, 400);

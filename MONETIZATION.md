@@ -22,16 +22,23 @@ activate affiliate tracking, send email, or launch paid campaigns.
 - Links from the plan-finder result, coaching directory and footer; existing
   outbound coach links continue to work and now have content-only click tracking.
 - `/api/enquiries`: validated same-origin JSON POST, 8 KB body limit, honeypot,
-  a server-signed form token with a 3-second minimum fill time, durable UUID
+  a server-signed form token with a 3-second minimum fill time, a first-party
+  automated-browser check on the request User-Agent, durable UUID
   retry deduplication, and Postgres limits of 3 requests/email/hour, 8 total per
   5 minutes, and 40 total/hour. Tokens are issued by uncached
-  `GET /api/enquiries/token` and signed with a domain-separated key derived from
-  `ADMIN_EXPORT_TOKEN`. These are pilot safeguards, not comprehensive bot protection.
+  `GET /api/enquiries/token` and signed with a domain-separated HMAC key derived
+  from the same `POSTGRES_URL` / `DATABASE_URL` connection string used by
+  `isDbConfigured()` / `getPool()`. Rotating that connection string invalidates
+  open form tokens. `ADMIN_EXPORT_TOKEN` is used only for the private export.
+  These are pilot safeguards, not comprehensive bot protection. A client that
+  copies a normal browser User-Agent can still pass the automation check.
 - Success means the request was saved. Missing/unavailable storage returns an
   error with an email alternative; personal details are never logged as a fallback.
 - Bearer-protected GET exports enquiries in pages of up to 100, with no-store
   headers and an optional `cursor` for the next page. Uses existing
-  `ADMIN_EXPORT_TOKEN`; query-string tokens are not accepted.
+  `ADMIN_EXPORT_TOKEN` when that variable is set; query-string tokens are not
+  accepted. If `ADMIN_EXPORT_TOKEN` is unset, export stays off and form tokens
+  still work whenever the database connection string is present.
 
 ## Storage and operation
 
