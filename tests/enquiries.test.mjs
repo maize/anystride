@@ -8,9 +8,17 @@ const sample = {
   format: "online", location: "", consent: true, companyFax: "",
 };
 const partner = { ...sample, kind: "partnership", organisation: "Test Running Club", interest: "race", message: "Discuss our community race." };
+const TEST_EXPORT_TOKEN = "test-only-enquiry-secret";
+const tokenEnv = { process: { env: { ADMIN_EXPORT_TOKEN: TEST_EXPORT_TOKEN } } };
+function agedFormToken(now = Date.now()) {
+  const { issueEnquiryFormToken } = load("src/lib/enquiry-form-token.ts", {}, tokenEnv);
+  const issued = issueEnquiryFormToken(now - 4_000);
+  if ("error" in issued) throw new Error("token issue failed");
+  return issued.token;
+}
 const request = (body = sample, headers = {}) => new Request("http://localhost/api/enquiries", {
   method: "POST", headers: { "Content-Type": "application/json", Origin: "http://localhost", ...headers },
-  body: typeof body === "string" ? body : JSON.stringify(body),
+  body: typeof body === "string" ? body : JSON.stringify(body && typeof body === "object" && !Array.isArray(body) && body.formToken === undefined ? { ...body, formToken: agedFormToken() } : body),
 });
 
 test("enquiry parser validates permission and stores only the intended fields", () => {
@@ -27,10 +35,24 @@ test("enquiry parser validates permission and stores only the intended fields", 
   }
 });
 
-function route({ configured = true, save = async () => "created", list = async () => [], token = "test-only" } = {}) {
+function route({ configured = true, save = async () => "created", list = async () => [], token = TEST_EXPORT_TOKEN } = {}) {
   return load("src/app/api/enquiries/route.ts", {
     "@/lib/interest-store": { isDbConfigured: () => configured },
-    "@/lib/enquiry-store": { saveEnquiry: save, listEnquiries: list },
+    "@/lib/enquiry-store": {
+      saveEnquiry: save,
+      listEnquiries: list,
+      ENQUIRY_EXPORT_PAGE_SIZE: 100,
+      encodeEnquiryCursor: (row) => Buffer.from(`${new Date(row.created_at).toISOString()}|${row.id}`).toString("base64url"),
+      parseEnquiryCursor: (value) => {
+        try {
+          const decoded = Buffer.from(value, "base64url").toString("utf8");
+          const split = decoded.lastIndexOf("|");
+          if (split <= 0) return null;
+          return { createdAt: decoded.slice(0, split), id: decoded.slice(split + 1) };
+        } catch { return null; }
+      },
+    },
+    "@/lib/enquiry-form-token": load("src/lib/enquiry-form-token.ts", {}, { process: { env: token ? { ADMIN_EXPORT_TOKEN: token } : {} } }),
   }, { process: { env: token ? { ADMIN_EXPORT_TOKEN: token } : {} } });
 }
 
@@ -44,6 +66,7 @@ test("public endpoint rejects malformed/cross-origin requests before persistence
     [request("{"), 400], [request("x".repeat(8193)), 413],
     [request({ ...sample, consent: false }), 400],
     [request({ ...sample, companyFax: "spam" }), 400],
+    [request({ ...sample, formToken: "" }), 400],
   ]) assert.equal((await POST(req)).status, status);
   assert.equal(writes, 0);
 });
@@ -59,16 +82,20 @@ test("success requires durable storage; retries and rate limits are explicit", a
   const limited = await route({ save: async () => "limited" }).POST(request());
   assert.equal(limited.status, 429);
   assert.equal(limited.headers.get("Retry-After"), "3600");
+  const burst = await route({ save: async () => "burst" }).POST(request());
+  assert.equal(burst.status, 429);
+  assert.equal(burst.headers.get("Retry-After"), "300");
   assert.equal((await route({ save: async () => "conflict" }).POST(request())).status, 409);
+  assert.equal((await route({ save: async () => "replayed" }).POST(request())).status, 400);
 });
 
 test("private export requires bearer auth and is never cacheable", async () => {
   let reads = 0;
   const { GET } = route({ list: async () => { reads++; return [{ id: sample.id }]; } });
-  assert.equal((await GET(new Request("http://localhost/api/enquiries?token=test-only"))).status, 401);
+  assert.equal((await GET(new Request(`http://localhost/api/enquiries?token=${TEST_EXPORT_TOKEN}`))).status, 401);
   assert.equal(reads, 0);
   assert.equal((await route({ token: null }).GET(new Request("http://localhost/api/enquiries"))).status, 404);
-  const response = await GET(new Request("http://localhost/api/enquiries", { headers: { Authorization: "Bearer test-only" } }));
+  const response = await GET(new Request("http://localhost/api/enquiries", { headers: { Authorization: `Bearer ${TEST_EXPORT_TOKEN}` } }));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("Cache-Control"), "no-store");
   assert.equal(response.headers.get("X-Robots-Tag"), "noindex");
@@ -77,7 +104,7 @@ test("private export requires bearer auth and is never cacheable", async () => {
 
 test("store wraps insert, deduplication and limits in a transaction and releases connections", async () => {
   const { parseEnquiry } = load("src/lib/enquiries.ts");
-  for (const scenario of ["created", "duplicate", "conflict", "email-limit", "global-limit", "failure"]) {
+  for (const scenario of ["created", "duplicate", "conflict", "replayed", "email-limit", "global-limit", "burst-limit", "failure"]) {
     const calls = [];
     let released = false;
     const client = {
@@ -88,18 +115,20 @@ test("store wraps insert, deduplication and limits in a transaction and releases
           const saved = parseEnquiry(sample).enquiry;
           return { rows: ["duplicate", "conflict"].includes(scenario) ? [{ ...saved, name: scenario === "conflict" ? "Different person" : saved.name, consent_version: saved.consentVersion }] : [] };
         }
-        if (sql.includes("count(*)")) return { rows: [{ total: scenario === "global-limit" ? 100 : 0, per_email: scenario === "email-limit" ? 3 : 0 }] };
-        if (sql.includes("INSERT INTO") && scenario === "failure") throw Error("write failed");
+        if (sql.includes("FROM enquiry_form_nonces")) return { rows: scenario === "replayed" ? [{ enquiry_id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }] : [] };
+        if (sql.includes("count(*)")) return { rows: [{ total: scenario === "global-limit" ? 40 : 0, burst: scenario === "burst-limit" ? 8 : 0, per_email: scenario === "email-limit" ? 3 : 0 }] };
+        if (sql.includes("INSERT INTO commercial_enquiries") && scenario === "failure") throw Error("write failed");
         return { rows: [] };
       },
     };
     const { saveEnquiry } = load("src/lib/enquiry-store.ts", { "./interest-store": { getPool: () => ({ query: async () => ({ rows: [] }), connect: async () => client }) } });
-    if (scenario === "failure") await assert.rejects(saveEnquiry(parseEnquiry(sample).enquiry));
-    else assert.equal(await saveEnquiry(parseEnquiry(sample).enquiry), scenario.endsWith("limit") ? "limited" : scenario);
+    const claim = { nonce: "form-nonce-fixture", expiresAt: new Date("2026-12-30T16:00:00.000Z") };
+    if (scenario === "failure") await assert.rejects(saveEnquiry(parseEnquiry(sample).enquiry, claim));
+    else assert.equal(await saveEnquiry(parseEnquiry(sample).enquiry, claim), scenario === "burst-limit" ? "burst" : scenario.endsWith("limit") ? "limited" : scenario);
     assert.equal(calls[0].sql, "BEGIN");
     assert.ok(calls.some(({ sql }) => sql.includes("pg_advisory_xact_lock")));
     assert.equal(calls.at(-1).sql, scenario === "failure" ? "ROLLBACK" : "COMMIT");
-    assert.equal(calls.filter(({ sql }) => sql.includes("INSERT INTO")).length, ["created", "failure"].includes(scenario) ? 1 : 0);
+    assert.equal(calls.filter(({ sql }) => sql.includes("INSERT INTO commercial_enquiries")).length, ["created", "failure"].includes(scenario) ? 1 : 0);
     assert.equal(released, true);
   }
 });

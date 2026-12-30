@@ -10,6 +10,7 @@ const enquiry = {
   name: "Security fixture", email: "security-fixture@example.invalid",
   details: { goal: "general", format: "online", location: "" }, consentVersion: "test-only",
 };
+const formClaim = { nonce: "security-form-nonce", expiresAt: new Date(Date.now() + 3_600_000) };
 
 async function fixture(t) {
   const db = new PGlite();
@@ -38,15 +39,19 @@ async function withRole(db, role, action) {
 
 async function assertPrivate(db) {
   assert.equal((await db.query("SELECT relrowsecurity FROM pg_class WHERE oid='public.commercial_enquiries'::regclass")).rows[0].relrowsecurity, true);
+  assert.equal((await db.query("SELECT relrowsecurity FROM pg_class WHERE oid='public.enquiry_form_nonces'::regclass")).rows[0].relrowsecurity, true);
   for (const role of ["anon", "authenticated", "unrelated_visitor"]) {
     for (const privilege of ["SELECT", "INSERT", "UPDATE", "DELETE", "TRUNCATE", "REFERENCES", "TRIGGER"]) {
       assert.equal((await db.query("SELECT has_table_privilege($1, 'public.commercial_enquiries', $2) AS allowed", [role, privilege])).rows[0].allowed, false, `${role} ${privilege}`);
+      assert.equal((await db.query("SELECT has_table_privilege($1, 'public.enquiry_form_nonces', $2) AS allowed", [role, privilege])).rows[0].allowed, false, `${role} nonce ${privilege}`);
     }
     for (const sql of [
       "SELECT id FROM public.commercial_enquiries WHERE false",
       "INSERT INTO public.commercial_enquiries (id,kind,name,email,details,consent_version) VALUES ('bf45248e-8a0f-48fb-b502-dc607d1b4108','coach_match','blocked','blocked@example.invalid','{}','test')",
       "UPDATE public.commercial_enquiries SET name='blocked' WHERE false",
       "DELETE FROM public.commercial_enquiries WHERE false",
+      "SELECT nonce FROM public.enquiry_form_nonces WHERE false",
+      "INSERT INTO public.enquiry_form_nonces (nonce, enquiry_id, expires_at) VALUES ('blocked', 'bf45248e-8a0f-48fb-b502-dc607d1b4108', now())",
     ]) await assert.rejects(withRole(db, role, () => db.query(sql)), (error) => error.code === "42501");
   }
   assert.equal((await withRole(db, "service_role", () => db.query("SELECT count(*)::int AS n FROM public.commercial_enquiries"))).rows[0].n, 1);
@@ -54,22 +59,22 @@ async function assertPrivate(db) {
 
 test("new enquiry storage commits private while server submission, retry and export still work", async (t) => {
   const { db, store } = await fixture(t);
-  assert.equal(await store.saveEnquiry(enquiry), "created");
-  assert.equal(await store.saveEnquiry(enquiry), "duplicate");
+  assert.equal(await store.saveEnquiry(enquiry, formClaim), "created");
+  assert.equal(await store.saveEnquiry(enquiry, formClaim), "duplicate");
   assert.equal((await store.listEnquiries())[0].id, enquiry.id);
   await assertPrivate(db);
 });
 
 test("migration removes existing public grants, preserves data and server access, and is repeatable", async (t) => {
   const { db, store } = await fixture(t);
-  await store.saveEnquiry(enquiry);
+  await store.saveEnquiry(enquiry, formClaim);
   await db.exec("ALTER TABLE public.commercial_enquiries DISABLE ROW LEVEL SECURITY; GRANT ALL ON public.commercial_enquiries TO anon, authenticated, PUBLIC;");
   assert.equal((await withRole(db, "anon", () => db.query("SELECT count(*)::int AS n FROM public.commercial_enquiries"))).rows[0].n, 1);
   await db.exec(migration);
   await db.exec(migration);
   await assertPrivate(db);
   assert.equal((await store.listEnquiries())[0].email, enquiry.email);
-  assert.equal(await store.saveEnquiry({ ...enquiry, id: "6b26c1af-7d19-4083-8959-c9391d16e7de" }), "created");
+  assert.equal(await store.saveEnquiry({ ...enquiry, id: "6b26c1af-7d19-4083-8959-c9391d16e7de" }, { ...formClaim, nonce: "security-form-nonce-2" }), "created");
 });
 
 test("plain PostgreSQL without Supabase roles still initializes private storage", async (t) => {
@@ -81,7 +86,7 @@ test("plain PostgreSQL without Supabase roles still initializes private storage"
     connect: async () => ({ query: (sql, args) => db.query(sql, args), release() {} }),
   };
   const store = load("src/lib/enquiry-store.ts", { "./interest-store": { getPool: () => pool } });
-  assert.equal(await store.saveEnquiry(enquiry), "created");
+  assert.equal(await store.saveEnquiry(enquiry, formClaim), "created");
   assert.equal((await store.listEnquiries())[0].id, enquiry.id);
   assert.equal((await db.query("SELECT relrowsecurity FROM pg_class WHERE oid='public.commercial_enquiries'::regclass")).rows[0].relrowsecurity, true);
   await assert.rejects(withRole(db, "unrelated_visitor", () => db.query("SELECT id FROM public.commercial_enquiries WHERE false")), (error) => error.code === "42501");
@@ -100,9 +105,9 @@ test("failed protection rolls back the new table and initialization remains retr
       release: () => { releases++; },
     }),
   }) } });
-  await assert.rejects(store.saveEnquiry(enquiry), /fixture permission failure/);
+  await assert.rejects(store.saveEnquiry(enquiry, formClaim), /fixture permission failure/);
   assert.equal((await db.query("SELECT to_regclass('public.commercial_enquiries') AS table_name")).rows[0].table_name, null);
   assert.equal(releases, 1);
-  assert.equal(await store.saveEnquiry(enquiry), "created");
+  assert.equal(await store.saveEnquiry(enquiry, formClaim), "created");
   await assertPrivate(db);
 });
