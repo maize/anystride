@@ -42,6 +42,9 @@ export default function PrivacyPage() {
             visitors, and we do not sell it or share it for advertising.
           </p>
           <p className="mt-3 text-muted-foreground">
+            Enquiry forms use Vercel BotID, a bot-detection script that checks whether a submission comes from an automated browser, to prevent spam.
+          </p>
+          <p className="mt-3 text-muted-foreground">
             We also measure actions such as finding or starting a plan, opening
             the current week, marking a workout complete, requesting an export,
             and following race-source or related-plan links. These product events

@@ -10,6 +10,7 @@ import {
 import { parseEnquiry } from "@/lib/enquiries";
 import { enquiryFormTokenError, verifyEnquiryFormToken } from "@/lib/enquiry-form-token";
 import { AUTOMATED_BROWSER_ERROR, enquiryLooksAutomated } from "@/lib/enquiry-automation";
+import { BOT_DETECTED_CODE, BOT_DETECTED_ERROR, enquiryClassifiedAsBot } from "@/lib/enquiry-botid";
 
 export const runtime = "nodejs";
 const privateHeaders = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
@@ -22,6 +23,9 @@ export async function POST(request: NextRequest) {
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return reply({ error: "Expected a JSON enquiry." }, 415);
   if (enquiryLooksAutomated(request.headers)) {
     return reply({ error: AUTOMATED_BROWSER_ERROR, code: "automated_browser" }, 403);
+  }
+  if (await enquiryClassifiedAsBot()) {
+    return reply({ error: BOT_DETECTED_ERROR, code: BOT_DETECTED_CODE }, 403);
   }
   let body: unknown;
   try {
