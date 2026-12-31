@@ -1107,18 +1107,28 @@ export const GUIDES: Guide[] = [
     slug: "rest-days-for-runners",
     title: "How Many Rest Days Per Week Do Runners Need?",
     description:
-      "How many rest days runners actually need, when to take them, and the difference between rest and active recovery — for every training level.",
+      "How many rest days runners need, when to take them during the week, and how rest differs from active recovery, with NHS guidance for beginners and regular training.",
     targetQuery: "how many rest days per week running / do runners need rest days",
-    updated: "2026-11-30",
+    updated: "2026-12-31",
+    tldr:
+      "There is no single number for every runner. Beginners on the [NHS Couch to 5K plan](https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/) run 3 times a week with a rest day between each run. [NHS inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) advises at least one rest day per week from training.",
     intro: [
-      "Rest days are where the fitness actually happens. Running creates microscopic damage to muscle fibers; your body repairs and rebuilds them stronger during recovery. Skip the rest and you compound that damage faster than your body can adapt — the most common path to overuse injury and stalled progress.",
-      "How many rest days you need depends on your experience, weekly mileage, and how hard you're training. Here's the framework most coaches use, and how to tell when you need more.",
+      "**Short answer:** There is no single number of rest days for every runner. The [NHS Couch to 5K plan](https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/) has beginners running 3 times a week and tells them to aim for a rest day between each run. [NHS inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) advises at least one rest day per week from training, and to avoid consecutive days training in the same sport.",
+      "Rest days are where the fitness actually happens. Running creates microscopic damage to muscle fibers; your body repairs and rebuilds them stronger during recovery. Skip the rest and you compound that damage faster than your body can adapt, which is a common path to overuse injury and stalled progress.",
+      "How many rest days you need depends on your experience, weekly mileage, and how hard you're training. Here's the framework most coaches use, and how to tell when you need more. If you are new to running, a [running coach for beginners](/coaching/focus/beginners) can help you fit rest around your week.",
     ],
     sections: [
       {
         heading: "How many days should you wait between runs?",
         body: [
-          "The NHS Couch to 5K plan has beginners running 3 times a week, with rest days in between. How many days you wait still depends on your experience, weekly mileage and how hard the sessions are.",
+          "The NHS Couch to 5K plan has beginners running 3 times a week, with rest days in between. How many days you wait still depends on your experience, weekly mileage and how hard the sessions are. Anystride's [Couch to 5K plan](/plans/couch-to-5k) follows that three-day week.",
+        ],
+      },
+      {
+        heading: "When should runners take rest days during the week?",
+        body: [
+          "Take a rest day between runs if you are starting out. The [NHS Couch to 5K plan](https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/) tells beginners to aim for a rest day between each run.",
+          "[NHS inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) also advises avoiding consecutive days of training in the same sport. After a marathon, follow a [post-marathon recovery](/guides/post-marathon-recovery) plan rather than jumping straight back into daily running.",
         ],
       },
       {
@@ -1154,7 +1164,7 @@ export const GUIDES: Guide[] = [
         bullets: [
           "After a long run or race. The long run is the most demanding session in most training weeks — rest the following day as a default, especially in marathon plans.",
           "When your legs feel heavier than usual. Fatigue beyond normal soreness — sluggish easy runs, declining motivation, elevated resting heart rate — is a signal your body needs more time, not more miles.",
-          "When something hurts. Pain that persists past the first mile, or that changes how you run, needs rest. Running through warning signals is how minor irritations become injuries that cost weeks, not days.",
+          "When something hurts. Pain that persists past the first mile, or that changes how you run, needs rest. Running through warning signals is how minor irritations become injuries that cost weeks, not days. See [injury prevention for runners](/guides/injury-prevention-for-runners) for the habits that keep those warning signs from building.",
           "After a stressful week of life, not just training. Sleep debt, illness, and stress all slow recovery. Fitness responds to total life load, not just training load.",
         ],
       },
@@ -1162,10 +1172,10 @@ export const GUIDES: Guide[] = [
         heading: "How rest days fit into popular training plans",
         body: [
           "The major marathon and half-marathon plans treat rest as a built-in variable, not an optional extra:",
-          "Hal Higdon Novice plans include one or two dedicated rest days per week plus an optional cross-training day. The rest is deliberately placed after long runs and before the next quality session — following the plan means following the recovery, not just the run days.",
-          "Pfitzinger 18/55 runs six days per week with one rest day. This is a high-volume plan for runners already training consistently; the single weekly rest day is not a concession but a structural choice that lets the other six days carry real load.",
-          "Hansons Marathon Method also runs six days per week. In a plan built around cumulative fatigue, that one rest day matters more, not less — it is the pressure valve that keeps the system functional over 18 weeks.",
-          "The base-building-4-week plan, which many runners use before committing to a full race plan, runs four or five days per week. That window is an ideal time to experiment and find your personal sweet spot before the demands of full marathon training begin.",
+          "[Hal Higdon Marathon Novice 1](/plans/higdon-marathon-novice-1) and the other Higdon Novice plans include one or two dedicated rest days per week plus an optional cross-training day. The rest is deliberately placed after long runs and before the next quality session. Following the plan means following the recovery, not just the run days.",
+          "[Pfitzinger 18/55](/plans/pfitzinger-18-55) runs six days per week with one rest day. This is a high-volume plan for runners already training consistently; the single weekly rest day is not a concession but a structural choice that lets the other six days carry real load.",
+          "[Hansons Marathon Method](/plans/hansons-marathon-method) also runs six days per week. In a plan built around cumulative fatigue, that one rest day matters more, not less. It is the pressure valve that keeps the system functional over 18 weeks.",
+          "The [base building 4-week plan](/plans/base-building-4-week), which many runners use before committing to a full race plan, runs four or five days per week. That window is an ideal time to experiment and find your personal sweet spot before the demands of full marathon training begin.",
         ],
       },
       {
@@ -1177,6 +1187,14 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
+      {
+        q: "How many rest days per week do runners need?",
+        a: "There is no single number for every runner. Beginners on the NHS Couch to 5K plan run 3 times a week with a rest day between each run. NHS inform advises at least one rest day per week from training.",
+      },
+      {
+        q: "When should runners take rest days during the week?",
+        a: "Take a rest day between runs if you are starting out. The NHS Couch to 5K plan tells beginners to aim for a rest day between each run. NHS inform also advises avoiding consecutive days of training in the same sport.",
+      },
       {
         q: "What should I do on a rest day?",
         a: "Anything low-impact: walking, light stretching, foam rolling, yoga, or easy swimming. The goal is to let your running muscles recover while staying mobile. Avoid long hikes or anything that leaves your legs significantly fatigued the next morning.",
@@ -1207,8 +1225,16 @@ export const GUIDES: Guide[] = [
     ],
     sources: [
       {
-        label: "NHS — Couch to 5K: three runs a week with rest days in between",
+        label: "NHS Couch to 5K: three runs a week with rest days in between",
         url: "https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/",
+      },
+      {
+        label: "NHS Couch to 5K running plan: aim for a rest day between each run",
+        url: "https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/",
+      },
+      {
+        label: "NHS inform: at least one rest day per week, and avoid consecutive days in the same sport",
+        url: "https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/",
       },
     ],
   },

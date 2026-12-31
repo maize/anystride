@@ -171,7 +171,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
       {guide.tldr ? (
         <aside className="mt-6 rounded-xl border border-border bg-muted px-4 py-3" aria-label="TL;DR">
           <p className="text-xs font-semibold tracking-wide">TL;DR</p>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{guide.tldr}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{renderGuideText(guide.tldr)}</p>
         </aside>
       ) : null}
 
