@@ -14,7 +14,19 @@ import { citySlug } from "@/lib/slug";
 import { CoachCard } from "@/components/CoachCard";
 import { JsonLd } from "@/components/JsonLd";
 import { formatLongDate } from "@/lib/format-date";
-import { runningCoachCityFinderAnswer, runningCoachCityHeading, runningCoachCityPageUpdated, runningCoachCityQuestion, runningCoachCityTitle } from "@/lib/running-coach-city";
+import {
+  SAN_FRANCISCO_COACH_TLDR,
+  SAN_FRANCISCO_MARATHON_QUESTION,
+  SAN_FRANCISCO_RRCA_SOURCE,
+  runningCoachCityDescription,
+  runningCoachCityFinderAnswer,
+  runningCoachCityHeading,
+  runningCoachCityPageUpdatedFor,
+  runningCoachCityQuestion,
+  runningCoachCityTitle,
+  sanFranciscoCoachFaqs,
+  sanFranciscoMarathonCoachNotes,
+} from "@/lib/running-coach-city";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +51,7 @@ export async function generateMetadata({
   if (!city) return { title: "Coaches not found" };
   return {
     title: runningCoachCityTitle(city),
-    description: `Find running coaches ${city === "Online" ? "online" : `in ${city}`} — browse profiles by focus and format, then connect with the coach directly. Free, community-built directory.`,
+    description: runningCoachCityDescription(city),
     alternates: { canonical: `/running-coaches/${citySlug(city)}` },
   };
 }
@@ -52,11 +64,15 @@ export default async function CityCoachesPage({
   if (!city) notFound();
 
   const isOnline = city === "Online";
+  const isSanFrancisco = city === "San Francisco";
   const coaches = isOnline ? catalog.filter(coach => coach.format === "online" || coach.format === "hybrid") : filterCoachCatalog(catalog, { city });
   const where = isOnline ? "online" : `in ${city}`;
   const heading = runningCoachCityHeading(city);
   const [finderCount, finderDisclaimer] = runningCoachCityFinderAnswer(city, coaches);
   const url = `https://anystride.com/running-coaches/${citySlug(city)}`;
+  const updated = runningCoachCityPageUpdatedFor(city);
+  const faqs = isSanFrancisco ? sanFranciscoCoachFaqs() : [];
+  const marathonNotes = isSanFrancisco ? sanFranciscoMarathonCoachNotes(coaches) : [];
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-12">
@@ -66,6 +82,7 @@ export default async function CityCoachesPage({
           "@type": "CollectionPage",
           name: heading,
           url,
+          ...(isSanFrancisco ? { dateModified: updated } : {}),
           about: coaches.map((c) => {
             const email = c.link.startsWith("mailto:")
               ? c.link.slice("mailto:".length).split("?")[0]
@@ -79,6 +96,19 @@ export default async function CityCoachesPage({
           }),
         }}
       />
+      {faqs.length > 0 ? (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.q,
+              acceptedAnswer: { "@type": "Answer", text: faq.a },
+            })),
+          }}
+        />
+      ) : null}
 
       <Link
         href="/coaching"
@@ -90,11 +120,19 @@ export default async function CityCoachesPage({
       <h1 className="text-hero-gradient mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
         {heading}
       </h1>
-      <p className="mt-2 text-sm text-muted-foreground">Updated <time dateTime={runningCoachCityPageUpdated}>{formatLongDate(runningCoachCityPageUpdated)}</time></p>
+      <p className="mt-2 text-sm text-muted-foreground">Updated <time dateTime={updated}>{formatLongDate(updated)}</time></p>
+      {isSanFrancisco ? (
+        <aside className="mt-6 max-w-2xl rounded-xl border border-border bg-muted px-4 py-3" aria-label="TL;DR">
+          <p className="text-xs font-semibold tracking-wide">TL;DR</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{SAN_FRANCISCO_COACH_TLDR}</p>
+        </aside>
+      ) : null}
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
         {isOnline
           ? "Online running coaches who work with runners anywhere — from your first 5K to a marathon PR. Browse profiles and connect directly."
-          : `Looking for a running coach ${where}? Browse coaches below by focus and format, then connect with them directly. Each profile links to the coach's own site.`}
+          : isSanFrancisco
+            ? "Looking for a running coach in San Francisco or the Bay Area? Browse the unclaimed listings below by focus and format, then connect with the coach directly. Each profile links to the coach's own site."
+            : `Looking for a running coach ${where}? Browse coaches below by focus and format, then connect with them directly. Each profile links to the coach's own site.`}
       </p>
 
       <section className="mt-8" aria-labelledby="find-a-coach">
@@ -110,7 +148,7 @@ export default async function CityCoachesPage({
 
       {isOnline && <section className="mt-8 rounded-xl bg-muted p-6" aria-labelledby="online-fit"><h2 id="online-fit" className="text-xl font-semibold">Compare the support, not just the location</h2><p className="mt-3 text-sm text-muted-foreground">These profiles list online or hybrid coaching, including coaches based in a city. Confirm whether they can work with you in your country and time zone. Directory listings do not establish current availability.</p><ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-muted-foreground"><li>Ask how often your coach reviews training and how you contact them.</li><li>Confirm the full price, minimum commitment and cancellation terms.</li><li>Check the required training app, equipment and feedback channels.</li></ul><div className="mt-4 flex flex-wrap gap-6"><Link href="/coaching/focus/beginners" className="action-link">New to running →</Link><Link href="/coaching/focus/half-marathon" className="action-link">Half marathon coaching →</Link><Link href="/coaching/focus/marathon" className="action-link">Marathon coaching →</Link><Link href="/#account-preview" className="action-link">Explore the account preview →</Link></div></section>}
 
-      {city === "San Francisco" && (
+      {isSanFrancisco && (
         <div className="mt-6 max-w-2xl space-y-3 text-sm text-muted-foreground">
           <p>
             These listings cover different parts of the Bay Area: San Francisco,
@@ -129,11 +167,71 @@ export default async function CityCoachesPage({
         </div>
       )}
 
+      {isSanFrancisco ? (
+        <section className="mt-8" aria-labelledby="sf-marathon-coach">
+          <h2 id="sf-marathon-coach" className="text-xl font-semibold">{SAN_FRANCISCO_MARATHON_QUESTION}</h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Start with the listings on this page whose recorded focus includes marathon, then contact each coach directly. The{" "}
+            <a
+              href={SAN_FRANCISCO_RRCA_SOURCE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-brand underline underline-offset-2"
+            >
+              Road Runners Club of America
+            </a>{" "}
+            says outlining your goals in advance helps you find a coach that fits.
+          </p>
+          {marathonNotes.length > 0 ? (
+            <ul className="mt-3 max-w-2xl list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+              {marathonNotes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          ) : null}
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Compare{" "}
+            <Link href="/coaching/focus/marathon" className="font-medium text-brand underline underline-offset-2">
+              marathon running coaches
+            </Link>
+            ,{" "}
+            <Link href="/running-coaches/online" className="font-medium text-brand underline underline-offset-2">
+              online running coaches
+            </Link>
+            , and{" "}
+            <Link href="/training-plans/marathon" className="font-medium text-brand underline underline-offset-2">
+              marathon training plans
+            </Link>
+            . If you want group runs while you train, see{" "}
+            <Link href="/run-clubs/san-francisco" className="font-medium text-brand underline underline-offset-2">
+              run clubs in San Francisco
+            </Link>
+            .
+          </p>
+        </section>
+      ) : null}
+
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {coaches.map((coach) => (
           <CoachCard key={coach.slug} coach={coach} href={`/coaching/${coach.slug}`} />
         ))}
       </div>
+
+      {faqs.length > 0 ? (
+        <section className="mt-10" aria-labelledby="sf-coach-faq">
+          <h2 id="sf-coach-faq" className="text-xl font-semibold tracking-tight">
+            Frequently asked questions
+          </h2>
+          <div className="mt-4 max-w-2xl space-y-4">
+            {faqs.map((faq) => (
+              <div key={faq.q}>
+                <h3 className="font-semibold">{faq.q}</h3>
+                <p className="mt-1 text-muted-foreground">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* Cross-links to other cities */}
       <div className="mt-12 border-t border-border pt-6">

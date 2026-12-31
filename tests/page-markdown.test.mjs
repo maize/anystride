@@ -92,6 +92,9 @@ test("rest-day guide leads with the NHS fact and base-building copy is unchanged
   assert.equal(guide.sections[0].heading, "How many days should you wait between runs?");
   assert.match(guide.sections[0].body[0], /NHS Couch to 5K plan has beginners running 3 times a week, with rest days in between/);
   assert.equal(guide.sources[0].url, "https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/");
-  assert.equal(guide.updated, "2026-11-30");
+  assert.equal(guide.updated, "2026-12-31");
+  assert.ok(guide.tldr);
+  assert.match(guide.tldr, /NHS Couch to 5K plan/);
+  assert.equal(guide.sections[1].heading, "When should runners take rest days during the week?");
   assert.equal(getPlanBySlug("base-building-4-week").name, "Base Building (4 Weeks)");
 });

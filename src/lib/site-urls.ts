@@ -10,6 +10,7 @@ import { getAllRaces, getAllRacers } from "./races";
 import { DISTANCE_ORDER } from "@/data/types";
 import { comparisonChecked } from "./coaching-comparisons";
 import { marathonHubRevision } from "./content-revisions";
+import { sanFranciscoCoachPageUpdated } from "./running-coach-city";
 import { citySlug } from "./slug";
 import { runClubCities } from "./run-clubs";
 
@@ -103,6 +104,7 @@ export function getSiteRevisions(): Map<string, string> {
   for (const path of ["/alternatives/final-surge", "/alternatives/vdot-coach", "/compare/vdot-vs-final-surge"]) revisions.set(path, comparisonChecked);
   revisions.set("/compare/pfitz-18-55-vs-hansons", "2026-11-22");
   revisions.set("/training-plans/marathon", marathonHubRevision);
+  revisions.set("/running-coaches/san-francisco", sanFranciscoCoachPageUpdated);
   const latestGuide = getAllGuides()[0]?.updated;
   if (latestGuide) revisions.set("/guides", latestGuide);
   // Verification dates are visible page content, not an automated refresh clock.
