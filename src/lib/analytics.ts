@@ -13,6 +13,7 @@ import {
 } from "./product-events";
 import { isPlanFunnelEvent, withStoredPlanExperiment } from "./plan-experiment";
 import { capturePostHogProductEvent } from "./posthog";
+import { isImpossibleBrowser } from "./impossible-browser";
 
 const COLLECT_URL = "https://www.google-analytics.com/g/collect";
 const seen = new Set<string>();
@@ -22,6 +23,7 @@ let initialPageViewConsumed = false;
 export function canTrackAnalytics() {
   if (typeof window === "undefined" || process.env.NODE_ENV !== "production") return false;
   if (!["anystride.com", "www.anystride.com"].includes(window.location.hostname)) return false;
+  if (isImpossibleBrowser()) return false;
   if (navigator.doNotTrack === "1" || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return false;
   return true;
 }
