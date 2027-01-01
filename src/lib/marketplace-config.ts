@@ -11,6 +11,11 @@ export function marketplaceEnabled() {
   );
 }
 
+export function creatorPilotEnabled() {
+  const override = process.env.ANYSTRIDE_CREATOR_PILOT;
+  return override === undefined ? process.env.VERCEL_ENV === "production" : override === "1";
+}
+
 export function marketplaceDatabaseUrl() {
   // Existing Anystride storage must be selected explicitly, never as a fallback.
   const source = process.env.MARKETPLACE_DATABASE_SOURCE;

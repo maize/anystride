@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { accountActor } from "@/lib/account-data";
 import { marketplaceReviews, type ReviewStatus } from "@/lib/marketplace-store";
+import { creatorPilotEnabled } from "@/lib/marketplace-config";
 import { AccountEmpty, AccountHeading, AccountStatus, accountPrice } from "@/components/AccountUI";
 import { MarketplaceForm } from "@/components/MarketplaceForm";
 import { AdminReviewNavigation } from "@/components/AdminReviewNavigation";
@@ -24,6 +25,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   return <>
     <AccountHeading title="Admin reviews">Approving a coach lists their profile under Coaches. Suspending them hides it. Services have their own review. Every decision is recorded.</AccountHeading>
     <AdminReviewNavigation active={type} coaches={data.reviewCoaches.filter((c) => c.status === "pending").length} services={data.reviewServices.filter((s) => s.status === "pending").length} />
+    {creatorPilotEnabled() && <Link className="action-link mb-6" href="/account/review/creator-pilot">Founding creator pilot →</Link>}
     <nav aria-label="Review status" className="mb-8 flex flex-wrap gap-2">{statuses.map((value) => <Link key={value} href={`/account/review?type=${type}&status=${value}`} aria-current={value === status ? "page" : undefined} className={`rounded-lg px-3 py-2 text-sm transition-colors duration-300 ease-stride ${value === status ? "bg-foreground text-background" : "bg-muted text-muted-foreground hover:text-brand"}`}>{labels[value]}</Link>)}</nav>
     <h2 className="mb-6 text-2xl font-semibold">{labels[status]} <span className="text-muted-foreground">({filtered.length})</span></h2>
     {!filtered.length && <AccountEmpty title={status === "pending" ? "You’re up to date" : "No items in this view"}>{status === "pending" ? `There are no ${type === "coaches" ? "coach applications" : "service proposals"} awaiting review.` : "Choose another status to see earlier decisions."}</AccountEmpty>}
