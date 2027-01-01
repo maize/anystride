@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { emptyCreatorPilot, parseCreatorPilot, creatorReport, plusDays, type Creator, type Offer } from "@/lib/creator-pilot";
+import { emptyCreatorPilot, parseCreatorPilot, creatorReport, type Creator, type Offer } from "@/lib/creator-pilot";
 import { accountInput, accountPrice } from "./AccountUI";
 import { storefrontFeeDescription } from "@/lib/public-product";
 
