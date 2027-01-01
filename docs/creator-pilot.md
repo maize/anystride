@@ -1,6 +1,6 @@
 # Founding creator pilot
 
-The admin-only workspace lives at `/account/review/creator-pilot`. Set `ANYSTRIDE_CREATOR_PILOT=1` in an approved environment to enable the page and the link from admin reviews. Unset it to disable both. Sign-in and the existing marketplace admin allowlist still apply. The pilot adds no migration, payment flow, scheduled job or public tracking. No invitations or sales were made during implementation.
+The [admin-only workspace](https://anystride.com/account/review/creator-pilot) and the link from admin reviews are enabled by default in Vercel production. Sign in with an existing marketplace admin account, then reopen the link if sign-in returns you to the account page. To disable both, set `ANYSTRIDE_CREATOR_PILOT=0` and redeploy. Remove the override and redeploy to restore the production default. Previews and local environments require an explicit `1`. The pilot adds no migration, payment flow, scheduled job or public tracking.
 
 ## Run one cohort
 

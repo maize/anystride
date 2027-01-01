@@ -6,9 +6,10 @@ import { load } from "./support/load-module.mjs";
 
 const path = "src/app/account/(workspace)/review/creator-pilot/page.tsx";
 
-function fixture({ flag = "1", admin = true, mode = "live", db } = {}) {
+function fixture({ flag, env = "production", admin = true, mode = "live", db } = {}) {
   const calls = [];
   const page = load(path, {
+    "server-only": {},
     "next/navigation": { notFound() { throw Error("404"); } },
     "next/link": { default: "a" },
     "@/lib/account-data": { accountActor: async () => {
@@ -24,7 +25,7 @@ function fixture({ flag = "1", admin = true, mode = "live", db } = {}) {
       if (!db) throw Error("offline");
       return callback(db);
     } },
-  }, { process: { env: { ANYSTRIDE_CREATOR_PILOT: flag } } });
+  }, { process: { env: { VERCEL_ENV: env, ANYSTRIDE_CREATOR_PILOT: flag } } });
   return { calls, render: page.default, metadata: page.metadata };
 }
 
@@ -38,11 +39,20 @@ function pilot(element) {
 }
 
 test("admin pilot gates storefront reads by feature flag, sign-in and role", async () => {
-  for (const options of [{ flag: "0" }, { flag: "true" }, { admin: false }, { admin: null }]) {
+  for (const options of [{ flag: "0" }, { flag: "" }, { flag: "true" }, { env: "preview" },
+    { env: "development" }, { env: "" }, { admin: false }, { admin: null }, { flag: "1", admin: false }]) {
     const f = fixture(options);
     assert.equal(f.metadata?.title, undefined, "keep the parent account title on denied requests");
     await assert.rejects(f.render(), options.admin === null ? /sign-in/ : /404/);
     assert.ok(!f.calls.includes("read"));
+  }
+});
+
+test("the creator workspace defaults on only in production and honors explicit settings", async () => {
+  for (const options of [{}, { flag: "1" }, { env: "preview", flag: "1" }]) {
+    const f = fixture({ ...options, mode: "off" });
+    assert.equal(pilot(await f.render()).offers.length, 0);
+    assert.deepEqual(f.calls, ["account"]);
   }
 });
 

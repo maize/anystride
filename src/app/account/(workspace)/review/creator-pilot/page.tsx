@@ -5,11 +5,12 @@ import { AccountHeading } from "@/components/AccountUI";
 import { CreatorPilot } from "@/components/CreatorPilot";
 import type { Offer } from "@/lib/creator-pilot";
 import { marketplaceTransaction } from "@/lib/marketplace-store";
+import { creatorPilotEnabled } from "@/lib/marketplace-config";
 import { storefrontPaymentMode } from "@/lib/storefront-payments";
 
 // Inherit the private account layout's generic metadata, including when the pilot is disabled.
 export default async function CreatorPilotPage() {
-  if (process.env.ANYSTRIDE_CREATOR_PILOT !== "1") notFound();
+  if (!creatorPilotEnabled()) notFound();
   const actor = await accountActor();
   if (!actor.admin) notFound();
 
