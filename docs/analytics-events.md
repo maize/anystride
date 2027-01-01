@@ -4,6 +4,14 @@ Google Analytics 4 is loaded on public pages, and on the service checkout page `
 
 Events are sent only on `anystride.com` and `www.anystride.com`, and only in production. Preview and local hosts are ignored. PostHog, when configured, receives the same product events on public pages only. It does not receive `page_view`, `scroll_depth` or `engaged_time`.
 
+## Automated browser filter
+
+From 1 January 2027, client analytics skip a browser when `navigator.webdriver` is `true`, or when the user agent matches Internet Explorer (`MSIE ` or `Trident/`) or Camino (`Camino/`). Generic tokens such as Safari or Mozilla are not matched. The check runs only in the browser. Server rendering does not read `navigator`.
+
+When the filter matches, the Google tag is not loaded, GA4 and PostHog events are not sent, and Vercel Analytics and Speed Insights drop events in `beforeSend`. Homepage CTA assignment still uses the same cookie and local storage rules.
+
+Readings that span the 1 January 2027 deploy date should account for this filter. Session and event counts after that date exclude those automated browsers. Compare like-for-like windows, or treat 1 January 2027 as a break in the series.
+
 `sign_up` and `purchase` are deduped in the browser. Reloading the success page does not send them again.
 
 ## Sign-up and login

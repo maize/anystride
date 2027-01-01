@@ -2,6 +2,7 @@
 
 import posthog from "posthog-js";
 import { PRODUCT_EVENTS, productEventParameters, type ProductEvent } from "./product-events";
+import { isImpossibleBrowser } from "./impossible-browser";
 
 const projectToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
@@ -15,6 +16,7 @@ function canCapture() {
   if (typeof window === "undefined" || !projectToken || !host || process.env.NODE_ENV !== "production") return false;
   if (!["anystride.com", "www.anystride.com"].includes(window.location.hostname)) return false;
   if (!isPublicPath(window.location.pathname)) return false;
+  if (isImpossibleBrowser()) return false;
   if (navigator.doNotTrack === "1" || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return false;
   return true;
 }
