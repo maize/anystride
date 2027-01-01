@@ -25,7 +25,7 @@ function fixture({ flag = "1", admin = true, mode = "live", db } = {}) {
       return callback(db);
     } },
   }, { process: { env: { ANYSTRIDE_CREATOR_PILOT: flag } } });
-  return { calls, render: page.default };
+  return { calls, render: page.default, metadata: page.metadata };
 }
 
 function pilot(element) {
@@ -40,6 +40,7 @@ function pilot(element) {
 test("admin pilot gates storefront reads by feature flag, sign-in and role", async () => {
   for (const options of [{ flag: "0" }, { flag: "true" }, { admin: false }, { admin: null }]) {
     const f = fixture(options);
+    assert.equal(f.metadata?.title, undefined, "keep the parent account title on denied requests");
     await assert.rejects(f.render(), options.admin === null ? /sign-in/ : /404/);
     assert.ok(!f.calls.includes("read"));
   }

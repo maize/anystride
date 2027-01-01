@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { accountActor } from "@/lib/account-data";
@@ -8,11 +7,7 @@ import type { Offer } from "@/lib/creator-pilot";
 import { marketplaceTransaction } from "@/lib/marketplace-store";
 import { storefrontPaymentMode } from "@/lib/storefront-payments";
 
-export const metadata: Metadata = {
-  title: "Founding creator pilot", robots: { index: false, follow: false }, referrer: "no-referrer",
-};
-export const dynamic = "force-dynamic";
-
+// Inherit the private account layout's generic metadata, including when the pilot is disabled.
 export default async function CreatorPilotPage() {
   if (process.env.ANYSTRIDE_CREATOR_PILOT !== "1") notFound();
   const actor = await accountActor();
