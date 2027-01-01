@@ -17,8 +17,10 @@ export interface GuideFaq {
 
 export interface Guide {
   slug: string;
-  /** H1 + SEO title. */
+  /** SEO title. Also used as the H1 unless `heading` is set. */
   title: string;
+  /** Optional H1 when it should differ from the SEO title. */
+  heading?: string;
   /** Meta description + list-page blurb. */
   description: string;
   /** The main search phrase this guide targets (for our own reference). */
@@ -1547,98 +1549,122 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "injury-prevention-for-runners",
-    title: "How to Prevent Running Injuries: The Basics That Actually Work",
+    title: "How to Prevent Running Injuries: Load, Rest and Strength",
+    heading: "How to prevent running injuries",
     description:
-      "How to avoid the most common running injuries -- shin splints, IT band, plantar fasciitis -- by building load gradually, recovering properly, and training smart.",
+      "How to prevent running injuries by building load gradually, keeping easy days easy, taking rest days, adding strength work, and stopping when pain changes how you run.",
     targetQuery: "how to prevent running injuries / running injury prevention",
-    updated: "2026-09-28",
+    updated: "2027-01-01",
+    tldr:
+      "To prevent running injuries, build mileage gradually, keep easy runs conversational, take rest days, and add strength work. [NHS Inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) advises progressing running by 10% or less a week and taking at least one rest day from training each week. The [NHS](https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/) says not to run if you are in pain.",
     intro: [
-      "Most running injuries are not accidents. The vast majority are overuse injuries -- they come from doing too much, too soon, or without enough recovery. That makes them largely predictable and, with the right habits, largely preventable.",
-      "The steps that prevent most running injuries are the same steps that make training more effective: building load gradually, keeping easy days genuinely easy, scheduling rest, and addressing muscular weaknesses before they become problems. Here is what actually works.",
+      "**Short answer:** Runners prevent many running injuries by building load gradually, keeping easy days easy, taking rest, and stopping when pain changes how they run. [NHS Inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) says many injuries occur from repetitive overloading of bones and tendons, and advises sticking to the 10% rule when building up running.",
+      "The [NHS running injuries guide](https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/) covers common problems such as runner's knee, Achilles pain, shin splints, heel pain and muscle strains, plus tips on shoes, warm-up and building up slowly. Below is a practical checklist drawn from those sources, plus related pages on [rest days for runners](/guides/rest-days-for-runners) and [strength training for runners](/guides/strength-training-for-runners).",
     ],
     sections: [
       {
+        heading: "How can runners prevent running injuries?",
+        body: [
+          "Build training load gradually, keep easy runs conversational, take rest days, and add strength work. [NHS Inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) advises progressing running by 10% or less a week and taking at least one rest day from training each week.",
+          "The [NHS](https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/) also says not to increase intensity or distance too quickly, and to do a similar run at least 3 or 4 times before you increase pace or distance. Beginners can follow a gradual plan such as [Couch to 5K](/plans/couch-to-5k). If you want help fitting those steps around your week, a [running coach for beginners](/coaching/focus/beginners) is one place to ask.",
+        ],
+      },
+      {
+        heading: "Can I run every day without getting injured?",
+        body: [
+          "Not as a default. [NHS Inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) advises at least one rest day per week from training and to avoid consecutive days training in the same sport.",
+          "[Mayo Clinic Health System](https://newsnetwork.mayoclinic.org/discussion/ready-to-run-mayo-clinic-health-system-gives-tips-on-planning-for-a-long-race/) says novice runners will want to avoid the same exercise multiple days in a row until they build up their tolerance. See [rest days for runners](/guides/rest-days-for-runners) for how rest fits a training week. After a marathon, follow a [post-marathon recovery](/guides/post-marathon-recovery) plan rather than jumping straight back into daily running.",
+        ],
+      },
+      {
         heading: "Why overuse injuries happen",
         body: [
-          "Running creates repetitive stress on muscles, tendons, and bones. In modest, progressive doses that stress is the stimulus that makes you fitter and more durable. Too much of it, too fast, and the tissues break down faster than the body can repair them -- producing the overuse injuries that sideline the majority of runners at some point: shin splints, IT band syndrome, plantar fasciitis, patellofemoral pain, and stress fractures.",
-          "The most common trigger is a sudden spike in training load -- starting a new plan at too high a mileage, adding a second quality session mid-cycle, or returning from a rest week and immediately jumping back to full volume. Your cardiovascular fitness improves quickly; tendons, ligaments, and bones adapt more slowly. Closing the gap between those two timelines is where most injury prevention lives.",
+          "Running loads muscles, tendons and bones over and over. [NHS Inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) says many injuries occur due to repetitive overloading of tissues, particularly bones and tendons, and that it is important to avoid overloading those tissues.",
+          "[AAOS OrthoInfo](https://orthoinfo.aaos.org/en/diseases--conditions/iliotibial-band-it-band-syndrome/) describes IT band syndrome as an overuse injury usually caused by overtraining and training mistakes, including a sudden increase in volume and intensity, poor shoe support, and not enough rest. A sudden jump in mileage, a first hard session, or a return from a break at full volume are examples of that kind of spike.",
         ],
       },
       {
-        heading: "Build load gradually -- the 10 percent rule",
+        heading: "Build load gradually: the 10 percent rule",
         body: [
-          "The most widely cited guideline in running is the 10 percent rule: do not increase weekly mileage by more than 10 percent from one week to the next. It is a useful rough guardrail, but the underlying principle matters more than the specific number: avoid large, sudden jumps in training load.",
-          "This applies to more than just mileage. Adding a first tempo run, extending the long run by four miles in a single week, or introducing back-to-back quality days are all load spikes even if total weekly mileage barely changes. The well-designed training plans on anystride -- from Couch to 5K through Pfitzinger 18/55 -- build load gradually precisely for this reason. Following the plan as written, rather than improvising extra miles in weeks that feel good, is one of the most effective injury-prevention strategies available.",
+          "[NHS Inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) tells runners to stick to the 10% rule when building up running: only progress the amount you run by 10% or less a week. [Mayo Clinic Health System](https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/how-can-i-become-a-better-runner-and-avoid-injury) gives the same mileage advice: do not increase training mileage by more than 10% a week.",
+          "Treat 10% as a published guideline, not a guarantee. The [NHS](https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/) also says to do a similar run at least 3 or 4 times before you increase pace or distance. Load is more than weekly mileage. A first tempo run, a much longer long run, or back-to-back hard days can still be a spike if total miles barely change. Follow a written plan rather than adding extra miles in weeks that feel good.",
         ],
       },
       {
-        heading: "Keep easy days actually easy",
+        heading: "Keep easy days easy",
         body: [
-          "One of the most common sources of overuse injury is not running too many miles -- it is running those miles too fast. When easy runs are run at moderate-to-hard effort instead of truly easy pace, the body never fully recovers between sessions. The cumulative fatigue accumulates week over week until something gives.",
-          "Easy should mean conversational -- you can speak in full sentences without gasping. For most runners that is 60 to 90 seconds per mile slower than 5K race pace. Use the anystride pace calculator at /calculator to find your specific easy pace range from a recent race time. Then hold it, even when it feels slower than you want to go. The purpose of easy runs is aerobic development and recovery -- not fitness that you can see in the splits.",
+          "Easy running should stay conversational. [Mayo Clinic Health System](https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/how-can-i-become-a-better-runner-and-avoid-injury) says you should be able to talk in complete sentences without being short of breath when you run. If you cannot, you are likely working above your target aerobic zone.",
+          "[Mayo Clinic Press](https://mcpress.mayoclinic.org/nutrition-fitness/to-prevent-running-injuries-avoid-these-common-mistakes/) describes the same talk test: run hard enough that you feel you are working, but not so hard that you cannot comfortably speak. Use the [pace calculator](/calculator) if you want a starting range from a recent race time, then keep easy days easy even when the pace feels slow.",
         ],
       },
       {
-        heading: "Strength training as injury insurance",
+        heading: "How does strength training fit injury prevention?",
         body: [
-          "Weak hips, glutes, and core are a primary contributor to the most common running injuries. When those muscles are undertrained, the knee, IT band, shin, and plantar fascia compensate -- absorbing forces they were not designed to handle. Targeted strength work addresses those weaknesses before they manifest as injury.",
-          "You do not need hours in the gym. Two sessions per week of 20 to 30 minutes, focused on single-leg squats, hip thrusts, Romanian deadlifts, calf raises, and lateral band walks, covers the key areas. The base-building phase of your training cycle -- when running intensity is low -- is the ideal time to establish this habit. Strength built during base building carries forward into the higher-volume weeks that follow.",
+          "[NHS Inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) says that if muscles and tendons are strong, they have increased capacity to handle the demands of exercise, and advises aiming for 2 resistance training sessions a week. [Mayo Clinic Health System](https://newsnetwork.mayoclinic.org/discussion/ready-to-run-mayo-clinic-health-system-gives-tips-on-planning-for-a-long-race/) says every running program should have a strength training component, with core and hip strength among the most important areas.",
+          "The [strength training for runners](/guides/strength-training-for-runners) guide lists practical options such as split squats, hip thrusts, Romanian deadlifts and calf raises. Two sessions a week is a published target from NHS Inform, not a promise that a short circuit prevents injury.",
         ],
         bullets: [
-          "Single-leg squats or split squats -- builds hip stability that protects the knee and IT band",
-          "Hip thrusts or glute bridges -- activates the glutes, reducing strain on the knee and shin",
-          "Single-leg calf raises -- strengthens the calf and Achilles complex for high-mileage weeks",
-          "Lateral band walks -- targets hip abductors that prevent IT band syndrome",
+          "Single-leg squats or split squats, which [NHS Inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) lists as a strength and balance example",
+          "Hip thrusts or glute bridges for hip extension work",
+          "Single-leg heel raises, also listed by NHS Inform",
+          "Lateral band walks as a hip-abductor option",
         ],
       },
       {
         heading: "Warning signs to take seriously",
         body: [
-          "Not all discomfort during running is a warning worth stopping for. General muscle soreness from a long run, mild stiffness in the first five minutes that clears as you warm up, and fatigue late in a hard effort are all normal. These are not the same as injury signals.",
-          "Stop running and assess if you notice any of the following:",
+          "The [NHS](https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/) says it is important to listen to your body, not to run if you are in pain, and to start running again only when you have recovered sufficiently. General muscle soreness is not the same as that warning.",
+          "Stop and assess if you notice any of the following:",
         ],
         bullets: [
-          "Pain that does not fade within the first mile of a run -- or that gets worse as you continue",
-          "Pain that changes the way you run: a limp, a compensating lean, or a shortened stride on one side",
-          "Localized bone tenderness to touch, especially on the shin -- a potential stress fracture that needs immediate rest and medical evaluation",
-          "Sharp or stabbing pain in the heel first thing in the morning -- a classic sign of plantar fasciitis",
-          "Pain that returns at the same point in every run and prevents you from finishing your normal distance",
+          "Pain that does not fade as you run, or that gets worse as you continue",
+          "Pain that changes the way you run, such as a limp or a shortened stride on one side",
+          "Shin pain: the NHS says shin splints can lead to a sudden sharp pain that stops you running, and to take a break before beginning again slowly",
+          "Heel pain: the NHS says you will not be able to run with heel pain, and to see a GP straight away if there is a lot of swelling",
+          "[Mayo Clinic Health System](https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/how-can-i-become-a-better-runner-and-avoid-injury) says to stop running if pain affects your gait, and that pain or stiffness should improve after the first 10 minutes",
         ],
       },
       {
         heading: "Other habits that reduce injury risk",
         body: [
-          "Beyond load management and strength, a few consistent habits make a meaningful difference over a full training cycle:",
+          "Load, rest and strength sit alongside a few other habits named by the sources on this page:",
         ],
         bullets: [
-          "Sleep seven to nine hours -- the majority of tissue repair happens during sleep, and chronic sleep debt measurably slows recovery and raises injury risk.",
-          "Do not skip rest days -- rest days in your plan are built-in adaptation time, not optional extras. Running on a scheduled rest day to bank extra miles is one of the fastest ways to accumulate the fatigue that precedes injury.",
-          "Vary your surfaces -- rotating between roads, trails, and grass distributes the repetitive stress across slightly different biomechanical patterns, reducing the load on any single tissue.",
-          "Replace shoes at roughly 300 to 500 miles -- midsole cushioning degrades well before the upper looks worn out. Running on dead shoes increases impact forces at the heel and forefoot.",
-          "Warm up before quality sessions -- 10 to 15 minutes of easy jogging before tempo runs or intervals prepares tendons and connective tissue for the higher forces that follow.",
+          "Sleep: the [NHS](https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/) says most healthy adults need around 7 to 9 hours of sleep a night. [NHS Inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) says sleep is important after exercise to help the body recover.",
+          "Rest days: [NHS Inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) advises at least one rest day per week from training. See [rest days for runners](/guides/rest-days-for-runners).",
+          "Shoes: [AAOS OrthoInfo](https://orthoinfo.aaos.org/en/diseases--conditions/iliotibial-band-it-band-syndrome/) says physical therapists usually recommend that runners change their running shoes every 300 to 500 miles. The [NHS](https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/) says it is important to buy the correct running shoes, and that a running shop fitting is best.",
+          "Warm up: [NHS Inform](https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/) says a warm-up should take around 10 to 15 minutes. The [NHS](https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/) says 5 to 10 minutes of brisk walking or gentle jogging before you start will warm your muscles.",
         ],
       },
     ],
     faq: [
       {
+        q: "How can runners prevent running injuries?",
+        a: "Build training load gradually, keep easy runs conversational, take rest days, and add strength work. NHS Inform advises progressing running by 10% or less a week and taking at least one rest day from training each week.",
+      },
+      {
+        q: "Can I run every day without getting injured?",
+        a: "Not as a default. NHS Inform advises at least one rest day per week from training and to avoid consecutive days training in the same sport.",
+      },
+      {
         q: "What are the most common running injuries?",
-        a: "Shin splints (medial tibial stress syndrome), IT band syndrome, plantar fasciitis, patellofemoral pain (runner's knee), and Achilles tendinopathy account for the majority of running injuries seen in recreational runners. All are overuse injuries caused by exceeding the body's current capacity to absorb training load.",
+        a: "The NHS lists knee pain or runner's knee, Achilles pain, shin pain or shin splints, heel pain or plantar fasciitis, and muscle strains among common running injuries.",
       },
       {
         q: "How do I know if a running pain is serious?",
-        a: "Pain that does not fade in the first mile, that changes how you run, or that you can reproduce with direct pressure on a specific bony area warrants stopping and resting. Shin pain with pinpoint tenderness is particularly important to take seriously -- it can indicate a stress fracture that worsens significantly with continued running. When in doubt, a few days off is far less costly than running through something serious.",
+        a: "The NHS says do not run if you are in pain, and to start running again only when you have recovered sufficiently. Mayo Clinic Health System says to stop running if pain affects your gait. If pain is severe, or it does not settle with rest, seek medical advice.",
       },
       {
         q: "Can I run through muscle soreness?",
-        a: "General muscle soreness from a hard workout -- a dull, diffuse ache across the quads or calves -- is usually fine to run through at easy effort. It often clears within the first mile. Pain that is sharp, localized to a specific point, or that gets worse as you run is different and should not be pushed through.",
+        a: "Mayo Clinic Health System says it is normal to experience general muscle soreness that is gone within 24 hours. Pain that affects your gait, or that does not improve after the first 10 minutes, is a reason to stop.",
       },
       {
         q: "How long should I rest for a minor running injury?",
-        a: "Most minor overuse niggles -- early-stage IT band tightness, mild shin soreness, slight Achilles stiffness -- respond well to two to five days of complete rest or cross-training followed by a gradual return at reduced mileage. Returning too soon to full training is the most common reason minor injuries become major ones. If pain persists beyond a week of rest, see a sports medicine professional.",
+        a: "The NHS says not to run if you are in pain. For knee pain that is not severe, it says to stop running and get it checked if the pain does not go away after a week. Rest times differ by injury, so do not treat a fixed number of days as a rule.",
       },
       {
         q: "Do running shoes prevent injuries?",
-        a: "No shoe prevents injury on its own, but running in shoes that are appropriate for your foot mechanics and that still have functional cushioning reduces unnecessary impact stress. The most important shoe decision is replacing them before the midsole is fully compressed -- typically every 300 to 500 miles -- rather than choosing between specific motion-control categories, where the research is less clear.",
+        a: "No shoe prevents injury on its own. The NHS says to buy the correct running shoes. AAOS OrthoInfo says physical therapists usually recommend that runners change their running shoes every 300 to 500 miles.",
       },
     ],
     relatedPlans: [
@@ -1646,6 +1672,36 @@ export const GUIDES: Guide[] = [
       "base-building-4-week",
       "higdon-marathon-novice-1",
       "pfitzinger-18-55",
+    ],
+    sources: [
+      {
+        label: "NHS: knee pain and other running injuries, including prevention tips",
+        url: "https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/",
+      },
+      {
+        label: "NHS Inform: 10% rule, rest days, two resistance sessions a week, warm-up and sleep",
+        url: "https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/how-to-reduce-your-risk-of-injury-from-exercise-or-physical-activity/",
+      },
+      {
+        label: "NHS: most healthy adults need around 7 to 9 hours of sleep a night",
+        url: "https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/",
+      },
+      {
+        label: "Mayo Clinic Health System: 10% mileage rule, talk test, stop if pain affects gait",
+        url: "https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/how-can-i-become-a-better-runner-and-avoid-injury",
+      },
+      {
+        label: "Mayo Clinic Health System: strength training, rest between sessions, shoes 300 to 500 miles",
+        url: "https://newsnetwork.mayoclinic.org/discussion/ready-to-run-mayo-clinic-health-system-gives-tips-on-planning-for-a-long-race/",
+      },
+      {
+        label: "Mayo Clinic Press: talk test and gradual training load",
+        url: "https://mcpress.mayoclinic.org/nutrition-fitness/to-prevent-running-injuries-avoid-these-common-mistakes/",
+      },
+      {
+        label: "AAOS OrthoInfo: IT band syndrome, rest, and changing shoes every 300 to 500 miles",
+        url: "https://orthoinfo.aaos.org/en/diseases--conditions/iliotibial-band-it-band-syndrome/",
+      },
     ],
   },
   {

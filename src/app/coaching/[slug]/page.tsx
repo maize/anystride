@@ -8,6 +8,20 @@ import { COACH_FOCUS_LABELS, COACH_FORMAT_LABELS } from "@/data/coaches";
 import { CoachApprovalBadge } from "@/components/CoachApprovalBadge";
 import { Avatar } from "@/components/Avatar";
 import { JsonLd } from "@/components/JsonLd";
+import { formatLongDate } from "@/lib/format-date";
+import {
+  MALINDI_ELMORE_ANSWER_FIRST,
+  MALINDI_ELMORE_CONTACT_QUESTION,
+  MALINDI_ELMORE_COVER_QUESTION,
+  MALINDI_ELMORE_DESCRIPTION,
+  MALINDI_ELMORE_RRCA_SOURCE,
+  MALINDI_ELMORE_SITE_SOURCE,
+  MALINDI_ELMORE_TITLE,
+  MALINDI_ELMORE_TLDR,
+  isMalindiElmoreProfile,
+  malindiElmoreFaqs,
+  malindiElmoreProfileUpdated,
+} from "@/lib/malindi-elmore-profile";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +37,13 @@ export async function generateMetadata({
   if (slug === "jack-anstey" && query.preview === "services") return { title: "Jack Anstey — Service layout preview", description: "Example coaching service layout. Offers and prices are unconfirmed and purchases are disabled.", robots: { index: false, follow: false }, alternates: { canonical: "/coaching/jack-anstey" } };
   const coach = await getCoachBySlugWithDiscovered(slug);
   if (!coach) return { title: "Coach not found" };
+  if (isMalindiElmoreProfile(coach.slug)) {
+    return {
+      title: MALINDI_ELMORE_TITLE,
+      description: MALINDI_ELMORE_DESCRIPTION,
+      alternates: { canonical: `/coaching/${coach.slug}` },
+    };
+  }
   return {
     title:
       coach.location === "Global"
@@ -49,6 +70,8 @@ export default async function CoachPage({ params, searchParams }: PageProps<"/co
     ? coach.link.slice("mailto:".length).split("?")[0]
     : undefined;
   const displayName = coach.name.split(" —")[0];
+  const isMalindi = isMalindiElmoreProfile(coach.slug);
+  const malindiFaqs = isMalindi ? malindiElmoreFaqs() : [];
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-12">
@@ -68,8 +91,22 @@ export default async function CoachPage({ params, searchParams }: PageProps<"/co
                 },
               }),
           mainEntityOfPage: url,
+          ...(isMalindi ? { dateModified: malindiElmoreProfileUpdated } : {}),
         }}
       />
+      {malindiFaqs.length > 0 ? (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: malindiFaqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.q,
+              acceptedAnswer: { "@type": "Answer", text: faq.a },
+            })),
+          }}
+        />
+      ) : null}
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -105,8 +142,26 @@ export default async function CoachPage({ params, searchParams }: PageProps<"/co
             {coach.location} · {COACH_FORMAT_LABELS[coach.format]}
             {coach.experience ? ` · ${coach.experience}` : ""}
           </p>
+          {isMalindi ? (
+            <p className="mt-2 text-sm text-muted-foreground">
+              Updated{" "}
+              <time dateTime={malindiElmoreProfileUpdated}>
+                {formatLongDate(malindiElmoreProfileUpdated)}
+              </time>
+            </p>
+          ) : null}
         </div>
       </div>
+
+      {isMalindi ? (
+        <>
+          <aside className="mt-6 rounded-xl border border-border bg-muted px-4 py-3" aria-label="TL;DR">
+            <p className="text-xs font-semibold tracking-wide">TL;DR</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{MALINDI_ELMORE_TLDR}</p>
+          </aside>
+          <p className="mt-4 leading-relaxed text-muted-foreground">{MALINDI_ELMORE_ANSWER_FIRST}</p>
+        </>
+      ) : null}
 
       {/* Focus badges */}
       <div className="mt-5 flex flex-wrap gap-2">
@@ -126,6 +181,93 @@ export default async function CoachPage({ params, searchParams }: PageProps<"/co
           <p key={i}>{p}</p>
         ))}
       </div>
+
+      {isMalindi ? (
+        <>
+          <section className="mt-8" aria-labelledby="malindi-cover">
+            <h2 id="malindi-cover" className="text-xl font-semibold tracking-tight">
+              {MALINDI_ELMORE_COVER_QUESTION}
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              This listing records online coaching focused on strength training, track and
+              cross-country, triathlon, marathon and half marathon. The{" "}
+              <a
+                href={MALINDI_ELMORE_RRCA_SOURCE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-brand underline underline-offset-2"
+              >
+                Road Runners Club of America
+              </a>{" "}
+              says outlining your goals in advance helps you find a coach that fits.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              If you are comparing remote options, browse{" "}
+              <Link href="/running-coaches/online" className="font-medium text-brand underline underline-offset-2">
+                online running coaches
+              </Link>
+              . For a marathon build, see{" "}
+              <Link href="/coaching/focus/marathon" className="font-medium text-brand underline underline-offset-2">
+                marathon coaches
+              </Link>{" "}
+              and{" "}
+              <Link href="/training-plans/marathon" className="font-medium text-brand underline underline-offset-2">
+                marathon training plans
+              </Link>
+              . Strength work is one of the listed specialties, so the{" "}
+              <Link
+                href="/guides/strength-training-for-runners"
+                className="font-medium text-brand underline underline-offset-2"
+              >
+                strength training for runners
+              </Link>{" "}
+              guide is a related read. New runners can start with the{" "}
+              <Link href="/plans/couch-to-5k" className="font-medium text-brand underline underline-offset-2">
+                Couch to 5K plan
+              </Link>
+              . Injury-aware focus is also recorded on this listing; see{" "}
+              <Link
+                href="/guides/injury-prevention-for-runners"
+                className="font-medium text-brand underline underline-offset-2"
+              >
+                how to prevent running injuries
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section className="mt-8" aria-labelledby="malindi-contact">
+            <h2 id="malindi-contact" className="text-xl font-semibold tracking-tight">
+              {MALINDI_ELMORE_CONTACT_QUESTION}
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Visit Malindi Elmore&apos;s own site from this profile. This listing is
+              unclaimed and not verified by the coach. The{" "}
+              <a
+                href={MALINDI_ELMORE_RRCA_SOURCE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-brand underline underline-offset-2"
+              >
+                Road Runners Club of America
+              </a>{" "}
+              says to reach out to coaches to learn about their services.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              The coach site linked from this listing is{" "}
+              <a
+                href={coach.link}
+                target="_blank"
+                rel="nofollow noopener noreferrer"
+                className="font-medium text-brand underline underline-offset-2"
+              >
+                {MALINDI_ELMORE_SITE_SOURCE.label}
+              </a>
+              .
+            </p>
+          </section>
+        </>
+      ) : null}
 
       {/* Specialties */}
       <div className="mt-6">
@@ -185,6 +327,22 @@ export default async function CoachPage({ params, searchParams }: PageProps<"/co
           </Link>
         </div>
       )}
+
+      {malindiFaqs.length > 0 ? (
+        <section className="mt-10" aria-labelledby="malindi-faq">
+          <h2 id="malindi-faq" className="text-xl font-semibold tracking-tight">
+            Frequently asked questions
+          </h2>
+          <div className="mt-4 space-y-4">
+            {malindiFaqs.map((faq) => (
+              <div key={faq.q}>
+                <h3 className="font-semibold">{faq.q}</h3>
+                <p className="mt-1 text-muted-foreground">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

@@ -151,7 +151,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
       </Link>
 
       <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-        {guide.title}
+        {guide.heading ?? guide.title}
       </h1>
       <p className="mt-2 text-xs text-muted-foreground">
         By <Link href="/editorial" className="underline underline-offset-4 hover:text-brand">anystride</Link>
