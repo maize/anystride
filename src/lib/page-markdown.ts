@@ -54,7 +54,7 @@ function guideMarkdown(guide: Guide): string {
   if (guide.sources?.length) {
     blocks.push("## Sources", ...guide.sources.map((source) => `- [${source.label}](${source.url})`));
   }
-  return document(guide.title, `/guides/${guide.slug}`, guide.updated, blocks.join("\n\n"));
+  return document(guide.heading ?? guide.title, `/guides/${guide.slug}`, guide.updated, blocks.join("\n\n"));
 }
 
 function planMarkdown(plan: TrainingPlan): string {
