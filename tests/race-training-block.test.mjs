@@ -234,6 +234,7 @@ test("only boston-marathon-2027 renders a training block", async () => {
   const london = await renderRace("london-marathon-2027");
   assert.match(london, /When is the London Marathon 2027\?/);
   assert.doesNotMatch(london, /December 14, 2026/);
+  assert.match(london, /data-london-marathon-2027="article"/);
 
   const boston2026 = await renderRace("boston-marathon-2026");
   assert.match(boston2026, /Selected results/);

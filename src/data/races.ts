@@ -616,23 +616,35 @@ export const RACES: Race[] = [
     country: "Great Britain",
     distance: "Marathon",
     series: "World Marathon Majors",
-    why: "The 2027 TCS London Marathon becomes a historic two-day event over April 24–25, expanding the field to 100,000 runners — the largest mass-participation marathon ever staged. The course from Greenwich to The Mall produced the world\'s first sub-2 marathon in 2026.",
+    why: "The 2027 TCS London Marathon is a one-off two-day event on Saturday, April 24 and Sunday, April 25, 2027. London Marathon Events says the Double will welcome 100,000 participants across the two days on the same route from Greenwich to Westminster.",
     watchUrl: "https://www.tcslondonmarathon.com/",
     coverage: "schedule",
     verification: {
       state: "verified",
-      checkedAt: "2026-11-24",
-      sourceName: "London Marathon Events: Announcing the 2027 Double TCS London Marathon",
-      sourceUrl: "https://www.londonmarathonevents.co.uk/london-marathon/article/announcing-2027-tcs-london-marathon-double-two-days-one-event-100000-people",
+      checkedAt: "2027-01-02",
+      sourceName: "London Marathon Events: 2027 TCS London Marathon Double FAQs",
+      sourceUrl: "https://www.londonmarathonevents.co.uk/london-marathon/2027-tcs-london-marathon-double-faqs",
     },
     faq: [
       {
         q: "When is the London Marathon 2027?",
-        a: "The 2027 TCS London Marathon is a one-off two-day event on Saturday, April 24 and Sunday, April 25, 2027, according to London Marathon Events (as of November 24, 2026).",
+        a: "The London Marathon 2027 date is Saturday, April 24 and Sunday, April 25, 2027. London Marathon Events lists those two days for this one-off Double edition.",
       },
       {
         q: "When is the next London Marathon?",
-        a: "As of November 24, 2026, the next TCS London Marathon is the 2027 edition, held on Saturday, April 24 and Sunday, April 25, 2027. The 2026 race has already taken place. Check the official race site for any later change.",
+        a: "As of January 2, 2027, the next TCS London Marathon is the 2027 Double on Saturday, April 24 and Sunday, April 25. The 2026 race has already taken place. Check London Marathon Events for any later change.",
+      },
+      {
+        q: "Where does the London Marathon 2027 start and finish?",
+        a: "The 2027 start line is Greenwich/Blackheath, according to London Marathon Events. The route runs from Greenwich to Westminster. On Saturday the Finish Line is on The Mall. On Sunday the secondary Finish Line is in Green Park.",
+      },
+      {
+        q: "How do the two days of the London Marathon 2027 work?",
+        a: "London Marathon Events says both days use the same route, and you can run the in-person race on only one day. Saturday is likely to start at 09:00 and close at 17:30. Sunday is likely to start at 09:30.",
+      },
+      {
+        q: "What training plan should I use for the London Marathon 2027?",
+        a: "Anystride lists three 18-week marathon plans: Hal Higdon Marathon Novice 1, Hansons Marathon Method, and Pfitzinger 18/55. Pick by current mileage and how many days you can run. These are suggestions, not a required schedule.",
       },
     ],
   },

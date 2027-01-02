@@ -12,6 +12,8 @@ import { comparisonChecked } from "./coaching-comparisons";
 import { marathonHubRevision } from "./content-revisions";
 import { sanFranciscoCoachPageUpdated } from "./running-coach-city";
 import { malindiElmoreProfileUpdated } from "./malindi-elmore-profile";
+import { meganCookeProfileUpdated } from "./megan-cooke-profile";
+import { londonMarathon2027Updated } from "./london-marathon-2027";
 import { citySlug } from "./slug";
 import { runClubCities } from "./run-clubs";
 
@@ -107,9 +109,11 @@ export function getSiteRevisions(): Map<string, string> {
   revisions.set("/training-plans/marathon", marathonHubRevision);
   revisions.set("/running-coaches/san-francisco", sanFranciscoCoachPageUpdated);
   revisions.set("/coaching/coach-malindi-elmore", malindiElmoreProfileUpdated);
+  revisions.set("/coaching/coach-megan-cooke", meganCookeProfileUpdated);
   const latestGuide = getAllGuides()[0]?.updated;
   if (latestGuide) revisions.set("/guides", latestGuide);
   // Verification dates are visible page content, not an automated refresh clock.
   for (const race of getAllRaces()) revisions.set(`/races/${race.slug}`, race.verification.checkedAt);
+  revisions.set("/races/london-marathon-2027", londonMarathon2027Updated);
   return revisions;
 }

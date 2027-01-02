@@ -22,6 +22,19 @@ import {
   malindiElmoreFaqs,
   malindiElmoreProfileUpdated,
 } from "@/lib/malindi-elmore-profile";
+import {
+  MEGAN_COOKE_ANSWER_FIRST,
+  MEGAN_COOKE_CHOOSE_QUESTION,
+  MEGAN_COOKE_COVER_QUESTION,
+  MEGAN_COOKE_DESCRIPTION,
+  MEGAN_COOKE_RRCA_SOURCE,
+  MEGAN_COOKE_SITE_SOURCE,
+  MEGAN_COOKE_TITLE,
+  MEGAN_COOKE_TLDR,
+  isMeganCookeProfile,
+  meganCookeFaqs,
+  meganCookeProfileUpdated,
+} from "@/lib/megan-cooke-profile";
 
 export const dynamic = "force-dynamic";
 
@@ -41,6 +54,13 @@ export async function generateMetadata({
     return {
       title: MALINDI_ELMORE_TITLE,
       description: MALINDI_ELMORE_DESCRIPTION,
+      alternates: { canonical: `/coaching/${coach.slug}` },
+    };
+  }
+  if (isMeganCookeProfile(coach.slug)) {
+    return {
+      title: MEGAN_COOKE_TITLE,
+      description: MEGAN_COOKE_DESCRIPTION,
       alternates: { canonical: `/coaching/${coach.slug}` },
     };
   }
@@ -71,7 +91,15 @@ export default async function CoachPage({ params, searchParams }: PageProps<"/co
     : undefined;
   const displayName = coach.name.split(" —")[0];
   const isMalindi = isMalindiElmoreProfile(coach.slug);
+  const isMegan = isMeganCookeProfile(coach.slug);
   const malindiFaqs = isMalindi ? malindiElmoreFaqs() : [];
+  const meganFaqs = isMegan ? meganCookeFaqs() : [];
+  const profileFaqs = malindiFaqs.length > 0 ? malindiFaqs : meganFaqs;
+  const profileUpdated = isMalindi
+    ? malindiElmoreProfileUpdated
+    : isMegan
+      ? meganCookeProfileUpdated
+      : undefined;
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-12">
@@ -91,15 +119,15 @@ export default async function CoachPage({ params, searchParams }: PageProps<"/co
                 },
               }),
           mainEntityOfPage: url,
-          ...(isMalindi ? { dateModified: malindiElmoreProfileUpdated } : {}),
+          ...(profileUpdated ? { dateModified: profileUpdated } : {}),
         }}
       />
-      {malindiFaqs.length > 0 ? (
+      {profileFaqs.length > 0 ? (
         <JsonLd
           data={{
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: malindiFaqs.map((faq) => ({
+            mainEntity: profileFaqs.map((faq) => ({
               "@type": "Question",
               name: faq.q,
               acceptedAnswer: { "@type": "Answer", text: faq.a },
@@ -142,11 +170,11 @@ export default async function CoachPage({ params, searchParams }: PageProps<"/co
             {coach.location} · {COACH_FORMAT_LABELS[coach.format]}
             {coach.experience ? ` · ${coach.experience}` : ""}
           </p>
-          {isMalindi ? (
+          {profileUpdated ? (
             <p className="mt-2 text-sm text-muted-foreground">
               Updated{" "}
-              <time dateTime={malindiElmoreProfileUpdated}>
-                {formatLongDate(malindiElmoreProfileUpdated)}
+              <time dateTime={profileUpdated}>
+                {formatLongDate(profileUpdated)}
               </time>
             </p>
           ) : null}
@@ -160,6 +188,16 @@ export default async function CoachPage({ params, searchParams }: PageProps<"/co
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{MALINDI_ELMORE_TLDR}</p>
           </aside>
           <p className="mt-4 leading-relaxed text-muted-foreground">{MALINDI_ELMORE_ANSWER_FIRST}</p>
+        </>
+      ) : null}
+
+      {isMegan ? (
+        <>
+          <aside className="mt-6 rounded-xl border border-border bg-muted px-4 py-3" aria-label="TL;DR">
+            <p className="text-xs font-semibold tracking-wide">TL;DR</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{MEGAN_COOKE_TLDR}</p>
+          </aside>
+          <p className="mt-4 leading-relaxed text-muted-foreground">{MEGAN_COOKE_ANSWER_FIRST}</p>
         </>
       ) : null}
 
@@ -269,6 +307,90 @@ export default async function CoachPage({ params, searchParams }: PageProps<"/co
         </>
       ) : null}
 
+      {isMegan ? (
+        <>
+          <section className="mt-8" aria-labelledby="megan-cover">
+            <h2 id="megan-cover" className="text-xl font-semibold tracking-tight">
+              {MEGAN_COOKE_COVER_QUESTION}
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              This listing records online coaching focused on strength training, track and
+              cross-country, marathon and half marathon.{" "}
+              <a
+                href={MEGAN_COOKE_SITE_SOURCE.url}
+                target="_blank"
+                rel="nofollow noopener noreferrer"
+                className="font-medium text-brand underline underline-offset-2"
+              >
+                NGU Coaching
+              </a>{" "}
+              lists Megan Cooke among its coaches.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Recorded distances on this profile include 5K to 10K, half marathon and marathon.
+              Strength work is one of the listed specialties, so the{" "}
+              <Link
+                href="/guides/strength-training-for-runners"
+                className="font-medium text-brand underline underline-offset-2"
+              >
+                strength training for runners
+              </Link>{" "}
+              guide is a related read. Injury-aware focus is also recorded; see{" "}
+              <Link
+                href="/guides/injury-prevention-for-runners"
+                className="font-medium text-brand underline underline-offset-2"
+              >
+                how to prevent running injuries
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section className="mt-8" aria-labelledby="megan-choose">
+            <h2 id="megan-choose" className="text-xl font-semibold tracking-tight">
+              {MEGAN_COOKE_CHOOSE_QUESTION}
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              The{" "}
+              <a
+                href={MEGAN_COOKE_RRCA_SOURCE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-brand underline underline-offset-2"
+              >
+                Road Runners Club of America
+              </a>{" "}
+              says outlining your goals in advance helps you find a coach that fits. It also lists
+              online-only coaching as one option to consider. Compare related plans or other coaches
+              before you decide.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Browse{" "}
+              <Link href="/running-coaches/online" className="font-medium text-brand underline underline-offset-2">
+                online running coaches
+              </Link>
+              ,{" "}
+              <Link href="/coaching/focus/marathon" className="font-medium text-brand underline underline-offset-2">
+                marathon coaches
+              </Link>
+              , or{" "}
+              <Link href="/coaching/focus/half-marathon" className="font-medium text-brand underline underline-offset-2">
+                half marathon coaches
+              </Link>
+              . For a first running block, the{" "}
+              <Link href="/plans/couch-to-5k" className="font-medium text-brand underline underline-offset-2">
+                Couch to 5K plan
+              </Link>{" "}
+              is a related starting point. Marathon builds can also start from{" "}
+              <Link href="/training-plans/marathon" className="font-medium text-brand underline underline-offset-2">
+                marathon training plans
+              </Link>
+              .
+            </p>
+          </section>
+        </>
+      ) : null}
+
       {/* Specialties */}
       <div className="mt-6">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
@@ -328,13 +450,13 @@ export default async function CoachPage({ params, searchParams }: PageProps<"/co
         </div>
       )}
 
-      {malindiFaqs.length > 0 ? (
-        <section className="mt-10" aria-labelledby="malindi-faq">
-          <h2 id="malindi-faq" className="text-xl font-semibold tracking-tight">
+      {profileFaqs.length > 0 ? (
+        <section className="mt-10" aria-labelledby={isMalindi ? "malindi-faq" : "megan-faq"}>
+          <h2 id={isMalindi ? "malindi-faq" : "megan-faq"} className="text-xl font-semibold tracking-tight">
             Frequently asked questions
           </h2>
           <div className="mt-4 space-y-4">
-            {malindiFaqs.map((faq) => (
+            {profileFaqs.map((faq) => (
               <div key={faq.q}>
                 <h3 className="font-semibold">{faq.q}</h3>
                 <p className="mt-1 text-muted-foreground">{faq.a}</p>

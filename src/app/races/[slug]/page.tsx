@@ -18,7 +18,15 @@ import type { FieldEntry } from "@/data/races";
 import { Avatar } from "@/components/Avatar";
 import { JsonLd } from "@/components/JsonLd";
 import { RaceTrainingSection } from "@/components/RaceTrainingSection";
+import { LondonMarathon2027Article } from "@/components/LondonMarathon2027Article";
 import { raceStructuredData } from "@/lib/race-structured-data";
+import {
+  LONDON_MARATHON_2027_DESCRIPTION,
+  LONDON_MARATHON_2027_TITLE,
+  isLondonMarathon2027,
+  londonMarathon2027Faqs,
+  londonMarathon2027Updated,
+} from "@/lib/london-marathon-2027";
 
 // Recompute live/date-relative state without requiring a new deployment.
 export const revalidate = 300;
@@ -33,20 +41,23 @@ export async function generateMetadata({
   const { slug } = await params;
   const race = getRaceBySlug(slug);
   if (!race) return { title: "Race not found" };
+  const london = isLondonMarathon2027(race.slug);
+  const title = london ? LONDON_MARATHON_2027_TITLE : race.name;
+  const description = london ? LONDON_MARATHON_2027_DESCRIPTION : race.why;
   return {
-    title: race.name,
-    description: race.why,
+    title,
+    description,
     alternates: { canonical: `/races/${race.slug}` },
     openGraph: {
-      title: race.name,
-      description: race.why,
+      title,
+      description,
       type: "website",
       url: `/races/${race.slug}`,
     },
     twitter: {
       card: "summary",
-      title: race.name,
-      description: race.why,
+      title,
+      description,
     },
   };
 }
@@ -129,6 +140,8 @@ export default async function RacePage({ params }: PageProps<"/races/[slug]">) {
   const stale = isRaceDataStale(race, now);
   const startTime = formatRaceStartTime(race);
   const url = `https://anystride.com/races/${race.slug}`;
+  const london = isLondonMarathon2027(race.slug);
+  const faqs = london ? londonMarathon2027Faqs() : race.faq;
   const statusLabel =
     status === "live"
       ? "Live"
@@ -140,7 +153,12 @@ export default async function RacePage({ params }: PageProps<"/races/[slug]">) {
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-12">
-      <JsonLd data={raceStructuredData(race)} />
+      <JsonLd
+        data={{
+          ...raceStructuredData(race),
+          ...(london ? { dateModified: londonMarathon2027Updated } : {}),
+        }}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -151,12 +169,12 @@ export default async function RacePage({ params }: PageProps<"/races/[slug]">) {
           ],
         }}
       />
-      {race.faq && race.faq.length > 0 && (
+      {faqs && faqs.length > 0 && (
         <JsonLd
           data={{
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: race.faq.map((f) => ({
+            mainEntity: faqs.map((f) => ({
               "@type": "Question",
               name: f.q,
               acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -205,7 +223,9 @@ export default async function RacePage({ params }: PageProps<"/races/[slug]">) {
         {startTime ? ` · starts ${startTime}` : ""}
       </p>
 
-      {race.faq && race.faq.length > 0 && (
+      {london ? <LondonMarathon2027Article /> : null}
+
+      {!london && race.faq && race.faq.length > 0 && (
         <>
           {race.faq.map((f) => (
             <section key={f.q} className="mt-10">
@@ -347,6 +367,22 @@ export default async function RacePage({ params }: PageProps<"/races/[slug]">) {
           </>
         )}
       </div>
+
+      {london && faqs && faqs.length > 0 ? (
+        <section className="mt-10" aria-labelledby="london-2027-faq">
+          <h2 id="london-2027-faq" className="text-xl font-semibold tracking-tight">
+            Frequently asked questions
+          </h2>
+          <div className="mt-4 space-y-4">
+            {faqs.map((faq) => (
+              <div key={faq.q}>
+                <h3 className="font-semibold">{faq.q}</h3>
+                <p className="mt-1 text-muted-foreground">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
